@@ -28,6 +28,9 @@
 | RuMedNLI (Acc) | 61.3 — ChatGPT |
 | RuMedTest (Acc) | 35.0 — ChatGPT (случайный ответ ≈ 24.9) |
 
+Наш лучший сабмит: **RuMedTest 90.93** (glm-5.3 zero-shot, 2026-11-30); история — в
+[`reports/submissions.md`](../reports/submissions.md).
+
 F1 для NER — micro-F1 по сущностям (как `seqeval.f1_score` в официальном `code/eval.py`).
 Источники: Blinov et al., 2022 (arXiv:2201.06499, табл. 3), README github.com/sb-ai-lab/MedBench
 (RuBioRoBERTa, arXiv:2204.03951), `lb_submissions/SAI/ChatGPT`. Все цифры — в
@@ -121,6 +124,8 @@ tests/        # pytest, без сети
 ## Открытые вопросы
 
 - ~~Есть ли метки RuMedTest в открытом репозитории?~~ Нет (спека 001): только сабмит.
-- Формат сабмита на medbench.ru (написать на medbench@yandex.ru или открыть issue).
+- ~~Формат сабмита на medbench.ru?~~ Подтверждён сабмитом 2026-11-30: zip с `RuMedDaNet.jsonl`,
+  `RuMedNLI.jsonl`, `RuMedTest.jsonl` как в `sample_submission.zip`. Для лидерборда сайта — PR с
+  кодом в sb-ai-lab/MedBench или письмо на MedBench@yandex.ru.
 - Лимиты и квоты Ollama Cloud на ~3 000 запросов на модель (dev + test трёх задач).
 - Дедлайн сдачи проекта; кто из команды берёт GPU-спеки (006, 008).

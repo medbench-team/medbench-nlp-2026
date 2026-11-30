@@ -4,7 +4,7 @@ import pytest
 
 from medbench.data import get_role
 from medbench.data.config import load_config
-from medbench.eval.errors import EvalUnavailableError, FinalRunExistsError, StaleRunError
+from medbench.eval.errors import EvalError, EvalUnavailableError, FinalRunExistsError, StaleRunError
 from medbench.eval.predictions import Prediction
 from medbench.eval.runs import config_hash, list_runs, load_run, rescore, save_run
 from medbench.eval.scoring import score
@@ -78,3 +78,12 @@ def test_score_refuses_rumedtest_and_submit(downloaded_config):
         score("RuMedTest", [], "submit", downloaded_config)
     with pytest.raises(EvalUnavailableError):
         score("RuMedNLI", nli_preds(downloaded_config, "submit"), "submit", downloaded_config)
+
+
+def test_score_train_allowed_but_not_saved(downloaded_config, tmp_path):
+    preds = nli_preds(downloaded_config, "train")
+    metrics = score("RuMedNLI", preds, "train", downloaded_config)
+    assert metrics.acc is not None
+    with pytest.raises(EvalError, match="не сохраняется"):
+        save_run("RuMedNLI", "train", preds, approach="t", model="-", params={},
+                 config=downloaded_config, results_dir=tmp_path)

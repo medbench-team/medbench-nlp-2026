@@ -4,7 +4,7 @@
 
 | Команда | Что делает | Код выхода |
 |---|---|---|
-| `eval score <preds.jsonl> --task T --role tune\|final` | Валидирует и считает метрики, печатает их; ничего не сохраняет | 0 / 1 (ошибки валидации со списком id) |
+| `eval score <preds.jsonl> --task T --role train\|tune\|final` | Валидирует и считает метрики, печатает их; ничего не сохраняет | 0 / 1 (ошибки валидации со списком id) |
 | `eval save <preds.jsonl> --task T --role R --approach A --model M [--params params.json] [--justification TEXT] [--notes TEXT]` | Сохраняет прогон в `results/runs/<run_id>/`, считает метрики (кроме `submit`) | 0 / 1 (в т.ч. `FinalRunExistsError`) |
 | `eval rescore <run_dir>` | Пересчитывает метрики по папке, сравнивает с `meta.json` (SC-002) | 0 совпало / 1 |
 | `eval leaderboard` | Строит `results/leaderboard.{md,json}` | 0 |
@@ -24,5 +24,5 @@ build_submission(run_ids=None, naive_fill=False) -> Path                    # FR
 ```
 
 Ошибки: `PredictionError` (пропуски/лишние/дубли id, недопустимые значения — с id),
-`EvalUnavailableError` (RuMedTest, роль `submit` или `train` для `score`), `FinalRunExistsError`,
+`EvalUnavailableError` (RuMedTest, роль `submit` для `score`; роль `train` для `save_run` — `EvalError`), `FinalRunExistsError`,
 `StaleRunError`. Спеки 003–009 сохраняют результаты **только** через `save_run`.

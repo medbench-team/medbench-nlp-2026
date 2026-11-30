@@ -5,7 +5,8 @@ from medbench.eval.errors import EvalUnavailableError
 from medbench.eval.metrics import TaskMetrics, accuracy, hit_at_3, ner_f1, ner_token_accuracy
 from medbench.eval.predictions import Prediction, validate_predictions
 
-SCORABLE_ROLES = (Role.TUNE, Role.FINAL)
+# train is scorable for diagnosing over/underfitting; it is never saved (runs.SAVABLE_ROLES).
+SCORABLE_ROLES = (Role.TRAIN, Role.TUNE, Role.FINAL)
 
 
 def metrics_from_pairs(task: TaskName | str, gold: list, pred: list) -> TaskMetrics:
@@ -27,7 +28,7 @@ def score(
     if task is TaskName.TEST:
         raise EvalUnavailableError("RuMedTest: размеченных данных нет — качество только сабмитом на medbench.ru.")
     if role not in SCORABLE_ROLES:
-        raise EvalUnavailableError(f"Роль {role} не оценивается локально: используйте tune (подбор) или final.")
+        raise EvalUnavailableError(f"Роль {role} не оценивается локально: используйте train, tune (подбор) или final.")
     by_id = validate_predictions(task, role, predictions, config)
     examples = get_role(task, role, config)
     gold = [list(e.tags) if task is TaskName.NER else e.label for e in examples]

@@ -24,7 +24,7 @@ def _fail(exc: Exception) -> None:
 def score(
     preds: Annotated[Path, typer.Argument(help="preds.jsonl")],
     task: TaskOpt,
-    role: Annotated[Role, typer.Option("--role", help="tune (подбор) или final.")] = Role.TUNE,
+    role: Annotated[Role, typer.Option("--role", help="train | tune (подбор, по умолчанию) | final.")] = Role.TUNE,
 ) -> None:
     """Validate predictions against a role and print metrics (nothing is saved)."""
     from medbench.eval.predictions import read_predictions
