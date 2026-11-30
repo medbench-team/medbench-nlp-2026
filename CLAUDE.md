@@ -5,8 +5,9 @@
 ## О проекте
 
 Курсовой проект NLP (ITMO AI Talent Hub, осень 2026): SotA на русскоязычном медицинском
-бенчмарке **RuMedBench** — RuMedNLI, RuMedDaNet, RuMedTest (ядро), RuMedNER / RuMedTop3 /
-RuMedSymptomRec (расширение). Сравниваемся с previous art на открытом test RuMedBench.
+бенчмарке **RuMedBench**. Приоритеты: 1 — задачи сайта (RuMedNLI, RuMedDaNet, RuMedTest);
+2 — RuMedNER / RuMedTop3 / RuMedSymptomRec (для Overall); 3 — ECG2Pathology (сигналы ЭКГ).
+Сравниваемся с previous art на открытом test RuMedBench.
 
 - Дорожная карта и статусы спек: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - Правила (обязательны): [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
