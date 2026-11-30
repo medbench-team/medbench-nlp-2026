@@ -85,8 +85,8 @@ contracts/llm-cli.md, quickstart.md; спеки 001–003 реализованы
 
 **Independent Test**: `uv run medbench eval submit --run …` из LLM-прогонов — без предупреждений
 
-- [ ] T021 [US3] Запустить `uv run medbench llm run --model <лучшая> --task RuMedTest --task RuMedNLI --task RuMedDaNet --role submit`; проверить, что ответы RuMedTest — 1–4 и доля невалидных ≤ 2%
-- [ ] T022 [US3] Собрать `uv run medbench eval submit --run <RuMedDaNet> --run <RuMedNLI> --run <RuMedTest>` из LLM-прогонов (SC-005); архив — в `results/submissions/` (вне git)
+- [X] T021 [US3] Запустить `uv run medbench llm run --model <лучшая> --task RuMedTest --task RuMedNLI --task RuMedDaNet --role submit`; проверить, что ответы RuMedTest — 1–4 и доля невалидных ≤ 2%
+- [X] T022 [US3] Собрать `uv run medbench eval submit --run <RuMedDaNet> --run <RuMedNLI> --run <RuMedTest>` из LLM-прогонов (SC-005); архив — в `results/submissions/` (вне git)
 
 **Checkpoint**: сабмит с LLM готов к загрузке на сайт
 
@@ -95,7 +95,7 @@ contracts/llm-cli.md, quickstart.md; спеки 001–003 реализованы
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 - [X] T023 [P] Обновить `README.md` (раздел «Потолок LLM»: команды, таблица из `reports/llm/ceiling.md`) и `CLAUDE.md` (команды `llm`, кеш, ключ только в `.env`)
-- [ ] T024 Пройти `specs/004-llm-ceiling-ollama/quickstart.md`; `uv run pytest` без сети (`unshare -rn`); проверить, что ключ не встречается в `results/`, `reports/`, `data/llm_cache/` (`grep -r` по значению из `.env`)
+- [X] T024 Пройти `specs/004-llm-ceiling-ollama/quickstart.md`; `uv run pytest` без сети (`unshare -rn`); проверить, что ключ не встречается в `results/`, `reports/`, `data/llm_cache/` (`grep -r` по значению из `.env`)
 - [ ] T025 Обновить Klyaksa: холст «004 LLM ceiling» — итоговая таблица потолка и вывод «LLM / энкодер» по задачам; ADR при новых решениях; после мержа — 004 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
 
 ---

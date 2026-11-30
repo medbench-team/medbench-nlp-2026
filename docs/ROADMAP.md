@@ -28,7 +28,8 @@
 | RuMedNLI (Acc) | 61.3 — ChatGPT |
 | RuMedTest (Acc) | 35.0 — ChatGPT (случайный ответ ≈ 24.9) |
 
-Наш лучший сабмит: **RuMedTest 90.93** (glm-5.3 zero-shot, 2026-11-30); история — в
+Наш лучший сабмит (glm-5.3 zero-shot, 2026-11-30): **RuMedDaNet 96.68, RuMedNLI 84.38, RuMedTest
+90.93** — все три выше ChatGPT; история — в
 [`reports/submissions.md`](../reports/submissions.md).
 
 F1 для NER — micro-F1 по сущностям (как `seqeval.f1_score` в официальном `code/eval.py`).
@@ -115,7 +116,7 @@ tests/        # pytest, без сети
 | 00 Roadmap | Спеки 001–010, зависимости, статусы | `29b61eea-cd59-4c5d-9e9e-197c99294fa8` |
 | 01 Architecture | Модули `src/medbench` и внешние системы | `19a8dfe0-5002-40a7-9739-671059756861` |
 | 02 Data & Evaluation | Какие данные для чего, правила работы с test | `f9701999-5430-451e-80c3-08c55070d032` |
-| 03 Decisions (ADR) | ADR-001…020 (ADR-003 заменён ADR-020) | `eaa9345d-c899-4fed-b265-af4bc1833afc` |
+| 03 Decisions (ADR) | ADR-001…021 (ADR-003 заменён ADR-020) | `eaa9345d-c899-4fed-b265-af4bc1833afc` |
 | 001 data-pipeline | Загрузка, роли сплитов, пересечения, EDA | `f271f48c-fff4-495c-98a9-afa48a2bad09` |
 | 002 eval-harness | Сохранение прогонов, метрики, сводка, сабмит | `9aa75117-eef6-4cd3-bb6c-42951122cb0e` |
 | 003 baselines | Naive и TF-IDF/CRF, поток обучения и сохранения | `696157e7-7db2-4631-8567-61f907f3988f` |

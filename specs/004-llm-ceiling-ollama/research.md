@@ -82,7 +82,7 @@ gpt-oss ~7 мин, deepseek ~20 мин → ~40 мин на 4 модели (SC-00
 `langchain-ollama>=1.1` (тянет `ollama`, `langchain-core`), `langgraph>=1.2`. `.env` читается
 собственной функцией (без `python-dotenv`).
 
-## R9. Выбор моделей для финала (только по `tune`)
+## R9. Выбор моделей для финала (только по `tune`) — ADR-021
 
 Записано **до** запуска `--role final`, по `reports/llm/ceiling.md` (открытый dev, zero-shot v1,
 temperature 0, invalid 0% и call_errors 0 у всех четырёх моделей).
