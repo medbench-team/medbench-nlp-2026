@@ -96,7 +96,7 @@ contracts/llm-cli.md, quickstart.md; спеки 001–003 реализованы
 
 - [X] T023 [P] Обновить `README.md` (раздел «Потолок LLM»: команды, таблица из `reports/llm/ceiling.md`) и `CLAUDE.md` (команды `llm`, кеш, ключ только в `.env`)
 - [X] T024 Пройти `specs/004-llm-ceiling-ollama/quickstart.md`; `uv run pytest` без сети (`unshare -rn`); проверить, что ключ не встречается в `results/`, `reports/`, `data/llm_cache/` (`grep -r` по значению из `.env`)
-- [ ] T025 Обновить Klyaksa: холст «004 LLM ceiling» — итоговая таблица потолка и вывод «LLM / энкодер» по задачам; ADR при новых решениях; после мержа — 004 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
+- [X] T025 Обновить Klyaksa: холст «004 LLM ceiling» — итоговая таблица потолка и вывод «LLM / энкодер» по задачам; ADR при новых решениях; после мержа — 004 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
 
 ---
 

@@ -89,7 +89,7 @@ quickstart.md; спеки 001 (`get_role`) и 002 (`save_run`, `score`, `leaderb
 
 - [X] T016 [P] Обновить `README.md` (раздел «Бейзлайны»: команды, итоговая таблица из отчёта) и `CLAUDE.md` (команды `baselines run/report`)
 - [X] T017 Пройти `specs/003-baselines/quickstart.md` (SC-003: сценарии 1, 2, 4 суммарно < 30 мин), `uv run pytest` без сети
-- [ ] T018 Обновить Klyaksa-холст «003 baselines» итоговыми цифрами и расхождениями; после мержа — 003 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
+- [X] T018 Обновить Klyaksa-холст «003 baselines» итоговыми цифрами и расхождениями; после мержа — 003 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
 
 ---
 

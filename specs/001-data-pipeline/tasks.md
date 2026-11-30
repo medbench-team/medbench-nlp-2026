@@ -138,7 +138,7 @@ description: "Task list for 001-data-pipeline"
 - [X] T033 [P] Обновить `README.md`: установка (`uv sync`), загрузка данных, роли сплитов и предупреждение «dev сайта = open test», ссылка на `docs/ROADMAP.md`
 - [X] T034 [P] Обновить раздел «Стек и команды» в `CLAUDE.md` реальными командами `uv run medbench data …`
 - [X] T035 Пройти все сценарии `specs/001-data-pipeline/quickstart.md`, включая `uv run pytest` с отключённой сетью; отметить результаты в PR
-- [ ] T036 Обновить Klyaksa: на холсте «001 data-pipeline» отразить отличия реализации от плана (если есть); после мержа — блок 001 на «00 Roadmap» зелёным, статус ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
+- [X] T036 Обновить Klyaksa: на холсте «001 data-pipeline» отразить отличия реализации от плана (если есть); после мержа — блок 001 на «00 Roadmap» зелёным, статус ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
 
 ---
 

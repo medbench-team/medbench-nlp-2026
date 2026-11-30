@@ -56,10 +56,10 @@ ECG2Pathology исключена (сигналы ЭКГ, а не текст).
 
 | # | Спека | Что даёт | Зависит от | Где считается | Статус |
 |---|---|---|---|---|---|
-| 001 | `data-pipeline` | Загрузка открытого RuMedBench @ `dd57f4f`; Pydantic-схемы; роли train/tune/final/submit без утечек; отчёт о пересечениях с данными сайта; EDA и статистика для раздела Dataset | — | сервер | 🟦 |
-| 002 | `eval-harness` | Метрики как в официальном `eval.py` (Acc, Hit@3, NER micro-F1, Overall), проверка на предсказаниях моделей статьи; формат `results/<run_id>/preds.jsonl` + `meta.json`; сводная таблица vs previous art; экспорт сабмита для medbench.ru | 001 | сервер | 🟦 |
-| 003 | `baselines` | Naive + TF-IDF (char 3–8) + LogReg / CRF: воспроизведение цифр статьи, первый полный цикл и первый сабмит | 001, 002 | сервер (CPU), ~7 мин | 🟦 |
-| **004** | **`llm-ceiling-ollama`** | **Потолок LLM: gpt-oss:120b, glm-5.3, deepseek-v4-pro, gemma4:31b (Ollama Cloud) через LangChain `ChatOllama` + граф LangGraph; zero-shot на NLI / DaNet (tune → final) и RuMedTest (submit)** | 001, 002 | Ollama Cloud | 🟦 |
+| 001 | `data-pipeline` | Загрузка открытого RuMedBench @ `dd57f4f`; Pydantic-схемы; роли train/tune/final/submit без утечек; отчёт о пересечениях с данными сайта; EDA и статистика для раздела Dataset | — | сервер | ✅ |
+| 002 | `eval-harness` | Метрики как в официальном `eval.py` (Acc, Hit@3, NER micro-F1, Overall), проверка на предсказаниях моделей статьи; формат `results/<run_id>/preds.jsonl` + `meta.json`; сводная таблица vs previous art; экспорт сабмита для medbench.ru | 001 | сервер | ✅ |
+| 003 | `baselines` | Naive + TF-IDF (char 3–8) + LogReg / CRF: воспроизведение цифр статьи, первый полный цикл и первый сабмит | 001, 002 | сервер (CPU), ~7 мин | ✅ |
+| **004** | **`llm-ceiling-ollama`** | **Потолок LLM: gpt-oss:120b, glm-5.3, deepseek-v4-pro, gemma4:31b (Ollama Cloud) через LangChain `ChatOllama` + граф LangGraph; zero-shot на NLI / DaNet (tune → final) и RuMedTest (submit)** | 001, 002 | Ollama Cloud | ✅ |
 | 005 | `prompting` | Few-shot (подбор примеров из train), CoT, self-consistency; выбор лучших промптов на dev | 004 | Ollama Cloud | ⬜ |
 | 006 | `encoder-finetune` | Дообучение RuBioRoBERTa / ruRoBERTa-large / multilingual-e5 на NLI и DaNet | 001, 002 | Colab / Kaggle GPU | ⬜ |
 | 007 | `rag-rumedtest` | RAG по медицинским источникам для RuMedTest (ретривер + LLM из 004) | 004 | сервер + Ollama Cloud | ⬜ |

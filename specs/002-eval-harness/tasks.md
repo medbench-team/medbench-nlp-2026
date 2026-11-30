@@ -132,7 +132,7 @@ description: "Task list for 002-eval-harness"
 
 - [X] T025 [P] Обновить `README.md` (раздел «Оценка»: `eval paper`, `save`, `leaderboard`, `submit`; правило одного final) и `CLAUDE.md` («результаты сохранять только через `medbench.eval.save_run`»)
 - [X] T026 Пройти сценарии `specs/002-eval-harness/quickstart.md`, `uv run pytest` без сети (`unshare -rn`)
-- [ ] T027 Обновить Klyaksa-холст «002 eval-harness» по фактической реализации; после мержа — 002 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
+- [X] T027 Обновить Klyaksa-холст «002 eval-harness» по фактической реализации; после мержа — 002 зелёным на «00 Roadmap», ✅ в `docs/ROADMAP.md` и `context/PLAN.md`
 
 ---
 
