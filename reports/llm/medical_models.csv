@@ -1,0 +1,11 @@
+model,parameters_b,task,source_split,project_split,n_examples,accuracy_pct,precision,method,status,evaluation_status
+MMed-Llama-3-8B-EnIns,8,RuMedDaNet,site_dev,open_test,256,93.75,NF4,first_token,complete,exploratory
+MMed-Llama-3-8B-EnIns,8,RuMedNLI,site_dev,open_test,1422,40.86,NF4,first_token,complete,exploratory
+Llama3-Med42-8B,8,RuMedDaNet,site_dev,open_test,256,91.80,NF4,first_token,complete,exploratory
+Llama3-Med42-8B,8,RuMedNLI,site_dev,open_test,1422,57.10,NF4,first_token,complete,exploratory
+MediPhi-Instruct,3.8,RuMedDaNet,site_dev,open_test,256,85.55,NF4,first_token,complete,exploratory
+MediPhi-Instruct,3.8,RuMedNLI,site_dev,open_test,1422,47.96,NF4,first_token,complete,exploratory
+Medicus,2.6,RuMedDaNet,site_dev,open_test,256,55.47,NF4,first_token,complete,exploratory
+Medicus,2.6,RuMedNLI,site_dev,open_test,1422,34.32,NF4,first_token,complete,exploratory
+MedScholar-1.5B,1.5,RuMedDaNet,site_dev,open_test,256,50.78,FP32,first_token_raw_logits,complete,exploratory
+MedScholar-1.5B,1.5,RuMedNLI,site_dev,open_test,1422,33.61,FP32,first_token_raw_logits,complete,exploratory
