@@ -119,3 +119,16 @@ uv run medbench llm report                          # reports/llm/ceiling.{md,js
 | previous art (RuBioRoBERTa) | 82.77 | 76.17 |
 
 Полная сводка — [`results/leaderboard.md`](results/leaderboard.md).
+
+## Медицинские LLM в Colab — внешнее исследование
+
+Проверены готовые медицинские модели 1,5–8B без обучения весов: MMed-EnIns,
+Med42, MediPhi, Medicus и MedScholar.
+Среди завершённых прогонов лучшие результаты: DaNet — MMed-EnIns (93.75%),
+NLI — Med42 (57.10%).
+
+- [Краткий отчёт и ограничения](reports/llm/medical_models.md)
+- [Таблица результатов, Accuracy в %](reports/llm/medical_models.csv)
+- [Архивный Colab-ноутбук с кодом и выводом](notebooks/llm_medical_models_bench.ipynb)
+
+материалы отмечены как исследовательские и не добавлены в финальный leaderboard.
