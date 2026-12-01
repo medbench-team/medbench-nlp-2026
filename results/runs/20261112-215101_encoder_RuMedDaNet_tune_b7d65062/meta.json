@@ -1,0 +1,35 @@
+{
+  "run_id": "20261112-215101_encoder_RuMedDaNet_tune_b7d65062",
+  "approach": "encoder",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "seed": 128,
+    "lr": 2e-05,
+    "batch_size": 10,
+    "epochs": 25,
+    "max_length": 512,
+    "weight_decay": 0.0,
+    "recipe": "official-notebook",
+    "scheduler": "onecycle",
+    "loss": "bce",
+    "nli_mix": 2104,
+    "danet_repeat": 2,
+    "best_epoch": 22,
+    "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+    "source_dir": "danet-rubioroberta-s128-nliinit-mix2104-rep2"
+  },
+  "config_hash": "b7d65062569ad894c6f92982593414098e51748e30fc1b3998005dd1f20dba72",
+  "task": "RuMedDaNet",
+  "role": "tune",
+  "n_examples": 256,
+  "metrics": {
+    "acc": 75.0
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "imported-from-mednlp",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-11-12T21:51:01+00:00",
+  "justification": null,
+  "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix2104-rep2. Подбор только по dev. Открытый test не пересматривался."
+}
