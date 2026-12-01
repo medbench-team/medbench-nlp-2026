@@ -47,9 +47,11 @@ SPLITS = ("train", "dev", "test")
 
 def benchmark_root() -> Path:
     override = os.environ.get("MEDBENCH_ROOT")
-    if override:
-        return Path(override)
-    return Path(__file__).resolve().parents[2] / "third_party" / "MedBench"
+    if not override:
+        raise RuntimeError(
+            "Set MEDBENCH_ROOT to a MedBench checkout with data/<task>/{train,dev,test}_v1.jsonl"
+        )
+    return Path(override)
 
 
 def split_path(task: str, split: str) -> Path:

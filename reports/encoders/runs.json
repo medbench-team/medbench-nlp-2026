@@ -1,17 +1,28 @@
 [
   {
-    "run_id": "20261113-001518_encoder_RuMedDaNet_final_87b9e308",
-    "approach": "encoder",
+    "run_id": "20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
-      "source_dir": "danet-best-public-test"
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "best_epoch": 23,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-official-nliinit"
     },
-    "config_hash": "87b9e308e596b986041f550f5f3ab8381693a2aacabc822c768fa5742575c52f",
+    "config_hash": "7ffa35f7de6b6f4388efca5d9e7ff15a41107be2e64020038660aae4e1d7250e",
     "task": "RuMedDaNet",
     "role": "final",
     "n_examples": 256,
     "metrics": {
-      "acc": 76.17
+      "acc": 76.171875
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -19,52 +30,145 @@
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
     "created_at": "2026-11-13T00:15:18+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона danet-best-public-test. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Открытый test чекпоинта danet-rubioroberta-s128-official-nliinit (preds из danet-best-public-test). Подбор по dev. Test один раз."
   },
   {
-    "run_id": "20261112-183603_encoder_RuMedDaNet_tune_62fdd6cc",
-    "approach": "encoder",
+    "run_id": "20261112-155449_encoder-ft_RuMedDaNet_tune_b4358fc4",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
-      "lr": 1e-05,
+      "lr": 3e-05,
       "batch_size": 16,
-      "epochs_requested": 15,
-      "patience": 6,
+      "epochs_requested": 25,
+      "patience": 5,
       "max_length": 256,
       "warmup_ratio": 0.06,
       "weight_decay": 0.01,
       "bf16": false,
-      "text_mode": "pair",
-      "select_by": "accuracy",
-      "head_epochs": 3,
-      "head_lr": 0.001,
-      "best_global_step": 792,
-      "source_dir": "danet-rubioroberta-s128-headthen1e5"
+      "best_global_step": 66,
+      "source_dir": "danet-rubioroberta-s128-len256"
     },
-    "config_hash": "62fdd6cceef7c67a3f940ccacdd06d22d58e11ba804e2dfd9341c1f5e4c106d4",
+    "config_hash": "b4358fc4e7b33cbd0cd94b57a352457ea4ed6e485fb5b9e3eecc2863971f8f98",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 67.97
+      "acc": 50.0
     },
     "invalid_rate": 0.0,
     "usage": null,
     "code_commit": "imported-from-mednlp",
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:36:03+00:00",
+    "created_at": "2026-11-12T15:54:49+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-headthen1e5. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-len256. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-184925_encoder_RuMedDaNet_tune_2ecd3922",
-    "approach": "encoder",
+    "run_id": "20261112-180424_encoder-ft_RuMedDaNet_tune_438bf606",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 3e-05,
+      "batch_size": 16,
+      "epochs_requested": 25,
+      "patience": 25,
+      "max_length": 256,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "best_global_step": 264,
+      "source_dir": "danet-rubioroberta-s128-len256-full"
+    },
+    "config_hash": "438bf606ed22316ecee41123038a0103c9fbf4cf839d1f0199b5a744feb3794e",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 58.59375
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T18:04:24+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-len256-full. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-181351_encoder-ft_RuMedDaNet_tune_d6307ec3",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
       "lr": 1e-05,
       "batch_size": 16,
+      "epochs_requested": 12,
+      "patience": 3,
+      "max_length": 256,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.05,
+      "bf16": false,
+      "best_global_step": 264,
+      "source_dir": "danet-rubioroberta-s128-lr1e5"
+    },
+    "config_hash": "d6307ec3113850c42cd7624609d478da1e739bd3264f1eab9104e883f66b83eb",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 50.0
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T18:13:51+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-lr1e5. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-181604_encoder-ft_RuMedDaNet_tune_45ad4cd8",
+    "approach": "encoder-ft",
+    "model": "deepvk/RuModernBERT-base",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs_requested": 10,
+      "patience": 3,
+      "max_length": 256,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "select_by": "loss",
+      "best_global_step": 132,
+      "source_dir": "danet-rumodernbert-s128-lr2e5"
+    },
+    "config_hash": "45ad4cd8fdcf4efc3ee9db5aea059f3415fb7bd42eb0ba817ced9e147aebe846",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 53.90625
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T18:16:04+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rumodernbert-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-182129_encoder-ft_RuMedDaNet_tune_15f49dd1",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
       "epochs_requested": 15,
       "patience": 6,
       "max_length": 256,
@@ -73,29 +177,27 @@
       "bf16": false,
       "text_mode": "concat",
       "select_by": "accuracy",
-      "head_epochs": 3,
-      "head_lr": 0.001,
-      "best_global_step": 660,
-      "source_dir": "danet-rubioroberta-s128-headthen1e5-concat"
+      "best_global_step": 106,
+      "source_dir": "danet-rubioroberta-s128-lr2e5-concat"
     },
-    "config_hash": "2ecd39222d3969258527e4891386fdf0160a9109fcbb412d61ca2eb0dc925e75",
+    "config_hash": "15f49dd1f916ce5f12cb3a8269d4812d01a42b46b3b58fb1948abaf5d77faf3b",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 66.02
+      "acc": 50.0
     },
     "invalid_rate": 0.0,
     "usage": null,
     "code_commit": "imported-from-mednlp",
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:49:25+00:00",
+    "created_at": "2026-11-12T18:21:29+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-headthen1e5-concat. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-lr2e5-concat. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-182739_encoder_RuMedDaNet_tune_5364d7ab",
-    "approach": "encoder",
+    "run_id": "20261112-182739_encoder-ft_RuMedDaNet_tune_66951301",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
@@ -114,12 +216,12 @@
       "best_global_step": 198,
       "source_dir": "danet-rubioroberta-s128-headthen2e5"
     },
-    "config_hash": "5364d7ab61acb2702fe1c596b1d392062a5838e0b0ae6e94061e4cf0ed7fb0d1",
+    "config_hash": "66951301754730c1549a6f8451d4616b8002a4940f60b94c72b7183271e3666c",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 62.89
+      "acc": 62.890625
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -130,476 +232,44 @@
     "notes": "Импорт из локального прогона danet-rubioroberta-s128-headthen2e5. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-155449_encoder_RuMedDaNet_tune_b526c6c9",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 3e-05,
-      "batch_size": 16,
-      "epochs_requested": 25,
-      "patience": 5,
-      "max_length": 256,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "best_global_step": 66,
-      "source_dir": "danet-rubioroberta-s128-len256"
-    },
-    "config_hash": "b526c6c98f91e0f7b2456806e9aabeca552bda12b2fa25db4fdee97d48b3cb5c",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 50.0
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T15:54:49+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-len256. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-180424_encoder_RuMedDaNet_tune_71067215",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 3e-05,
-      "batch_size": 16,
-      "epochs_requested": 25,
-      "patience": 25,
-      "max_length": 256,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "best_global_step": 264,
-      "source_dir": "danet-rubioroberta-s128-len256-full"
-    },
-    "config_hash": "71067215b3f3f390e4c3650340966bf5c7ebcacac6f441f1016c38d95107744d",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 58.59
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:04:24+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-len256-full. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-181351_encoder_RuMedDaNet_tune_7369815d",
-    "approach": "encoder",
+    "run_id": "20261112-183603_encoder-ft_RuMedDaNet_tune_583fd713",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
       "lr": 1e-05,
       "batch_size": 16,
-      "epochs_requested": 12,
-      "patience": 3,
-      "max_length": 256,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.05,
-      "bf16": false,
-      "best_global_step": 264,
-      "source_dir": "danet-rubioroberta-s128-lr1e5"
-    },
-    "config_hash": "7369815daa730656c5b08e047486105f9e80870eb6830d0c7393027f4a4dd942",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 50.0
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:13:51+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-lr1e5. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-182129_encoder_RuMedDaNet_tune_0cec46a6",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
       "epochs_requested": 15,
       "patience": 6,
       "max_length": 256,
       "warmup_ratio": 0.06,
       "weight_decay": 0.01,
       "bf16": false,
-      "text_mode": "concat",
+      "text_mode": "pair",
       "select_by": "accuracy",
-      "best_global_step": 106,
-      "source_dir": "danet-rubioroberta-s128-lr2e5-concat"
+      "head_epochs": 3,
+      "head_lr": 0.001,
+      "best_global_step": 792,
+      "source_dir": "danet-rubioroberta-s128-headthen1e5"
     },
-    "config_hash": "0cec46a62d925b37b2d061a4c17d7f6e7231184b9174ac0b7f9c908b2d573258",
+    "config_hash": "583fd7137a2c613146e2cc7be284528b78a5426a6d9ae7445a885039da962d47",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 50.0
+      "acc": 67.96875
     },
     "invalid_rate": 0.0,
     "usage": null,
     "code_commit": "imported-from-mednlp",
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:21:29+00:00",
+    "created_at": "2026-11-12T18:36:03+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-lr2e5-concat. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-headthen1e5. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-200715_encoder_RuMedDaNet_tune_d2684221",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "encoder_lr": 5e-06,
-      "best_epoch": 12,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s128-nliinit-enclr5e6"
-    },
-    "config_hash": "d26842212be666b15813c257f5d09421e734e98a4f8503c8dc621273b9939aa6",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 73.83
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T20:07:15+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-enclr5e6. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-203358_encoder_RuMedDaNet_tune_9f220c3f",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "nli_mix": 1052,
-      "best_epoch": 11,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s128-nliinit-mix1052"
-    },
-    "config_hash": "9f220c3fe0038f3a2864443305fe9bc4941c8e274a4d4b745df0fc3d6aab2f1c",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 75.39
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T20:33:58+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix1052. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-215101_encoder_RuMedDaNet_tune_b7d65062",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "nli_mix": 2104,
-      "danet_repeat": 2,
-      "best_epoch": 22,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s128-nliinit-mix2104-rep2"
-    },
-    "config_hash": "b7d65062569ad894c6f92982593414098e51748e30fc1b3998005dd1f20dba72",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 75.0
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T21:51:01+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix2104-rep2. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-232246_encoder_RuMedDaNet_tune_6fdfba1b",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "nli_mix": 3744,
-      "danet_repeat": 4,
-      "best_epoch": 1,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s128-nliinit-mix3744-rep4"
-    },
-    "config_hash": "6fdfba1bb65763c6be9133c10f792d9c60f50c490fcb12d1c37c8c718c4cfb19",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 73.05
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T23:22:46+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix3744-rep4. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-190536_encoder_RuMedDaNet_tune_d0c2da8a",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "best_epoch": 9,
-      "source_dir": "danet-rubioroberta-s128-official"
-    },
-    "config_hash": "d0c2da8a90db1f10117d617572bdec56e1d89022373e7bc649c85b5fb7ef98a7",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 71.48
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T19:05:36+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-official. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-193616_encoder_RuMedDaNet_tune_2db2d050",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "best_epoch": 23,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s128-official-nliinit"
-    },
-    "config_hash": "2db2d050880b58d0a2bbeaf0bb992db2f40fa8402a13f6fdca353840869cd955",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 75.78
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T19:36:16+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s128-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-210107_encoder_RuMedDaNet_tune_d95bb22f",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 256,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "nli_mix": 0,
-      "danet_repeat": 1,
-      "best_epoch": 2,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s256-official-nliinit"
-    },
-    "config_hash": "d95bb22fc69060f122234b3b68e6d667fba9fd21d7afac4681a583cc959ff76e",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 74.61
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T21:01:07+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s256-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-192058_encoder_RuMedDaNet_tune_2fc3ce17",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 42,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "best_epoch": 8,
-      "source_dir": "danet-rubioroberta-s42-official"
-    },
-    "config_hash": "2fc3ce179c4bbd63fcfd897a8d95a1158aae42aa2bb9ab15f87197e10b96effc",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 68.75
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T19:20:58+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s42-official. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-195125_encoder_RuMedDaNet_tune_40693892",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 42,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "best_epoch": 5,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s42-official-nliinit"
-    },
-    "config_hash": "4069389266910e3891f2e311be53c9f614344c167b114ad4782d7363d5014f6e",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 73.44
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T19:51:25+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s42-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-204731_encoder_RuMedDaNet_tune_1221b64c",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 7,
-      "lr": 2e-05,
-      "batch_size": 10,
-      "epochs": 25,
-      "max_length": 512,
-      "weight_decay": 0.0,
-      "recipe": "official-notebook",
-      "scheduler": "onecycle",
-      "loss": "bce",
-      "nli_mix": 0,
-      "danet_repeat": 1,
-      "best_epoch": 3,
-      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
-      "source_dir": "danet-rubioroberta-s7-official-nliinit"
-    },
-    "config_hash": "1221b64cfb9d7f840a804d18a0ad24f3b6589403ecfa39bce7c025e14f1f00b2",
-    "task": "RuMedDaNet",
-    "role": "tune",
-    "n_examples": 256,
-    "metrics": {
-      "acc": 74.61
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T20:47:31+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона danet-rubioroberta-s7-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-184017_encoder_RuMedDaNet_tune_bf98ef7b",
-    "approach": "encoder",
+    "run_id": "20261112-184017_encoder-ft_RuMedDaNet_tune_a1caab95",
+    "approach": "encoder-ft",
     "model": "deepvk/RuModernBERT-base",
     "params": {
       "seed": 128,
@@ -618,12 +288,12 @@
       "best_global_step": 198,
       "source_dir": "danet-rumodernbert-s128-headthen1e5"
     },
-    "config_hash": "bf98ef7b3a23fbf5b97943adeb6d824c7b56971186698787f6b8ea0df0314326",
+    "config_hash": "a1caab95af5d8d02b0c6ca7440da886e328d0810716c5ad7b1609f936c1d195a",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 53.52
+      "acc": 53.515625
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -634,73 +304,382 @@
     "notes": "Импорт из локального прогона danet-rumodernbert-s128-headthen1e5. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-181604_encoder_RuMedDaNet_tune_6d2228aa",
-    "approach": "encoder",
-    "model": "deepvk/RuModernBERT-base",
+    "run_id": "20261112-184925_encoder-ft_RuMedDaNet_tune_558655e5",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
-      "lr": 2e-05,
+      "lr": 1e-05,
       "batch_size": 16,
-      "epochs_requested": 10,
-      "patience": 3,
+      "epochs_requested": 15,
+      "patience": 6,
       "max_length": 256,
       "warmup_ratio": 0.06,
       "weight_decay": 0.01,
       "bf16": false,
-      "select_by": "loss",
-      "best_global_step": 132,
-      "source_dir": "danet-rumodernbert-s128-lr2e5"
+      "text_mode": "concat",
+      "select_by": "accuracy",
+      "head_epochs": 3,
+      "head_lr": 0.001,
+      "best_global_step": 660,
+      "source_dir": "danet-rubioroberta-s128-headthen1e5-concat"
     },
-    "config_hash": "6d2228aa36544c280f920da60aa2b7af9832857be7f7e3423b9f95c55996eb4a",
+    "config_hash": "558655e53aef5ced5b59e26e64f05569486620e04deeabbd93c4599d08afb2d0",
     "task": "RuMedDaNet",
     "role": "tune",
     "n_examples": 256,
     "metrics": {
-      "acc": 53.91
+      "acc": 66.015625
     },
     "invalid_rate": 0.0,
     "usage": null,
     "code_commit": "imported-from-mednlp",
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T18:16:04+00:00",
+    "created_at": "2026-11-12T18:49:25+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона danet-rumodernbert-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-headthen1e5-concat. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-150933_encoder_RuMedNLI_tune_f01f3d12",
-    "approach": "encoder",
+    "run_id": "20261112-190536_encoder-ft_RuMedDaNet_tune_277f41ed",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
-      "lr": 3e-05,
-      "batch_size": 16,
-      "epochs_requested": 25,
-      "patience": 5,
-      "max_length": 256,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "best_global_step": 7722,
-      "source_dir": "nli-rubioroberta-s128"
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "best_epoch": 9,
+      "source_dir": "danet-rubioroberta-s128-official"
     },
-    "config_hash": "f01f3d120818a3f08d3448b466318b09cb930e8e2ee81c3c60150b5a8bbd0e22",
-    "task": "RuMedNLI",
+    "config_hash": "277f41eda0bde9b3fc5eb4ac01e8031e867a04a0ea5535b226dd610231fb75d8",
+    "task": "RuMedDaNet",
     "role": "tune",
-    "n_examples": 1395,
+    "n_examples": 256,
     "metrics": {
-      "acc": 83.87
+      "acc": 71.484375
     },
     "invalid_rate": 0.0,
     "usage": null,
     "code_commit": "imported-from-mednlp",
     "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T15:09:33+00:00",
+    "created_at": "2026-11-12T19:05:36+00:00",
     "justification": null,
-    "notes": "Импорт из локального прогона nli-rubioroberta-s128. Подбор только по dev. Открытый test не пересматривался."
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-official. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-150933_encoder_RuMedNLI_final_f01f3d12",
-    "approach": "encoder",
+    "run_id": "20261112-192058_encoder-ft_RuMedDaNet_tune_d9b1d709",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 42,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "best_epoch": 8,
+      "source_dir": "danet-rubioroberta-s42-official"
+    },
+    "config_hash": "d9b1d7099b6b4ee7179e38679605efdd7db964196f236ea055f65cc71473529c",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 68.75
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T19:20:58+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s42-official. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "best_epoch": 23,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-official-nliinit"
+    },
+    "config_hash": "7ffa35f7de6b6f4388efca5d9e7ff15a41107be2e64020038660aae4e1d7250e",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 75.78125
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T19:36:16+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-195125_encoder-ft_RuMedDaNet_tune_5924791b",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 42,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "best_epoch": 5,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s42-official-nliinit"
+    },
+    "config_hash": "5924791bfc9238b8b4d2d9fc1da822a3a1a76d74b0efd29fc90e9fc15eafb683",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 73.4375
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T19:51:25+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s42-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-200715_encoder-ft_RuMedDaNet_tune_79c212b4",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "encoder_lr": 5e-06,
+      "best_epoch": 12,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-nliinit-enclr5e6"
+    },
+    "config_hash": "79c212b43fd49bfa829ceb85f5cd9f5ae20bad012122988e52518b7f406c7fa2",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 73.828125
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T20:07:15+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-enclr5e6. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-203358_encoder-ft_RuMedDaNet_tune_79d3a6ff",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "nli_mix": 1052,
+      "best_epoch": 11,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-nliinit-mix1052"
+    },
+    "config_hash": "79d3a6ff993b8eca753d09382d7a05e58de7d34f3064186da2868322b4414319",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 75.390625
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T20:33:58+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix1052. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-204731_encoder-ft_RuMedDaNet_tune_ab2e2d10",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 7,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "nli_mix": 0,
+      "danet_repeat": 1,
+      "best_epoch": 3,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s7-official-nliinit"
+    },
+    "config_hash": "ab2e2d1093927b2d605439f4f83fd52b2cb71bfba30ffc55970b584a10129e0e",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 74.609375
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T20:47:31+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s7-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-210107_encoder-ft_RuMedDaNet_tune_910679b8",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 256,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "nli_mix": 0,
+      "danet_repeat": 1,
+      "best_epoch": 2,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s256-official-nliinit"
+    },
+    "config_hash": "910679b8d3cbf281d974821645b983c9a19773c26a09664e9d5d93343cdeb46d",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 74.609375
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T21:01:07+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s256-official-nliinit. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-215101_encoder-ft_RuMedDaNet_tune_8b7435f4",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "nli_mix": 2104,
+      "danet_repeat": 2,
+      "best_epoch": 22,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-nliinit-mix2104-rep2"
+    },
+    "config_hash": "8b7435f429dfe5847d8c25380f9c65e42ee957d5945f9d8a9f7ca2a6aef49448",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 75.0
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T21:51:01+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix2104-rep2. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-232246_encoder-ft_RuMedDaNet_tune_097bcf93",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 10,
+      "epochs": 25,
+      "max_length": 512,
+      "weight_decay": 0.0,
+      "recipe": "official-notebook",
+      "scheduler": "onecycle",
+      "loss": "bce",
+      "nli_mix": 3744,
+      "danet_repeat": 4,
+      "best_epoch": 1,
+      "encoder_init": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722/model.safetensors",
+      "source_dir": "danet-rubioroberta-s128-nliinit-mix3744-rep4"
+    },
+    "config_hash": "097bcf93ad3d1acef5c0689ee56be58bae04af3d291966b0b337308bb217f89a",
+    "task": "RuMedDaNet",
+    "role": "tune",
+    "n_examples": 256,
+    "metrics": {
+      "acc": 73.046875
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T23:22:46+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона danet-rubioroberta-s128-nliinit-mix3744-rep4. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
@@ -715,12 +694,12 @@
       "best_global_step": 7722,
       "source_dir": "nli-rubioroberta-s128"
     },
-    "config_hash": "f01f3d120818a3f08d3448b466318b09cb930e8e2ee81c3c60150b5a8bbd0e22",
+    "config_hash": "8a8d53c4c563ca0eb9ac5ddfd95270b98d89ce313d1218c1bc4cfb095a6654cb",
     "task": "RuMedNLI",
     "role": "final",
     "n_examples": 1422,
     "metrics": {
-      "acc": 83.19
+      "acc": 83.19268635724332
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -731,8 +710,40 @@
     "notes": "Импорт из локального прогона nli-rubioroberta-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-151851_encoder_RuMedNLI_tune_cb369215",
-    "approach": "encoder",
+    "run_id": "20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 3e-05,
+      "batch_size": 16,
+      "epochs_requested": 25,
+      "patience": 5,
+      "max_length": 256,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "best_global_step": 7722,
+      "source_dir": "nli-rubioroberta-s128"
+    },
+    "config_hash": "8a8d53c4c563ca0eb9ac5ddfd95270b98d89ce313d1218c1bc4cfb095a6654cb",
+    "task": "RuMedNLI",
+    "role": "tune",
+    "n_examples": 1395,
+    "metrics": {
+      "acc": 83.87096774193549
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T15:09:33+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона nli-rubioroberta-s128. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-151851_encoder-ft_RuMedNLI_tune_5186f51a",
+    "approach": "encoder-ft",
     "model": "deepvk/RuModernBERT-base",
     "params": {
       "seed": 128,
@@ -747,12 +758,12 @@
       "best_global_step": 4914,
       "source_dir": "nli-rumodernbert-s128"
     },
-    "config_hash": "cb369215ede99820a80131c921c6e05a15b5955aed31c1b528f3a001e056110c",
+    "config_hash": "5186f51a7b3796139ca25bac7e91875d84f4acf30b1b2c5ec24c70e053ac5b07",
     "task": "RuMedNLI",
     "role": "tune",
     "n_examples": 1395,
     "metrics": {
-      "acc": 83.3
+      "acc": 83.29749103942652
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -763,8 +774,8 @@
     "notes": "Импорт из локального прогона nli-rumodernbert-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-153233_encoder_RuMedNLI_tune_e06e33db",
-    "approach": "encoder",
+    "run_id": "20261112-153233_encoder-ft_RuMedNLI_tune_24263e89",
+    "approach": "encoder-ft",
     "model": "ai-forever/ruRoberta-large",
     "params": {
       "seed": 128,
@@ -779,12 +790,12 @@
       "best_global_step": 2808,
       "source_dir": "nli-ruroberta-large-s128"
     },
-    "config_hash": "e06e33db998833a369c8becb310811d5a97f12b110ba92dd74a1f5dc07fa98be",
+    "config_hash": "24263e890b30d2e7aa1085d91dc5afa6eecbd0b5ded0e6affdd3c27265c3c9a4",
     "task": "RuMedNLI",
     "role": "tune",
     "n_examples": 1395,
     "metrics": {
-      "acc": 80.07
+      "acc": 80.07168458781362
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -795,8 +806,8 @@
     "notes": "Импорт из локального прогона nli-ruroberta-large-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-235133_encoder_RuMedSymptomRec_tune_5ce7491a",
-    "approach": "encoder",
+    "run_id": "20261112-235133_encoder-ft_RuMedSymptomRec_tune_45cb7202",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
@@ -815,13 +826,13 @@
       "best_global_step": 1705,
       "source_dir": "symptom-rubioroberta-s128"
     },
-    "config_hash": "5ce7491a7abc9e43fa6205ba6366bb0c3e6c633c0b847067a3db261a5f5790c8",
+    "config_hash": "45cb72020cf5d7c7c07e5f96834b664939f98383b046d49907f59062bd89f58e",
     "task": "RuMedSymptomRec",
     "role": "tune",
     "n_examples": 415,
     "metrics": {
-      "acc": 31.33,
-      "hit3": 46.75
+      "acc": 31.325301204819276,
+      "hit3": 46.74698795180723
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -832,82 +843,8 @@
     "notes": "Импорт из локального прогона symptom-rubioroberta-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261113-000214_encoder_RuMedSymptomRec_tune_f33b1573",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 16,
-      "epochs_requested": 12,
-      "patience": 3,
-      "max_length": 128,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "text_mode": "pair",
-      "select_by": "accuracy",
-      "head_epochs": 0,
-      "head_lr": 0.001,
-      "best_global_step": 1705,
-      "source_dir": "symptom-rubioroberta-s128-lr2e5"
-    },
-    "config_hash": "f33b1573dc657de87acc3e8cf8feb68e6c0900faa64e04678bd9233d0fa400ca",
-    "task": "RuMedSymptomRec",
-    "role": "tune",
-    "n_examples": 415,
-    "metrics": {
-      "acc": 35.18,
-      "hit3": 52.05
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-13T00:02:14+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона symptom-rubioroberta-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261113-003739_encoder_RuMedSymptomRec_tune_7107e189",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 16,
-      "epochs_requested": 20,
-      "patience": 5,
-      "max_length": 128,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "text_mode": "pair",
-      "select_by": "accuracy",
-      "head_epochs": 0,
-      "head_lr": 0.001,
-      "best_global_step": 2945,
-      "source_dir": "symptom-rubioroberta-s128-lr2e5-long"
-    },
-    "config_hash": "7107e1897f83b448d08b1d0e0e28e07c20ec85cad4ee43153b06c10093371caa",
-    "task": "RuMedSymptomRec",
-    "role": "tune",
-    "n_examples": 415,
-    "metrics": {
-      "acc": 42.41,
-      "hit3": 54.7
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-13T00:37:39+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона symptom-rubioroberta-s128-lr2e5-long. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-235500_encoder_RuMedSymptomRec_tune_0f69e0e3",
-    "approach": "encoder",
+    "run_id": "20261112-235500_encoder-ft_RuMedSymptomRec_tune_250199d1",
+    "approach": "encoder-ft",
     "model": "deepvk/RuModernBERT-base",
     "params": {
       "seed": 128,
@@ -926,12 +863,12 @@
       "best_global_step": 1550,
       "source_dir": "symptom-rumodernbert-s128"
     },
-    "config_hash": "0f69e0e3bf6c555993744f316088de9123425a07d981e846d58f2eb2e1e84bac",
+    "config_hash": "250199d1da189c271c1a1bf9d92887aaa0357e4c37a574e4aaad38365457710d",
     "task": "RuMedSymptomRec",
     "role": "tune",
     "n_examples": 415,
     "metrics": {
-      "acc": 27.71,
+      "acc": 27.710843373493976,
       "hit3": 40.0
     },
     "invalid_rate": 0.0,
@@ -943,8 +880,45 @@
     "notes": "Импорт из локального прогона symptom-rumodernbert-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261113-001450_encoder_RuMedSymptomRec_tune_1c87ef65",
-    "approach": "encoder",
+    "run_id": "20261113-000214_encoder-ft_RuMedSymptomRec_tune_3e01cc26",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs_requested": 12,
+      "patience": 3,
+      "max_length": 128,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "text_mode": "pair",
+      "select_by": "accuracy",
+      "head_epochs": 0,
+      "head_lr": 0.001,
+      "best_global_step": 1705,
+      "source_dir": "symptom-rubioroberta-s128-lr2e5"
+    },
+    "config_hash": "3e01cc263e7a115942b47653053067c1b55e68375ffe9779989ba08b611b4057",
+    "task": "RuMedSymptomRec",
+    "role": "tune",
+    "n_examples": 415,
+    "metrics": {
+      "acc": 35.18072289156626,
+      "hit3": 52.04819277108434
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-13T00:02:14+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона symptom-rubioroberta-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261113-001450_encoder-ft_RuMedSymptomRec_tune_54eaec2c",
+    "approach": "encoder-ft",
     "model": "ai-forever/ruRoberta-large",
     "params": {
       "seed": 128,
@@ -963,13 +937,13 @@
       "best_global_step": 1240,
       "source_dir": "symptom-ruroberta-large-s128"
     },
-    "config_hash": "1c87ef65cb0ab3cab055ac00d42caf096621ff038a69487b4e7273856e87f050",
+    "config_hash": "54eaec2c873a7f7f67667f7c2176970faf63390965cfd6b2a2d7c9e4c7054caf",
     "task": "RuMedSymptomRec",
     "role": "tune",
     "n_examples": 415,
     "metrics": {
-      "acc": 32.77,
-      "hit3": 49.16
+      "acc": 32.7710843373494,
+      "hit3": 49.1566265060241
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -980,8 +954,45 @@
     "notes": "Импорт из локального прогона symptom-ruroberta-large-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-232718_encoder_RuMedTop3_tune_641f8c65",
-    "approach": "encoder",
+    "run_id": "20261113-003739_encoder-ft_RuMedSymptomRec_tune_91286fb6",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs_requested": 20,
+      "patience": 5,
+      "max_length": 128,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "text_mode": "pair",
+      "select_by": "accuracy",
+      "head_epochs": 0,
+      "head_lr": 0.001,
+      "best_global_step": 2945,
+      "source_dir": "symptom-rubioroberta-s128-lr2e5-long"
+    },
+    "config_hash": "91286fb6a0a24e54cc8923a1b3bf11893e465a889a499ba195039e70dd7f92b0",
+    "task": "RuMedSymptomRec",
+    "role": "tune",
+    "n_examples": 415,
+    "metrics": {
+      "acc": 42.40963855421687,
+      "hit3": 54.69879518072289
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-13T00:37:39+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона symptom-rubioroberta-s128-lr2e5-long. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261112-232718_encoder-ft_RuMedTop3_tune_ac81c4fb",
+    "approach": "encoder-ft",
     "model": "alexyalunin/RuBioRoBERTa",
     "params": {
       "seed": 128,
@@ -1000,13 +1011,13 @@
       "best_global_step": 294,
       "source_dir": "top3-rubioroberta-s128"
     },
-    "config_hash": "641f8c65ca34ac933f5c6c8e65c35a6f783b57ff18a437683faa399a474d64a0",
+    "config_hash": "ac81c4fbf9b1f4880eda71be441befc4b5b0736efb8d5cf1d705a2367e8e24d3",
     "task": "RuMedTop3",
     "role": "tune",
     "n_examples": 848,
     "metrics": {
-      "acc": 10.26,
-      "hit3": 21.11
+      "acc": 10.25943396226415,
+      "hit3": 21.108490566037737
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -1017,45 +1028,8 @@
     "notes": "Импорт из локального прогона top3-rubioroberta-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261112-234453_encoder_RuMedTop3_tune_9616a1b3",
-    "approach": "encoder",
-    "model": "alexyalunin/RuBioRoBERTa",
-    "params": {
-      "seed": 128,
-      "lr": 2e-05,
-      "batch_size": 16,
-      "epochs_requested": 12,
-      "patience": 3,
-      "max_length": 256,
-      "warmup_ratio": 0.06,
-      "weight_decay": 0.01,
-      "bf16": false,
-      "text_mode": "pair",
-      "select_by": "accuracy",
-      "head_epochs": 0,
-      "head_lr": 0.001,
-      "best_global_step": 2352,
-      "source_dir": "top3-rubioroberta-s128-lr2e5"
-    },
-    "config_hash": "9616a1b340e0e4f0a0a318bba7fa6fd5ce8b1ad3de62c813a15561664469439f",
-    "task": "RuMedTop3",
-    "role": "tune",
-    "n_examples": 848,
-    "metrics": {
-      "acc": 46.46,
-      "hit3": 68.75
-    },
-    "invalid_rate": 0.0,
-    "usage": null,
-    "code_commit": "imported-from-mednlp",
-    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
-    "created_at": "2026-11-12T23:44:53+00:00",
-    "justification": null,
-    "notes": "Импорт из локального прогона top3-rubioroberta-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
-  },
-  {
-    "run_id": "20261112-233332_encoder_RuMedTop3_tune_fc8d6c1c",
-    "approach": "encoder",
+    "run_id": "20261112-233332_encoder-ft_RuMedTop3_tune_981da5a5",
+    "approach": "encoder-ft",
     "model": "deepvk/RuModernBERT-base",
     "params": {
       "seed": 128,
@@ -1074,13 +1048,13 @@
       "best_global_step": 2940,
       "source_dir": "top3-rumodernbert-s128"
     },
-    "config_hash": "fc8d6c1c8f84bb5095ba005e0b2382acb9ad144d96ad93e23e9fe232b23f33c7",
+    "config_hash": "981da5a5e41f29968db68f704e968e551c62250fc917b2e8068f3d024ab48643",
     "task": "RuMedTop3",
     "role": "tune",
     "n_examples": 848,
     "metrics": {
-      "acc": 45.28,
-      "hit3": 68.99
+      "acc": 45.283018867924525,
+      "hit3": 68.98584905660377
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -1091,8 +1065,45 @@
     "notes": "Импорт из локального прогона top3-rumodernbert-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261113-001013_encoder_RuMedTop3_tune_531cd217",
-    "approach": "encoder",
+    "run_id": "20261112-234453_encoder-ft_RuMedTop3_tune_ca2acc79",
+    "approach": "encoder-ft",
+    "model": "alexyalunin/RuBioRoBERTa",
+    "params": {
+      "seed": 128,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs_requested": 12,
+      "patience": 3,
+      "max_length": 256,
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "bf16": false,
+      "text_mode": "pair",
+      "select_by": "accuracy",
+      "head_epochs": 0,
+      "head_lr": 0.001,
+      "best_global_step": 2352,
+      "source_dir": "top3-rubioroberta-s128-lr2e5"
+    },
+    "config_hash": "ca2acc798d08d0551e3de890ad8ca78025d69fdd104b562ee2acc1cc12826722",
+    "task": "RuMedTop3",
+    "role": "tune",
+    "n_examples": 848,
+    "metrics": {
+      "acc": 46.4622641509434,
+      "hit3": 68.75
+    },
+    "invalid_rate": 0.0,
+    "usage": null,
+    "code_commit": "imported-from-mednlp",
+    "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+    "created_at": "2026-11-12T23:44:53+00:00",
+    "justification": null,
+    "notes": "Импорт из локального прогона top3-rubioroberta-s128-lr2e5. Подбор только по dev. Открытый test не пересматривался."
+  },
+  {
+    "run_id": "20261113-001013_encoder-ft_RuMedTop3_tune_0ed289ba",
+    "approach": "encoder-ft",
     "model": "ai-forever/ruRoberta-large",
     "params": {
       "seed": 128,
@@ -1111,13 +1122,13 @@
       "best_global_step": 2352,
       "source_dir": "top3-ruroberta-large-s128"
     },
-    "config_hash": "531cd2175c8046176ed705a2d625d6822c26ab815bd633ed54348b60aeb5929d",
+    "config_hash": "0ed289ba8f4b971563efd244c013030dc3430242cbcfb39a4e38b84c6871447e",
     "task": "RuMedTop3",
     "role": "tune",
     "n_examples": 848,
     "metrics": {
-      "acc": 48.7,
-      "hit3": 70.75
+      "acc": 48.70283018867924,
+      "hit3": 70.75471698113208
     },
     "invalid_rate": 0.0,
     "usage": null,
@@ -1128,8 +1139,8 @@
     "notes": "Импорт из локального прогона top3-ruroberta-large-s128. Подбор только по dev. Открытый test не пересматривался."
   },
   {
-    "run_id": "20261113-002652_encoder_RuMedTop3_tune_173efdd3",
-    "approach": "encoder",
+    "run_id": "20261113-002652_encoder-ft_RuMedTop3_tune_71752a7b",
+    "approach": "encoder-ft",
     "model": "ai-forever/ruRoberta-large",
     "params": {
       "seed": 128,
@@ -1148,13 +1159,13 @@
       "best_global_step": 1764,
       "source_dir": "top3-ruroberta-large-s128-long"
     },
-    "config_hash": "173efdd3d4241aaea504894509eaac4d293786afe65fa9bf96ede68f413e189e",
+    "config_hash": "71752a7b06894fe279d5272d6ab9f3d975c0e87b814e77451900e95fb70e18b0",
     "task": "RuMedTop3",
     "role": "tune",
     "n_examples": 848,
     "metrics": {
-      "acc": 47.05,
-      "hit3": 70.4
+      "acc": 47.051886792452834,
+      "hit3": 70.40094339622641
     },
     "invalid_rate": 0.0,
     "usage": null,

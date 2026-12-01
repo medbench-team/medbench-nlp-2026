@@ -1,8 +1,8 @@
 # Дообучение энкодеров (спека 006)
 
-Роль `tune` — открытый dev, по нему выбирались гиперпараметры и чекпоинт. Роль `final` — один прогон открытого test, без повторов. Метрики в процентах. Previous art ниже — открытый **test** статьи и README MedBench, не dev.
+Роль `tune` это открытый dev: по нему выбирались гиперпараметры и чекпоинт. Роль `final` это один прогон открытого test, без повторов. Метрики в процентах. Previous art в таблицах ниже взят с открытого **test** статьи и README MedBench, не с dev.
 
-Обучение: одна H100, fp32, отдельный venv. Веса в git не входят. Скрипты: `notebooks/encoders/`. Ответы: `results/runs/` с `approach=encoder`.
+Обучение: одна H100, fp32, отдельный venv. Веса в git не входят. Скрипты: `notebooks/encoders/`. Ответы: `results/runs/` с `approach=encoder-ft` (так же, как в `src/medbench/eval/README.md`). У выбранной конфигурации `tune` и `final` делят один `config_hash`: NLI `8a8d53c4`, DaNet `7ffa35f7`.
 
 ## RuMedNLI
 
@@ -26,7 +26,7 @@ Train 1052, dev 256, test 256. Классы сбалансированы. Пок
 |---|---:|---|
 | RuBio, lr 3e-5, pair, 256, ранняя остановка | 50.00 | Все ответы «да» |
 | RuBio, lr 3e-5, 25 эпох, CE | 58.59 | Пик на эпохе 4, дальше train loss → 0 |
-| RuBio, lr 1e-5, выбор по loss | 50.00 | В старом summary поле 0.693 — это loss, не accuracy |
+| RuBio, lr 1e-5, выбор по loss | 50.00 | В старом summary поле 0.693 хранит loss, не accuracy |
 | RuModernBERT, lr 2e-5, выбор по loss | 53.91 | По ходу accuracy была 56.3; loss выбрал ранний чекпоинт |
 | RuBio, склейка пробелом, batch 10, lr 2e-5 | 50.00 | Остановка, пока loss ещё около 0.72 |
 | RuBio, голова 1e-3, затем энкодер 2e-5 | 62.89 | Голова сама 55.1 |
@@ -55,7 +55,7 @@ Train 1052, dev 256, test 256. Классы сбалансированы. Пок
 | RuBERT, статья | 67.19 |
 | человек | 93.36 |
 
-Final совпал с опубликованной цифрой RuBioRoBERTa. Повтора test не было.
+Final совпал с опубликованной цифрой RuBioRoBERTa. Повтора test не было. В `results/leaderboard.md` у этой строки может стоять ★: 195 верных из 256 это 76.171875, а в previous art записано 76.17. Это та же цифра, не новый результат.
 
 В сохранённом stdout их ноутбука (`lb_submissions/SAI_junior/RuBioRoBERTa/RuMedDaNet.ipynb`) к эпохе 6 dev равен 78.52, а матрица train имеет 1308 строк при 1052 в `train_v1.jsonl`. Лишние 256 строк в обучение не добавлялись.
 
@@ -104,46 +104,46 @@ Dev, accuracy / Hit@3. Подбор по accuracy. Max length 128.
 
 ## Прогоны
 
-Полный список с `run_id` — в `reports/encoders/runs.json`. Финальные:
+Полный список с `run_id` лежит в `reports/encoders/runs.json`. Финальные прогоны имеют тот же `config_hash`, что и выбранный dev:
 
-- RuMedNLI, RuBioRoBERTa, final: test 83.19, исходный каталог `nli-rubioroberta-s128`
-- RuMedDaNet, перенос с NLI, seed 128, final: test 76.17, исходный каталог `danet-best-public-test`, чекпоинт из `danet-rubioroberta-s128-official-nliinit`
+- RuMedNLI, RuBioRoBERTa: `20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4`, test 83.19, каталог `nli-rubioroberta-s128`
+- RuMedDaNet, перенос с NLI, seed 128: `20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7`, test 76.17. Параметры совпадают с tune `danet-rubioroberta-s128-official-nliinit`. Ответы сняты один раз в `danet-best-public-test`.
 
 ## Индекс прогонов
 
 | run_id | Задача | Роль | Модель | Acc | Hit@3 | Исходный каталог |
 |---|---|---|---|---:|---:|---|
-| `20261113-001518_encoder_RuMedDaNet_final_87b9e308` | RuMedDaNet | final | RuBioRoBERTa | 76.17 |  | `danet-best-public-test` |
-| `20261112-183603_encoder_RuMedDaNet_tune_62fdd6cc` | RuMedDaNet | tune | RuBioRoBERTa | 67.97 |  | `danet-rubioroberta-s128-headthen1e5` |
-| `20261112-184925_encoder_RuMedDaNet_tune_2ecd3922` | RuMedDaNet | tune | RuBioRoBERTa | 66.02 |  | `danet-rubioroberta-s128-headthen1e5-concat` |
-| `20261112-182739_encoder_RuMedDaNet_tune_5364d7ab` | RuMedDaNet | tune | RuBioRoBERTa | 62.89 |  | `danet-rubioroberta-s128-headthen2e5` |
-| `20261112-155449_encoder_RuMedDaNet_tune_b526c6c9` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-len256` |
-| `20261112-180424_encoder_RuMedDaNet_tune_71067215` | RuMedDaNet | tune | RuBioRoBERTa | 58.59 |  | `danet-rubioroberta-s128-len256-full` |
-| `20261112-181351_encoder_RuMedDaNet_tune_7369815d` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-lr1e5` |
-| `20261112-182129_encoder_RuMedDaNet_tune_0cec46a6` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-lr2e5-concat` |
-| `20261112-200715_encoder_RuMedDaNet_tune_d2684221` | RuMedDaNet | tune | RuBioRoBERTa | 73.83 |  | `danet-rubioroberta-s128-nliinit-enclr5e6` |
-| `20261112-203358_encoder_RuMedDaNet_tune_9f220c3f` | RuMedDaNet | tune | RuBioRoBERTa | 75.39 |  | `danet-rubioroberta-s128-nliinit-mix1052` |
-| `20261112-215101_encoder_RuMedDaNet_tune_b7d65062` | RuMedDaNet | tune | RuBioRoBERTa | 75.00 |  | `danet-rubioroberta-s128-nliinit-mix2104-rep2` |
-| `20261112-232246_encoder_RuMedDaNet_tune_6fdfba1b` | RuMedDaNet | tune | RuBioRoBERTa | 73.05 |  | `danet-rubioroberta-s128-nliinit-mix3744-rep4` |
-| `20261112-190536_encoder_RuMedDaNet_tune_d0c2da8a` | RuMedDaNet | tune | RuBioRoBERTa | 71.48 |  | `danet-rubioroberta-s128-official` |
-| `20261112-193616_encoder_RuMedDaNet_tune_2db2d050` | RuMedDaNet | tune | RuBioRoBERTa | 75.78 |  | `danet-rubioroberta-s128-official-nliinit` |
-| `20261112-210107_encoder_RuMedDaNet_tune_d95bb22f` | RuMedDaNet | tune | RuBioRoBERTa | 74.61 |  | `danet-rubioroberta-s256-official-nliinit` |
-| `20261112-192058_encoder_RuMedDaNet_tune_2fc3ce17` | RuMedDaNet | tune | RuBioRoBERTa | 68.75 |  | `danet-rubioroberta-s42-official` |
-| `20261112-195125_encoder_RuMedDaNet_tune_40693892` | RuMedDaNet | tune | RuBioRoBERTa | 73.44 |  | `danet-rubioroberta-s42-official-nliinit` |
-| `20261112-204731_encoder_RuMedDaNet_tune_1221b64c` | RuMedDaNet | tune | RuBioRoBERTa | 74.61 |  | `danet-rubioroberta-s7-official-nliinit` |
-| `20261112-184017_encoder_RuMedDaNet_tune_bf98ef7b` | RuMedDaNet | tune | RuModernBERT-base | 53.52 |  | `danet-rumodernbert-s128-headthen1e5` |
-| `20261112-181604_encoder_RuMedDaNet_tune_6d2228aa` | RuMedDaNet | tune | RuModernBERT-base | 53.91 |  | `danet-rumodernbert-s128-lr2e5` |
-| `20261112-150933_encoder_RuMedNLI_tune_f01f3d12` | RuMedNLI | tune | RuBioRoBERTa | 83.87 |  | `nli-rubioroberta-s128` |
-| `20261112-150933_encoder_RuMedNLI_final_f01f3d12` | RuMedNLI | final | RuBioRoBERTa | 83.19 |  | `nli-rubioroberta-s128` |
-| `20261112-151851_encoder_RuMedNLI_tune_cb369215` | RuMedNLI | tune | RuModernBERT-base | 83.30 |  | `nli-rumodernbert-s128` |
-| `20261112-153233_encoder_RuMedNLI_tune_e06e33db` | RuMedNLI | tune | ruRoberta-large | 80.07 |  | `nli-ruroberta-large-s128` |
-| `20261112-235133_encoder_RuMedSymptomRec_tune_5ce7491a` | RuMedSymptomRec | tune | RuBioRoBERTa | 31.33 | 46.75 | `symptom-rubioroberta-s128` |
-| `20261113-000214_encoder_RuMedSymptomRec_tune_f33b1573` | RuMedSymptomRec | tune | RuBioRoBERTa | 35.18 | 52.05 | `symptom-rubioroberta-s128-lr2e5` |
-| `20261113-003739_encoder_RuMedSymptomRec_tune_7107e189` | RuMedSymptomRec | tune | RuBioRoBERTa | 42.41 | 54.70 | `symptom-rubioroberta-s128-lr2e5-long` |
-| `20261112-235500_encoder_RuMedSymptomRec_tune_0f69e0e3` | RuMedSymptomRec | tune | RuModernBERT-base | 27.71 | 40.00 | `symptom-rumodernbert-s128` |
-| `20261113-001450_encoder_RuMedSymptomRec_tune_1c87ef65` | RuMedSymptomRec | tune | ruRoberta-large | 32.77 | 49.16 | `symptom-ruroberta-large-s128` |
-| `20261112-232718_encoder_RuMedTop3_tune_641f8c65` | RuMedTop3 | tune | RuBioRoBERTa | 10.26 | 21.11 | `top3-rubioroberta-s128` |
-| `20261112-234453_encoder_RuMedTop3_tune_9616a1b3` | RuMedTop3 | tune | RuBioRoBERTa | 46.46 | 68.75 | `top3-rubioroberta-s128-lr2e5` |
-| `20261112-233332_encoder_RuMedTop3_tune_fc8d6c1c` | RuMedTop3 | tune | RuModernBERT-base | 45.28 | 68.99 | `top3-rumodernbert-s128` |
-| `20261113-001013_encoder_RuMedTop3_tune_531cd217` | RuMedTop3 | tune | ruRoberta-large | 48.70 | 70.75 | `top3-ruroberta-large-s128` |
-| `20261113-002652_encoder_RuMedTop3_tune_173efdd3` | RuMedTop3 | tune | ruRoberta-large | 47.05 | 70.40 | `top3-ruroberta-large-s128-long` |
+| `20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4` | RuMedNLI | final | RuBioRoBERTa | 83.19 |  | `nli-rubioroberta-s128` |
+| `20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4` | RuMedNLI | tune | RuBioRoBERTa | 83.87 |  | `nli-rubioroberta-s128` |
+| `20261112-151851_encoder-ft_RuMedNLI_tune_5186f51a` | RuMedNLI | tune | RuModernBERT-base | 83.30 |  | `nli-rumodernbert-s128` |
+| `20261112-153233_encoder-ft_RuMedNLI_tune_24263e89` | RuMedNLI | tune | ruRoberta-large | 80.07 |  | `nli-ruroberta-large-s128` |
+| `20261112-155449_encoder-ft_RuMedDaNet_tune_b4358fc4` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-len256` |
+| `20261112-180424_encoder-ft_RuMedDaNet_tune_438bf606` | RuMedDaNet | tune | RuBioRoBERTa | 58.59 |  | `danet-rubioroberta-s128-len256-full` |
+| `20261112-181351_encoder-ft_RuMedDaNet_tune_d6307ec3` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-lr1e5` |
+| `20261112-181604_encoder-ft_RuMedDaNet_tune_45ad4cd8` | RuMedDaNet | tune | RuModernBERT-base | 53.91 |  | `danet-rumodernbert-s128-lr2e5` |
+| `20261112-182129_encoder-ft_RuMedDaNet_tune_15f49dd1` | RuMedDaNet | tune | RuBioRoBERTa | 50.00 |  | `danet-rubioroberta-s128-lr2e5-concat` |
+| `20261112-182739_encoder-ft_RuMedDaNet_tune_66951301` | RuMedDaNet | tune | RuBioRoBERTa | 62.89 |  | `danet-rubioroberta-s128-headthen2e5` |
+| `20261112-183603_encoder-ft_RuMedDaNet_tune_583fd713` | RuMedDaNet | tune | RuBioRoBERTa | 67.97 |  | `danet-rubioroberta-s128-headthen1e5` |
+| `20261112-184017_encoder-ft_RuMedDaNet_tune_a1caab95` | RuMedDaNet | tune | RuModernBERT-base | 53.52 |  | `danet-rumodernbert-s128-headthen1e5` |
+| `20261112-184925_encoder-ft_RuMedDaNet_tune_558655e5` | RuMedDaNet | tune | RuBioRoBERTa | 66.02 |  | `danet-rubioroberta-s128-headthen1e5-concat` |
+| `20261112-190536_encoder-ft_RuMedDaNet_tune_277f41ed` | RuMedDaNet | tune | RuBioRoBERTa | 71.48 |  | `danet-rubioroberta-s128-official` |
+| `20261112-192058_encoder-ft_RuMedDaNet_tune_d9b1d709` | RuMedDaNet | tune | RuBioRoBERTa | 68.75 |  | `danet-rubioroberta-s42-official` |
+| `20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7` | RuMedDaNet | tune | RuBioRoBERTa | 75.78 |  | `danet-rubioroberta-s128-official-nliinit` |
+| `20261112-195125_encoder-ft_RuMedDaNet_tune_5924791b` | RuMedDaNet | tune | RuBioRoBERTa | 73.44 |  | `danet-rubioroberta-s42-official-nliinit` |
+| `20261112-200715_encoder-ft_RuMedDaNet_tune_79c212b4` | RuMedDaNet | tune | RuBioRoBERTa | 73.83 |  | `danet-rubioroberta-s128-nliinit-enclr5e6` |
+| `20261112-203358_encoder-ft_RuMedDaNet_tune_79d3a6ff` | RuMedDaNet | tune | RuBioRoBERTa | 75.39 |  | `danet-rubioroberta-s128-nliinit-mix1052` |
+| `20261112-204731_encoder-ft_RuMedDaNet_tune_ab2e2d10` | RuMedDaNet | tune | RuBioRoBERTa | 74.61 |  | `danet-rubioroberta-s7-official-nliinit` |
+| `20261112-210107_encoder-ft_RuMedDaNet_tune_910679b8` | RuMedDaNet | tune | RuBioRoBERTa | 74.61 |  | `danet-rubioroberta-s256-official-nliinit` |
+| `20261112-215101_encoder-ft_RuMedDaNet_tune_8b7435f4` | RuMedDaNet | tune | RuBioRoBERTa | 75.00 |  | `danet-rubioroberta-s128-nliinit-mix2104-rep2` |
+| `20261112-232246_encoder-ft_RuMedDaNet_tune_097bcf93` | RuMedDaNet | tune | RuBioRoBERTa | 73.05 |  | `danet-rubioroberta-s128-nliinit-mix3744-rep4` |
+| `20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7` | RuMedDaNet | final | RuBioRoBERTa | 76.17 |  | `danet-rubioroberta-s128-official-nliinit` |
+| `20261112-232718_encoder-ft_RuMedTop3_tune_ac81c4fb` | RuMedTop3 | tune | RuBioRoBERTa | 10.26 | 21.11 | `top3-rubioroberta-s128` |
+| `20261112-234453_encoder-ft_RuMedTop3_tune_ca2acc79` | RuMedTop3 | tune | RuBioRoBERTa | 46.46 | 68.75 | `top3-rubioroberta-s128-lr2e5` |
+| `20261112-233332_encoder-ft_RuMedTop3_tune_981da5a5` | RuMedTop3 | tune | RuModernBERT-base | 45.28 | 68.99 | `top3-rumodernbert-s128` |
+| `20261113-001013_encoder-ft_RuMedTop3_tune_0ed289ba` | RuMedTop3 | tune | ruRoberta-large | 48.70 | 70.75 | `top3-ruroberta-large-s128` |
+| `20261113-002652_encoder-ft_RuMedTop3_tune_71752a7b` | RuMedTop3 | tune | ruRoberta-large | 47.05 | 70.40 | `top3-ruroberta-large-s128-long` |
+| `20261112-235133_encoder-ft_RuMedSymptomRec_tune_45cb7202` | RuMedSymptomRec | tune | RuBioRoBERTa | 31.33 | 46.75 | `symptom-rubioroberta-s128` |
+| `20261113-000214_encoder-ft_RuMedSymptomRec_tune_3e01cc26` | RuMedSymptomRec | tune | RuBioRoBERTa | 35.18 | 52.05 | `symptom-rubioroberta-s128-lr2e5` |
+| `20261113-003739_encoder-ft_RuMedSymptomRec_tune_91286fb6` | RuMedSymptomRec | tune | RuBioRoBERTa | 42.41 | 54.70 | `symptom-rubioroberta-s128-lr2e5-long` |
+| `20261112-235500_encoder-ft_RuMedSymptomRec_tune_250199d1` | RuMedSymptomRec | tune | RuModernBERT-base | 27.71 | 40.00 | `symptom-rumodernbert-s128` |
+| `20261113-001450_encoder-ft_RuMedSymptomRec_tune_54eaec2c` | RuMedSymptomRec | tune | ruRoberta-large | 32.77 | 49.16 | `symptom-ruroberta-large-s128` |

@@ -89,6 +89,19 @@ ECG2Pathology исключена (сигналы ЭКГ, а не текст).
   RuMedTest — меток нет (проверено в 001), только сабмит `private_test` на сайт.
 - **Результат:** таблица «модель × задача» vs previous art + вывод для спек 005–007.
 
+### 006 `encoder-finetune`: подробнее
+
+Дообучение энкодеров на H100, без GPU на сервере проекта. В репозиторий входят скрипты
+`notebooks/encoders/`, отчёт `reports/encoders/finetune.md` и прогоны `results/runs/` с
+`approach=encoder-ft`.
+
+- Модели: `alexyalunin/RuBioRoBERTa`, `ai-forever/ruRoberta-large`, `deepvk/RuModernBERT-base`.
+  multilingual-e5 не запускался.
+- Задачи: RuMedNLI, RuMedDaNet, RuMedTop3, RuMedSymptomRec. RuMedNER и RuMedTest не входили.
+- Подбор только по dev. Открытый test открыт дважды и больше не пересматривался: NLI у
+  RuBioRoBERTa (83.19) и DaNet у переноса с NLI, seed 128 (76.17). `private_test` не читался.
+- Веса моделей в git не входят.
+
 ## Архитектура кода (закрепляется в 001–002)
 
 ```
