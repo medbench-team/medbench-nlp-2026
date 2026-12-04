@@ -1,0 +1,8 @@
+{
+  "method": "lora-sft",
+  "decode": "label-logprob",
+  "task": "RuMedSymptomRec",
+  "epoch": 2,
+  "topk": 3,
+  "trained_on": "RuMedNLI"
+}

@@ -58,3 +58,15 @@ Structured output здесь значит выбор метки по сумме 
 Previous art на этом test: 82.77 (RuBioRoBERTa). Zero-shot glm-5.3 на test: 86.99. LoRA со structured output на 3.99 п.п. выше RuBioRoBERTa и на 0.21 п.п. ниже glm-5.3. Свободная генерация той же LoRA остаётся на 68.64: ограничение ответа важнее, чем ещё одна эпоха. База без обучения даже со structured output — 55.06.
 
 Прогоны test: `20261204-095809_llm-lora_RuMedNLI_final_83d7c0f7` (генерация), `20261204-095817_llm-structured_RuMedNLI_final_9e561b63` (база), `20261204-095824_llm-lora_RuMedNLI_final_4aef1711` (LoRA + structured).
+
+## RuMedDaNet, открытый test, те же три сценария
+
+256 примеров, один прогон. LoRA здесь та, что училась только на NLI.
+
+| Сценарий | test |
+|---|---:|
+| База, structured output | **95.31** |
+| LoRA, structured output | **95.31** |
+| LoRA, свободная генерация | 75.78 |
+
+На DaNet дообучение NLI не сдвинуло structured output: база и LoRA совпали. Previous art 76.17, glm-5.3 на test 98.83. Прогоны: `20261204-121215_llm-structured_RuMedDaNet_final_1de7cd59`, `20261204-121222_llm-lora_RuMedDaNet_final_3b8bcb37`, `20261204-121229_llm-lora_RuMedDaNet_final_6aa9e3fa`.
