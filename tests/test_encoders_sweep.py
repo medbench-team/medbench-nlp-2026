@@ -38,3 +38,18 @@ def test_legacy_run_counts_as_seed(downloaded_config, tmp_path):
     assert has_seed("RuMedNLI", "org/m", "cccc3333", 128, tmp_path, legacy).run_id == old.meta.run_id
     assert has_seed("RuMedNLI", "org/m", "cccc3333", 42, tmp_path, legacy) is None
     assert seed_groups(tmp_path, legacy)[0].params == {"lr": 3e-5}
+
+
+def test_job_argv_round_trips_overrides(tmp_path):
+    import sys
+    from pathlib import Path
+
+    from rumed.config import parse_set
+    from rumed.sweep import Job, job_argv
+
+    cand = load_models()[0]
+    overrides = {"lr": 3e-5, "class_weights": "inv-sqrt", "encoder_init": "nli:508e3fba"}
+    argv = job_argv(Job("RuMedDaNet", cand, 42, overrides), Path("runs-ckpt"))
+    assert argv[:3] == [sys.executable, "-m", "rumed.run"]
+    assert argv[argv.index("--seed") + 1] == "42" and argv[argv.index("--model") + 1] == cand.key
+    assert parse_set(argv[argv.index("--set") + 1:]) == overrides

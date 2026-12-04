@@ -6,11 +6,15 @@ Stage a: the task grid on seed 128. Stage b: the best stage-a configuration of e
 42 and 7. Stage select-extended: RuMedNLI, seed 128, lr of the best short-list model of the same size.
 Tasks run NLI first (DaNet needs the NLI checkpoint of the same seed). Before every run the spent GPU
 hours are printed; at 80% of the budget the sweep stops and prints what to cut.
+
+Each run is a separate `python -m rumed.run` process: GPU memory, CUDA context and Python objects of
+one run are released by the OS before the next starts, and a crash of one run does not stop the sweep.
 """
 
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -55,6 +59,15 @@ class Job:
     def label(self) -> str:
         sets = " ".join(f"{k}={v}" for k, v in sorted(self.overrides.items()))
         return f"{self.task:<16} {self.cand.key:<20} seed {self.seed:<4} {sets}"
+
+
+def job_argv(job: Job, ckpt_dir: Path) -> list[str]:
+    """Command line of one run; `--set` values are read back by `rumed.config.parse_set`."""
+    argv = [sys.executable, "-m", "rumed.run", "--task", job.task, "--model", job.cand.key,
+            "--seed", str(job.seed), "--ckpt-dir", str(ckpt_dir)]
+    if job.overrides:
+        argv += ["--set", *(f"{k}={v}" for k, v in sorted(job.overrides.items()))]
+    return argv
 
 
 def _grid_keys(task: str, size: str) -> list[str]:
@@ -158,8 +171,6 @@ def main(argv: list[str] | None = None) -> None:
             print(f"  {job.label()} ~{job.minutes} мин{mark}")
         return
 
-    from rumed.run import RunError, run
-
     failed = []
     for i, job in enumerate(jobs, 1):
         spent = spent_hours()
@@ -169,11 +180,11 @@ def main(argv: list[str] | None = None) -> None:
             break
         print(f"[{i}/{len(jobs)}] {job.label()} (потрачено {spent:.1f} GPU-ч)", flush=True)
         try:
-            code = run(job.task, job.cand.key, job.seed, job.overrides, args.ckpt_dir)
-        except RunError as exc:
-            code = exc.code
-            print(f"  ошибка: {exc}", file=sys.stderr)
-        if code not in (0,):
+            code = subprocess.run(job_argv(job, args.ckpt_dir), check=False).returncode
+        except KeyboardInterrupt:
+            print("прервано: текущий прогон остановлен, остальные не запускались", file=sys.stderr)
+            sys.exit(130)
+        if code != 0:
             failed.append(f"{job.label()} → код {code}")
     if failed:
         print("не сошлись или упали:\n  " + "\n  ".join(failed))
