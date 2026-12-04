@@ -1,0 +1,8 @@
+# Multiclass head, top-3 by probability; the epoch is chosen by (acc + hit3) / 2 as in Overall.
+task: RuMedTop3
+recipe: hf-trainer
+defaults: {text_mode: single, max_length: 256, batch_size: 16, epochs: 20, patience: 4, warmup_ratio: 0.06, weight_decay: 0.01, select_metric: acc+hit3}
+grid:
+  base: {lr: [2.0e-5, 3.0e-5], class_weights: [none, inv-sqrt]}
+  large: {lr: [2.0e-5, 3.0e-5], class_weights: [none, inv-sqrt]}
+seeds: {stage_a: [128], stage_b: [42, 7]}

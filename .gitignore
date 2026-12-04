@@ -231,3 +231,7 @@ __marimo__/
 
 # Submission archives (rebuilt from results/runs)
 /results/submissions/
+
+# Encoder checkpoints on the GPU machine (spec 012)
+/runs-ckpt/
+/logs/
