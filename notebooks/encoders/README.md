@@ -64,3 +64,30 @@ uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-ex
 3 — нет данных или NLI-чекпоинта (DaNet учится от NLI той же модели и seed), 4 — модель выдаёт один
 ответ на всё. `rumed.sweep` перед каждым прогоном печатает потраченные GPU-часы и останавливается
 на 80% бюджета (`--budget-hours`, по умолчанию 40). Всё обучение — fp32.
+
+Выбор, test и отчёт (CPU, кроме `rumed.final`, которому нужны чекпоинты в `runs-ckpt/`):
+
+```bash
+uv run python -m rumed.select                 # таблица модель × задача, dev-Overall, план финалов
+uv run python -m rumed.select --write         # reports/encoders/selection.json + tune-строки overall_rows.yaml
+git add reports/encoders/selection.json configs/encoders/overall_rows.yaml && git commit  # до любого test
+uv run python -m rumed.final --selection reports/encoders/selection.json [--dry-run]
+uv run medbench eval leaderboard && uv run python -m rumed.report
+```
+
+## Как добавить модель
+
+1. Добавьте запись в `configs/encoders/models.yaml`:
+   `key` (`[a-z0-9-]+`, уникальный), `checkpoint` (id на Hugging Face), `revision` (полный sha
+   коммита, 40 символов — `huggingface_hub.HfApi().model_info(id).sha`), `group`
+   (`medical` | `russian` | `modernbert`), `size` (`base` | `large` — от него зависит сетка),
+   `list` (`short` | `extended`), `add_prefix_space: true` для byte-level BPE (RoBERTa-подобные,
+   нужно для NER), `status: active`.
+2. Проверьте без GPU: `uv run python -m rumed.config grid --task RuMedNLI --model <key>` и
+   `uv run python -m rumed.sweep --task all --models <key> --stage a --dry-run`.
+3. Расширенный список сначала проходит отбор:
+   `rumed.sweep --task RuMedNLI --models <key> --stage select-extended`; порог — лучший NLI dev
+   короткого списка того же seed минус 1 п.п. (таблица в `rumed.report`). Прошла — `status: passed`,
+   затем `--models passed --stage a` и `--stage b`; нет — `status: stopped`.
+4. Сетку задачи меняют только в `configs/encoders/<task>.yaml` (новая точка = новая конфигурация со
+   своим `group_hash`; старые прогоны остаются). Подбор — только по `tune`.

@@ -10,6 +10,7 @@ from medbench.eval.predictions import Prediction
 from medbench.eval.runs import save_run
 
 PREV = Path("configs/previous_art.yaml")
+NO_ROWS = Path("configs/encoders/__absent__.yaml")  # leaderboard without spec-012 composite rows
 TASKS = ["RuMedTop3", "RuMedSymptomRec", "RuMedDaNet", "RuMedNLI", "RuMedNER"]
 
 
@@ -39,7 +40,7 @@ def results(downloaded_config, tmp_path):
 
 
 def test_tables_are_separated(results):
-    lb = build_leaderboard(results, PREV)
+    lb = build_leaderboard(results, PREV, NO_ROWS)
     assert {r.system.split(" · ")[0] for r in lb.final} == {"oracle", "naive"}
     assert [r.system.split(" · ")[0] for r in lb.tune] == ["oracle"]
     assert any(r.system == "RuBioRoBERTa" for r in lb.previous_open)
@@ -47,20 +48,20 @@ def test_tables_are_separated(results):
 
 
 def test_overall_only_for_complete_sets(results):
-    lb = build_leaderboard(results, PREV)
+    lb = build_leaderboard(results, PREV, NO_ROWS)
     rows = {r.system.split(" · ")[0]: r for r in lb.final}
     assert rows["oracle"].overall == pytest.approx(100.0)
     assert rows["naive"].overall is None
 
 
 def test_best_previous_excludes_human_and_site(results):
-    lb = build_leaderboard(results, PREV)
+    lb = build_leaderboard(results, PREV, NO_ROWS)
     assert lb.best_previous["RuMedDaNet"] == pytest.approx(76.17)
     assert lb.best_previous["RuMedNLI"] == pytest.approx(82.77)
 
 
 def test_markdown_marks_sota_delta_and_justification(results):
-    text = render_markdown(build_leaderboard(results, PREV))
+    text = render_markdown(build_leaderboard(results, PREV, NO_ROWS))
     assert "★" in text and "(+" in text
     assert "†" in text and "перезапуск после фикса" in text
     assert "## Закрытый test сайта" in text and "89.30" in text
@@ -68,7 +69,7 @@ def test_markdown_marks_sota_delta_and_justification(results):
 
 
 def test_write_files(results):
-    md, js = write_leaderboard(build_leaderboard(results, PREV), results)
+    md, js = write_leaderboard(build_leaderboard(results, PREV, NO_ROWS), results)
     assert md.is_file() and js.is_file()
 
 
@@ -84,5 +85,5 @@ def test_previous_art_validation(tmp_path):
 def test_leaderboard_speed(results):
     start = time.perf_counter()
     for _ in range(10):
-        build_leaderboard(results, PREV)
+        build_leaderboard(results, PREV, NO_ROWS)
     assert time.perf_counter() - start < 10

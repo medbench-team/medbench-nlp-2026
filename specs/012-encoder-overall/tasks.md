@@ -92,7 +92,8 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 **Independent Test**: в отчёте таблица отбора: модель, dev NLI, порог (лучшее среднее короткого − 1 п.п.), решение `passed`/`stopped`
 
-- [ ] T027 [US3] 🖥 Реализовать стадию `select-extended` в `notebooks/encoders/src/rumed/sweep.py` и печать таблицы отбора в `rumed.select` (порог: dev ≥ лучшее среднее NLI короткого списка − 1 п.п., research.md R10); тест на синтетическом реестре в `tests/test_encoders_select.py::test_extended_gate`
+- [X] T027 [US3] 🖥 Реализовать стадию `select-extended` в `notebooks/encoders/src/rumed/sweep.py` и печать таблицы отбора в `rumed.select` (порог: dev ≥ лучшее среднее NLI короткого списка − 1 п.п., research.md R10); тест на синтетическом реестре в `tests/test_encoders_select.py::test_extended_gate`
+  - Реализация: стадия в `rumed/sweep.py`; таблица отбора печатается в `rumed.report` (раздел «Отбор расширенного списка»), а не в `rumed.select`.
 - [ ] T028 [US3] ⚡ Отбор: `uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended`; недоступный чекпоинт → `status: skipped` с причиной в `configs/encoders/models.yaml`
 - [ ] T029 [US3] 🖥 Обновить `status` (`passed`/`stopped`) в `configs/encoders/models.yaml` по таблице отбора; коммит
 - [ ] T030 [US3] ⚡ Прошедшие отбор: `rumed.sweep --task all --models passed --stage a`, затем `--stage b`; при угрозе бюджету урезать по FR-022 (сначала их задачи сверх NLI); коммит и push `results/runs/`
@@ -109,14 +110,14 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 ### Tests for User Story 1 — 🖥 CPU
 
-- [ ] T031 [P] [US1] 🖥 Тест `tests/test_encoders_select.py`: на синтетическом реестре правила research.md R6 — лучшая конфигурация пары по среднему, ничья → меньший разброс → меньше эпох; dev-Overall модели; главная строка = max dev-Overall (ничья → меньшая модель); сборная = max на задачу (ничья → конфигурация главной строки); на test — лучший по dev seed (ничья → меньший seed); существующий final переиспользуется; `planned_finals` ≤ 8, иначе ошибка; конфигурация с n_seeds < 3 без пояснения → ошибка
-- [ ] T032 [P] [US1] 🖥 Тест `tests/test_leaderboard_rows.py`: `overall_rows.yaml` с пятью прогонами во `tmp_path` даёт строку с Overall = `medbench.eval.overall`; ошибки с именем строки: нет `run_id`, не та роль, не та задача, разные `model` у `single-model`, не все пять задач; без файла сводка как раньше
+- [X] T031 [P] [US1] 🖥 Тест `tests/test_encoders_select.py`: на синтетическом реестре правила research.md R6 — лучшая конфигурация пары по среднему, ничья → меньший разброс → меньше эпох; dev-Overall модели; главная строка = max dev-Overall (ничья → меньшая модель); сборная = max на задачу (ничья → конфигурация главной строки); на test — лучший по dev seed (ничья → меньший seed); существующий final переиспользуется; `planned_finals` ≤ 8, иначе ошибка; конфигурация с n_seeds < 3 без пояснения → ошибка
+- [X] T032 [P] [US1] 🖥 Тест `tests/test_leaderboard_rows.py`: `overall_rows.yaml` с пятью прогонами во `tmp_path` даёт строку с Overall = `medbench.eval.overall`; ошибки с именем строки: нет `run_id`, не та роль, не та задача, разные `model` у `single-model`, не все пять задач; без файла сводка как раньше
 
 ### Implementation for User Story 1
 
-- [ ] T033 [US1] 🖥 Реализовать `notebooks/encoders/src/rumed/select.py`: правила R6, печать таблиц, `--write` пишет `reports/encoders/selection.json` (схема data-model.md: `rules_version`, `per_pair`, `dev_overall`, `single_model`, `composite`, `planned_finals`) и tune-версию строк в `configs/encoders/overall_rows.yaml`
-- [ ] T034 [US1] 🖥 Добавить составные строки в `src/medbench/eval/leaderboard.py`: чтение `configs/encoders/overall_rows.yaml` (pydantic, `kind: single-model|composite`, `role: final|tune`, `runs: {task: run_id}`), строки в `Leaderboard.final`/`Leaderboard.tune` с подписью `name` и Overall по `OVERALL_TASKS`; валидация по data-model.md (OverallRow)
-- [ ] T035 [US1] 🖥 Реализовать `notebooks/encoders/src/rumed/final.py`: предусловия — `selection.json` закоммичен (`git log -1 -- reports/encoders/selection.json`) и не изменён (`git diff --quiet`), чекпоинты выбранных seed есть; предсказание `get_role(task, "final")` через функции предсказания T015/T021/T016; `save_run(role="final")` с теми же `params` (тот же `config_hash`), `notes="selection_commit=<sha>"`; запись `final_run_id` в `selection.json` и final-версии строк в `overall_rows.yaml`; `--dry-run`
+- [X] T033 [US1] 🖥 Реализовать `notebooks/encoders/src/rumed/select.py`: правила R6, печать таблиц, `--write` пишет `reports/encoders/selection.json` (схема data-model.md: `rules_version`, `per_pair`, `dev_overall`, `single_model`, `composite`, `planned_finals`) и tune-версию строк в `configs/encoders/overall_rows.yaml`
+- [X] T034 [US1] 🖥 Добавить составные строки в `src/medbench/eval/leaderboard.py`: чтение `configs/encoders/overall_rows.yaml` (pydantic, `kind: single-model|composite`, `role: final|tune`, `runs: {task: run_id}`), строки в `Leaderboard.final`/`Leaderboard.tune` с подписью `name` и Overall по `OVERALL_TASKS`; валидация по data-model.md (OverallRow)
+- [X] T035 [US1] 🖥 Реализовать `notebooks/encoders/src/rumed/final.py`: предусловия — `selection.json` закоммичен (`git log -1 -- reports/encoders/selection.json`) и не изменён (`git diff --quiet`), чекпоинты выбранных seed есть; предсказание `get_role(task, "final")` через функции предсказания T015/T021/T016; `save_run(role="final")` с теми же `params` (тот же `config_hash`), `notes="selection_commit=<sha>"`; запись `final_run_id` в `selection.json` и final-версии строк в `overall_rows.yaml`; `--dry-run`
 - [ ] T036 [US1] 🖥 Переобучение SymptomRec по ролям, если выбранная конфигурация — прогон PR #7 на сырых данных (research.md R3): `rumed.select` помечает такую пару `needs_retrain`, она обучается ⚡ по T014 на seed 128/42/7 до выбора — описать правило в `notebooks/encoders/README.md`
 - [ ] T037 [US1] 🖥 Записать правило выбора в `reports/encoders/overall.md` (раздел «Правило выбора», FR-003) до первого test; `uv run python -m rumed.select --write`; коммит `reports/encoders/selection.json configs/encoders/overall_rows.yaml reports/encoders/overall.md` и push (ADR-025)
 - [ ] T038 [US1] ⚡ `uv run python -m rumed.final --selection reports/encoders/selection.json --dry-run`, затем без `--dry-run`; убедиться, что новых `final` ≤ 8 и повторный запуск ничего не открывает; коммит и push `results/runs/`, `selection.json`, `overall_rows.yaml`
@@ -143,14 +144,15 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 **Independent Test**: добавить в `models.yaml` временную запись (например, `cointegrated/rubert-tiny2`), `rumed.run --dry-run` проходит для всех пяти задач
 
-- [ ] T042 [US5] 🖥 Раздел «Как добавить модель» в `notebooks/encoders/README.md`: запись в `configs/encoders/models.yaml` (поля и правила Candidate), команды `rumed.run`/`rumed.sweep`, правило выбора и запрет test до коммита выбора
-- [ ] T043 [US5] 🖥 Проверка из Independent Test через `--dry-run` (без GPU); временную запись не коммитить
+- [X] T042 [US5] 🖥 Раздел «Как добавить модель» в `notebooks/encoders/README.md`: запись в `configs/encoders/models.yaml` (поля и правила Candidate), команды `rumed.run`/`rumed.sweep`, правило выбора и запрет test до коммита выбора
+- [X] T043 [US5] 🖥 Проверка из Independent Test через `--dry-run` (без GPU); временную запись не коммитить
 
 ---
 
 ## Phase 8: Polish & Cross-Cutting Concerns — 🖥 CPU
 
 - [ ] T044 [P] Реализовать `notebooks/encoders/src/rumed/report.py` и сгенерировать `reports/encoders/overall.md` (FR-016): dev «модель × задача», отбор, test двух строк vs статья и TF-IDF, выводы про размер и домен, GPU-часы по моделям и задачам (сумма ≤ ~40, SC-009), индекс прогонов
+  - Модуль `rumed/report.py` готов (проверен на текущем реестре); `overall.md` генерируется после финалов на GPU-машине.
 - [ ] T045 [P] SC-006: `uv run medbench eval rescore` для всех новых прогонов (цикл по `results/runs/*encoder-ft*` с `code_commit` ≠ `imported-from-mednlp`) — без расхождений
 - [ ] T046 `docs/ROADMAP.md` (FR-021, после попадания `aaf4499` в `dev`): «Где мы сейчас» — NER, Top3, SymptomRec, Overall; статус раздела 3; строка «012 encoder-overall» с ID холста в таблице холстов; цвет блока 006/012 на холсте «00 Roadmap» (`29b61eea-cd59-4c5d-9e9e-197c99294fa8`)
 - [ ] T047 `uv run pytest`; прогнать quickstart.md §0 и §5 на сервере; отметить выполненные задачи `[X]` в этом файле; обновить описание PR #8 (итоговые цифры, число final, GPU-часы)
