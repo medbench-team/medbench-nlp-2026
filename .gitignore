@@ -234,3 +234,4 @@ __marimo__/
 
 # Encoder checkpoints on the GPU machine (spec 012)
 /runs-ckpt/
+/logs/

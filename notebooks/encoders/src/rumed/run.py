@@ -5,7 +5,7 @@
 Data only through roles: train for training, tune for the epoch. The best checkpoint stays in
 <ckpt-dir>/<task>/<model>/<group8>-s<seed>/ (outside git) for DaNet and for `rumed.final`.
 Exit codes: 0 done or already there; 2 configuration error; 3 no data or checkpoint; 4 saved, but
-the model collapsed to one answer.
+the model collapsed to one answer; 1 a training error (with its traceback).
 """
 
 from __future__ import annotations
@@ -126,8 +126,11 @@ def run(task: str, model_key: str, seed: int, overrides: dict[str, Any], ckpt_di
 
     from rumed.data import load_role
 
-    cand = candidate(model_key)
-    params = build_params(task, cand, seed, overrides, ckpt_dir, results_dir)
+    try:
+        cand = candidate(model_key)
+        params = build_params(task, cand, seed, overrides, ckpt_dir, results_dir)
+    except (KeyError, ValueError) as exc:  # only configuration errors; training errors keep their traceback
+        raise RunError(2, f"ошибка конфигурации: {exc}") from exc
     gh = group_hash(task, cand.checkpoint, params)[:8]
     out_dir = ckpt_path(ckpt_dir, task, cand, params)
     from rumed.registry import has_seed
@@ -171,13 +174,15 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
     try:
-        code = run(args.task, args.model, args.seed, parse_set(args.set), args.ckpt_dir, args.dry_run, args.force)
+        overrides = parse_set(args.set)
+    except ValueError as exc:
+        print(f"ошибка конфигурации: {exc}", file=sys.stderr)
+        sys.exit(2)
+    try:
+        code = run(args.task, args.model, args.seed, overrides, args.ckpt_dir, args.dry_run, args.force)
     except RunError as exc:
         print(f"ошибка: {exc}", file=sys.stderr)
         code = exc.code
-    except (KeyError, ValueError) as exc:
-        print(f"ошибка конфигурации: {exc}", file=sys.stderr)
-        code = 2
     sys.exit(code)
 
 

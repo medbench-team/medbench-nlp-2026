@@ -73,6 +73,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
         metric_for_best_model="select", greater_is_better=True, save_total_limit=1,
         bf16=False, fp16=False, max_grad_norm=1.0, logging_steps=50, seed=params["seed"],
         data_seed=params["seed"], dataloader_num_workers=0, report_to="none", remove_unused_columns=False,
+        disable_tqdm=True,  # plain log lines (loss, eval_select per epoch) instead of \r progress bars
     )
     trainer_cls = WeightedTrainer if class_weights else Trainer
     trainer = trainer_cls(
@@ -103,7 +104,8 @@ def predict_logits(trainer_or_model, dataset, collator, batch_size: int = 64):
         trainer = trainer_or_model
     else:
         args = TrainingArguments(output_dir="/tmp/rumed-predict", per_device_eval_batch_size=batch_size,
-                                 report_to="none", remove_unused_columns=False, bf16=False, fp16=False)
+                                 report_to="none", remove_unused_columns=False, bf16=False, fp16=False,
+                                 disable_tqdm=True)
         trainer = Trainer(model=trainer_or_model, args=args, data_collator=collator)
     out = trainer.predict(dataset)
     return out.predictions[0] if isinstance(out.predictions, tuple) else out.predictions
