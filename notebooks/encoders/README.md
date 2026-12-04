@@ -23,3 +23,44 @@ export PYTHONPATH=notebooks/encoders/src
 | `scripts/tfidf_floor.py` | Символьный TF-IDF для сверки пола Top3 и SymptomRec. Официальный linear уже есть в `medbench baselines`. |
 
 Открытый test запускался дважды и больше не пересматривался: RuMedNLI у RuBioRoBERTa и RuMedDaNet у лучшего чекпоинта по dev. `private_test` не читался.
+
+## Спека 012: все пять задач и Overall
+
+Новый код читает данные **только через роли проекта** (`medbench.data.get_role`): `train` — обучение,
+`tune` (открытый dev) — выбор эпохи и конфигурации, `final` (открытый test) — один раз на выбранную
+конфигурацию. Роль `submit` (`private_test`) запрещена. `MEDBENCH_ROOT` и `load_split` нужны только для
+воспроизведения прогонов спеки 006 скриптами выше: сырой train содержит дубли test (ADR-014).
+
+Установка на GPU-машине (torch с индекса cu124 ставится только с группой `encoders`):
+
+```bash
+uv sync --group encoders
+uv run medbench data download && uv run medbench data verify
+export PYTHONPATH=notebooks/encoders/src
+```
+
+| Модуль | Зачем |
+|---|---|
+| `configs/encoders/models.yaml` | Кандидаты: ключ, чекпоинт HF, полный sha ревизии, размер, список, статус. |
+| `configs/encoders/<task>.yaml` | Рецепт задачи, значения по умолчанию, сетка стадии A по размеру, seed стадий A и B. |
+| `configs/encoders/legacy_runs.yaml` | Прогоны PR #7, засчитанные как seed 128 конфигурации спеки 012. |
+| `src/rumed/config.py` | Валидация конфигов, развёртка сетки, `group_hash` (конфигурация без seed). |
+| `src/rumed/run.py` | Один прогон модель × задача × seed → `tune` в `results/runs/`, чекпоинт в `runs-ckpt/`. |
+| `src/rumed/sweep.py` | Пакет прогонов по стадиям с учётом бюджета GPU-часов. |
+| `src/rumed/registry.py` | Группы seed по конфигурации: среднее, разброс, лучший seed, GPU-часы. |
+| `src/rumed/train.py`, `danet.py`, `ner.py` | Головы: классификация (NLI, Top3, SymptomRec), цикл ноутбука DaNet, NER по токенам. |
+
+Команды (контракт — `specs/012-encoder-overall/contracts/encoders-cli.md`):
+
+```bash
+uv run python -m rumed.config grid --task RuMedNER --model rubert-base      # точки сетки и их group
+uv run python -m rumed.run --task RuMedNER --model rubert-base --seed 128 --set lr=5e-5 [--dry-run]
+uv run python -m rumed.sweep --task all --models short --stage a [--dry-run]  # затем --stage b
+uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended
+```
+
+`rumed.run` идемпотентен: прогон той же конфигурации и seed (в том числе засчитанный из PR #7) не
+повторяется, нужен `--force`. Коды выхода: 0 — готово или уже есть, 2 — ошибка конфигурации,
+3 — нет данных или NLI-чекпоинта (DaNet учится от NLI той же модели и seed), 4 — модель выдаёт один
+ответ на всё. `rumed.sweep` перед каждым прогоном печатает потраченные GPU-часы и останавливается
+на 80% бюджета (`--budget-hours`, по умолчанию 40). Всё обучение — fp32.

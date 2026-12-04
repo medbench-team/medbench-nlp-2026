@@ -1,7 +1,11 @@
-"""Load public RuMedBench splits.
+"""Load RuMedBench data for encoder fine-tuning.
 
-private_test files are intentionally not readable through this module.
-They have no gold labels and are reserved for a single final submission.
+Spec 012 trains only through the project roles (`load_role`, backed by `medbench.data.get_role`):
+`train` for training, `tune` (open dev) for epochs and configurations, `final` (open test) once per
+chosen configuration. The `submit` role (private_test) is refused here.
+
+`load_split` reads raw files under MEDBENCH_ROOT and is kept only to reproduce the PR #7 runs
+(scripts/ of spec 006); raw train still holds the duplicates of test that the roles remove (ADR-014).
 """
 
 from __future__ import annotations
@@ -116,3 +120,38 @@ def summarize(task: str) -> dict:
             },
         }
     return {"task": task, "splits": splits}
+
+
+# --- spec 012: roles -------------------------------------------------------------------------
+
+ROLES = ("train", "tune", "final")
+PAIR_TASKS = ("RuMedNLI", "RuMedDaNet")
+CLASSIF_TASKS = ("RuMedTop3", "RuMedSymptomRec")
+
+
+def load_role(task: str, role: str, config=None) -> list:
+    """Examples of `task` for a role via `medbench.data.get_role`; `submit` is refused."""
+    if role not in ROLES:
+        raise ValueError(f"role must be one of {ROLES}, got {role!r}: private_test is never read for training")
+    from medbench.data import get_role
+
+    return list(get_role(task, role, config))
+
+
+def example_texts(example) -> tuple[str, ...]:
+    """Input texts of an example: a pair for NLI/DaNet, one text for Top3/SymptomRec."""
+    task = str(example.task)
+    if task == "RuMedNLI":
+        return (example.premise, example.hypothesis)
+    if task == "RuMedDaNet":
+        return (example.context, example.question)
+    if task in CLASSIF_TASKS:
+        return (example.text,)
+    raise ValueError(f"{task} has no text inputs; NER uses example.tokens")
+
+
+def example_label(example):
+    """Gold label: a class for classification tasks, the tag sequence for NER."""
+    if str(example.task) == "RuMedNER":
+        return list(example.tags)
+    return example.label

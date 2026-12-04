@@ -1,0 +1,13 @@
+# Encoder candidates of spec 012 (research.md R1). Revisions are Hub commit shas checked 2026-12-04;
+# every run records the revision in params, so an update on the Hub cannot change a result.
+# size picks the lr grid (base / large); add_prefix_space is used for NER with byte-level BPE tokenizers.
+- {key: rubioroberta, checkpoint: alexyalunin/RuBioRoBERTa, revision: 217675e7dfa775d526378387e5e3f55860ac1823, group: medical, size: large, list: short, add_prefix_space: true, status: active}
+- {key: rubert-base, checkpoint: DeepPavlov/rubert-base-cased, revision: 4036cab694767a299f2b9e6492909664d9414229, group: russian, size: base, list: short, add_prefix_space: false, status: active}
+- {key: ruroberta-large, checkpoint: ai-forever/ruRoberta-large, revision: 5192d064ca6ac67c14c40e017ce41612e010f05f, group: russian, size: large, list: short, add_prefix_space: true, status: active}
+- {key: rumodernbert-base, checkpoint: deepvk/RuModernBERT-base, revision: 797f7ff2a4c6e873525e7c3f0a2afb5746bd226f, group: modernbert, size: base, list: short, add_prefix_space: true, status: active}
+- {key: rubiobert, checkpoint: alexyalunin/RuBioBERT, revision: 71ae05adc183712747a2c382a26ff5460def068c, group: medical, size: base, list: extended, add_prefix_space: false, status: active}
+- {key: sapbert-xlmr, checkpoint: cambridgeltl/SapBERT-UMLS-2020AB-all-lang-from-XLMR, revision: 47b6bd041ba61311584bb2494edfda5c7d9b719f, group: medical, size: base, list: extended, add_prefix_space: false, status: active}
+- {key: rubert-large, checkpoint: ai-forever/ruBert-large, revision: efdc76b4678bc5c9a51642a4a5364371a89cea96, group: russian, size: large, list: extended, add_prefix_space: false, status: active}
+- {key: ruelectra-large, checkpoint: ai-forever/ruElectra-large, revision: 558aeaa464d28e9399a93fa5e806cda0d11c372b, group: russian, size: large, list: extended, add_prefix_space: false, status: active}
+- {key: sbert-large-nlu-ru, checkpoint: ai-forever/sbert_large_nlu_ru, revision: 89deeaa197d9d146e5763ac1f5fe32bf66817126, group: russian, size: large, list: extended, add_prefix_space: false, status: active}
+- {key: mmbert-base, checkpoint: jhu-clsp/mmBERT-base, revision: c5955035435e2bf121cde7f3c8863ef52ff35d82, group: modernbert, size: base, list: extended, add_prefix_space: true, status: active}

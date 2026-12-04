@@ -1,0 +1,38 @@
+# PR #7 runs (spec 006) counted as seed 128 of a spec-012 configuration (research.md R6, T007).
+# A run joins a group only when its recipe matches the grid point: NLI lr=3e-5 (25 epochs,
+# patience 5, len 256, bs 16, warmup 0.06, wd 0.01); DaNet official notebook, lr 2e-5, encoder from
+# NLI s128 of group 508e3fba. Raw train of NLI/DaNet equals role `train` (no test duplicates, ADR-014).
+# `set` = grid values of the group, for stage B. group_hash: `python -m rumed.config hash ...`.
+# Not mapped: DaNet seeds 42/7/256 (encoder from NLI s128, not from their own seed), DaNet tuning
+# runs with other recipes, Top3/SymptomRec (epoch chosen by acc only, other epochs; SymptomRec train
+# also held 1 test duplicate).
+- run_id: 20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4
+  group_hash: 508e3fba70a308e6dbdd011f8a3ff50130229fb80c0a05dfb4b98f148617ff5c
+  seed: 128
+  set: {lr: 3.0e-5}
+  note: RuBioRoBERTa NLI, PR #7
+- run_id: 20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4
+  group_hash: 508e3fba70a308e6dbdd011f8a3ff50130229fb80c0a05dfb4b98f148617ff5c
+  seed: 128
+  set: {lr: 3.0e-5}
+  note: RuBioRoBERTa NLI final 83.19, PR #7
+- run_id: 20261112-151851_encoder-ft_RuMedNLI_tune_5186f51a
+  group_hash: 71f39e839c6a602b6752297a82cb8c18c488c0564b67cfb7dcc951c20cf275a2
+  seed: 128
+  set: {lr: 3.0e-5}
+  note: RuModernBERT-base NLI, PR #7
+- run_id: 20261112-153233_encoder-ft_RuMedNLI_tune_24263e89
+  group_hash: 522fcffa7df5c75632d45b91030f18a6442e88dfc638dbafb3d8f2ea0ae2da0a
+  seed: 128
+  set: {lr: 3.0e-5}
+  note: ruRoberta-large NLI, PR #7
+- run_id: 20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7
+  group_hash: e55f265cd4d54b6b9eb8bc33476fc104e15b42fef91b39cfd3db86c10c2dae5c
+  seed: 128
+  set: {lr: 2.0e-5, encoder_init: "nli:508e3fba"}
+  note: RuBioRoBERTa DaNet, official notebook + NLI init, PR #7
+- run_id: 20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7
+  group_hash: e55f265cd4d54b6b9eb8bc33476fc104e15b42fef91b39cfd3db86c10c2dae5c
+  seed: 128
+  set: {lr: 2.0e-5, encoder_init: "nli:508e3fba"}
+  note: RuBioRoBERTa DaNet final 76.17, PR #7

@@ -1,0 +1,8 @@
+# Token classification, IOB, label on the first subtoken (research.md R4); epoch by (acc + f1) / 2.
+task: RuMedNER
+recipe: token-cls
+defaults: {max_length: 256, batch_size: 16, epochs: 15, patience: 4, warmup_ratio: 0.06, weight_decay: 0.01, ner_stride_words: 32, select_metric: acc+f1}
+grid:
+  base: {lr: [3.0e-5, 5.0e-5]}
+  large: {lr: [2.0e-5, 3.0e-5]}
+seeds: {stage_a: [128], stage_b: [42, 7]}
