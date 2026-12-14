@@ -22,8 +22,8 @@ def split_gap(text):
     return text, ""
 
 
-def encode(text, tok, length):
-    left, right = split_gap(text)
+def encode(text, tok, length, at_end=False):
+    left, right = (text, "") if at_end else split_gap(text)
     a = tok.encode(left, add_special_tokens=False)
     b = tok.encode(" " + right if right and right[0].isalnum() else right, add_special_tokens=False)
     space = length - 3
@@ -104,7 +104,7 @@ def fit(cand, params, train, dev, dest):
     ids_by_label = {label: i for i, label in enumerate(labels)}
     tok = hf.load_tokenizer(cand.checkpoint, cand.revision)
     model = build(cand, params, labels, tok)
-    inputs, valid = [[encode(e.text, tok, params["max_length"]) for e in group] for group in (train, dev)]
+    inputs, valid = [[encode(e.text, tok, params["max_length"], params.get("at_end", False)) for e in group] for group in (train, dev)]
     targets = torch.tensor([ids_by_label[e.label] for e in train], device="cuda")
     gold = np.array([ids_by_label.get(e.label, -1) for e in dev])
     weights = None

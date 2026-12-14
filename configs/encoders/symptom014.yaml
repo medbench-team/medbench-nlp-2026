@@ -12,3 +12,5 @@ jobs:
   gapbio7: {model: rubioroberta, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1, seed: 7}
   gaprob42: {model: ruroberta-large, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1, seed: 42}
   gaprob7: {model: ruroberta-large, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1, seed: 7}
+  endrob: {model: ruroberta-large, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1, at_end: true}
+  longrob: {model: ruroberta-large, recipe: cloze, head_lr: 0.0002, init_norm: 0.65, lr: 0.00001, epochs: 16, patience: 4, warmup_ratio: 0.1}

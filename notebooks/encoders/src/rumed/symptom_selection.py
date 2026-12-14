@@ -30,7 +30,7 @@ def logits(run, examples, labels):
         assert cand.revision == p["revision"]
         model = cloze.build(cand, p, labels, tok)
         model.load_state_dict(load_file(path / "gap.safetensors"))
-        rows = [cloze.encode(e.text, tok, p["max_length"]) for e in examples]
+        rows = [cloze.encode(e.text, tok, p["max_length"], p.get("at_end", False)) for e in examples]
         return cloze.infer(model, tok, rows, p)
 
     from transformers import DataCollatorWithPadding
