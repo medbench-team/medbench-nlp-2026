@@ -64,7 +64,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
 
     out_dir = Path(out_dir)
     work = out_dir / "trainer"
-    checkpoint = get_last_checkpoint(str(work)) if work.is_dir() else None
+    checkpoint = get_last_checkpoint(str(work)) if work.is_dir() and params.get("scheduler") != "cosine" else None
     if params.get("recipe") == "lora":
         from rumed.lora import attach
         model = attach(model, params)
@@ -74,10 +74,10 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
     args = TrainingArguments(
         output_dir=str(work), learning_rate=params["lr"], per_device_train_batch_size=params["batch_size"],
         per_device_eval_batch_size=max(32, params["batch_size"]), num_train_epochs=params["epochs"],
-        weight_decay=params.get("weight_decay", 0.0), warmup_steps=warmup_steps, lr_scheduler_type="linear",
-        eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
+        weight_decay=params.get("weight_decay", 0.0), warmup_steps=warmup_steps, lr_scheduler_type=params.get("scheduler", "linear"),
+        eval_strategy="epoch", save_strategy="best" if params.get("scheduler") == "cosine" else "epoch", load_best_model_at_end=True,
         metric_for_best_model="select", greater_is_better=True, save_total_limit=1,
-        restore_callback_states_from_checkpoint=True,
+        restore_callback_states_from_checkpoint=True, save_only_model=params.get("scheduler") == "cosine",
         bf16=params.get("mixed_bf16", False), fp16=False, max_grad_norm=1.0, logging_steps=50, seed=params["seed"],
         data_seed=params["seed"], dataloader_num_workers=0, report_to="none", remove_unused_columns=False,
         disable_tqdm=True,  # plain log lines (loss, eval_select per epoch) instead of \r progress bars

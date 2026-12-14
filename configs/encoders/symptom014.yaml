@@ -1,0 +1,7 @@
+defaults: {recipe: full, batch_size: 32, epochs: 10, patience: 10, weight_decay: 0.01, warmup_ratio: 0.30, lr: 0.00003, scheduler: cosine, max_length: 128, select_metric: acc+hit3, class_weights: none, seed: 128, mixed_bf16: true, text_mode: single}
+jobs:
+  rob: {model: ruroberta-large}
+  mm: {model: mmbert-base}
+  bio: {model: rubioroberta, mixed_bf16: false}
+  rob32: {model: ruroberta-large, recipe: lora, rank: 32, alpha: 64, lr: 0.0003, targets: [query, value], dropout: 0.05}
+  mm64: {model: mmbert-base, recipe: lora, rank: 64, alpha: 128, lr: 0.0003, targets: [Wqkv], dropout: 0.05}
