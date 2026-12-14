@@ -13,6 +13,7 @@ from medbench.eval.metrics import OVERALL_TASKS, TaskMetrics, overall
 from medbench.eval.runs import RESULTS_DIR, RunMeta, list_runs
 
 PREVIOUS_ART = Path("configs/previous_art.yaml")
+OVERALL_ROWS = Path("configs/encoders/overall_rows.yaml")
 ALLOWED = {
     TaskName.NLI: {"acc"}, TaskName.DANET: {"acc"}, TaskName.TEST: {"acc"},
     TaskName.TOP3: {"acc", "hit3"}, TaskName.SYMPTOM_REC: {"acc", "hit3"}, TaskName.NER: {"acc", "f1"},
@@ -79,8 +80,61 @@ def _our_rows(runs: list[RunMeta], role: Role) -> list[Row]:
     return list(rows.values())
 
 
-def build_leaderboard(results_dir: Path | str = RESULTS_DIR, previous_art: Path | str = PREVIOUS_ART) -> Leaderboard:
+class OverallRowSpec(BaseModel):
+    """A row built from runs of different configurations (spec 012, research R7)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    kind: Literal["single-model", "composite"]
+    role: Literal["final", "tune"]
+    runs: dict[TaskName, str]
+
+    @model_validator(mode="after")
+    def _five_tasks(self) -> "OverallRowSpec":
+        if set(self.runs) != set(OVERALL_TASKS):
+            raise ValueError(f"{self.name}: нужны ровно задачи {list(OVERALL_TASKS)}, есть {sorted(map(str, self.runs))}")
+        return self
+
+
+def load_overall_rows(path: Path | str = OVERALL_ROWS) -> list[OverallRowSpec]:
+    path = Path(path)
+    if not path.is_file():
+        return []
+    return [OverallRowSpec.model_validate(x) for x in yaml.safe_load(path.read_text(encoding="utf-8")) or []]
+
+
+def _composite_rows(runs: list[RunMeta], role: Role, specs: list[OverallRowSpec]) -> list[Row]:
+    by_id = {r.run_id: r for r in runs}
+    rows = []
+    for spec in (s for s in specs if s.role == role.value):
+        row = Row(system=spec.name)
+        models = set()
+        for task, run_id in spec.runs.items():
+            m = by_id.get(run_id)
+            if m is None:
+                raise ValueError(f"{spec.name}: нет прогона {run_id}")
+            if m.task != task or m.role is not role:
+                raise ValueError(f"{spec.name}: {run_id} — это {m.task}/{m.role.value}, а нужен {task}/{role.value}")
+            if not m.metrics:
+                raise ValueError(f"{spec.name}: у {run_id} нет метрик")
+            models.add(m.model)
+            row.metrics[str(task)] = m.metrics
+            row.runs[str(task)] = run_id
+            if m.justification:
+                row.justifications[str(task)] = m.justification
+        if spec.kind == "single-model" and len(models) != 1:
+            raise ValueError(f"{spec.name}: single-model, но модели разные: {sorted(models)}")
+        row.metrics = {t: row.metrics[t] for t in OVERALL_TASKS}
+        row.overall = overall({t: _tm(v) for t, v in row.metrics.items()})
+        rows.append(row)
+    return rows
+
+
+def build_leaderboard(results_dir: Path | str = RESULTS_DIR, previous_art: Path | str = PREVIOUS_ART,
+                      overall_rows: Path | str = OVERALL_ROWS) -> Leaderboard:
     runs = list_runs(results_dir)
+    specs = load_overall_rows(overall_rows)
     prev = load_previous_art(previous_art)
     prev_open = [Row(system=p.system, metrics={str(t): v for t, v in p.metrics.items()}, overall=p.overall,
                      source=p.source, ours=False) for p in prev if p.test == "open"]
@@ -91,7 +145,8 @@ def build_leaderboard(results_dir: Path | str = RESULTS_DIR, previous_art: Path 
         scores = [_tm(p.metrics[t]).score for p in prev if p.test == "open" and not p.human and t in p.metrics]
         if scores:
             best[t] = max(scores)
-    return Leaderboard(final=_our_rows(runs, Role.FINAL), tune=_our_rows(runs, Role.TUNE),
+    return Leaderboard(final=_composite_rows(runs, Role.FINAL, specs) + _our_rows(runs, Role.FINAL),
+                       tune=_composite_rows(runs, Role.TUNE, specs) + _our_rows(runs, Role.TUNE),
                        previous_open=prev_open, site=site, best_previous=best)
 
 

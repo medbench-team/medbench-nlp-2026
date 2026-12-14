@@ -1,0 +1,9 @@
+# Notebook loop of the RuBioRoBERTa submission (PR #7, R2): 512 tokens, 75% of the window for context,
+# OneCycle, BCE; the encoder starts from the NLI checkpoint of the same model and seed (encoder_init: nli).
+task: RuMedDaNet
+recipe: official-notebook
+defaults: {max_length: 512, context_share: 0.75, batch_size: 10, epochs: 25, weight_decay: 0.0, scheduler: onecycle, loss: bce, encoder_init: nli, select_metric: acc}
+grid:
+  base: {lr: [2.0e-5]}
+  large: {lr: [2.0e-5]}
+seeds: {stage_a: [128], stage_b: [42, 7]}
