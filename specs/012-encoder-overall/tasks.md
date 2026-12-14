@@ -133,8 +133,8 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 - [X] T036 [US1] 🖥 Переобучение SymptomRec по ролям, если выбранная конфигурация — прогон PR #7 на сырых данных (research.md R3): `rumed.select` помечает такую пару `needs_retrain`, она обучается ⚡ по T014 на seed 128/42/7 до выбора — описать правило в `notebooks/encoders/README.md`
   - Не требуется: прогоны Top3/SymptomRec из PR #7 не внесены в `configs/encoders/legacy_runs.yaml`, поэтому `rumed.select` их не выбирает; эти задачи обучаются заново по ролям в стадии A.
 - [X] T037 [US1] 🖥 Записать правило выбора в `reports/encoders/overall.md` (раздел «Правило выбора», FR-003) до первого test; `uv run python -m rumed.select --write`; коммит `reports/encoders/selection.json configs/encoders/overall_rows.yaml reports/encoders/overall.md` и push (ADR-025)
-- [ ] T038 [US1] ⚡ `uv run python -m rumed.final --selection reports/encoders/selection.json --dry-run`, затем без `--dry-run`; убедиться, что новых `final` ≤ 8 и повторный запуск ничего не открывает; коммит и push `results/runs/`, `selection.json`, `overall_rows.yaml`
-- [ ] T039 [US1] 🖥 `uv run medbench eval leaderboard` → `results/leaderboard.{md,json}` со строками «одна модель» и «сборная» рядом с 71.54 и TF-IDF; коммит
+- [X] T038 [US1] ⚡ `uv run python -m rumed.final --selection reports/encoders/selection.json --dry-run`, затем без `--dry-run`; убедиться, что новых `final` ≤ 8 и повторный запуск ничего не открывает; коммит и push `results/runs/`, `selection.json`, `overall_rows.yaml`
+- [X] T039 [US1] 🖥 `uv run medbench eval leaderboard` → `results/leaderboard.{md,json}` со строками «одна модель» и «сборная» рядом с 71.54 и TF-IDF; коммит
 
 **Checkpoint**: первый Overall энкодеров в сводке — главный результат спеки.
 
@@ -146,7 +146,7 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 **Independent Test**: холст открыт без кода — видны модели, поток GPU ↔ сервер, правило выбора, итоговый Overall; холст указан в plan.md и в таблице холстов `docs/ROADMAP.md`
 
-- [ ] T040 [US4] 🖥 Обновить холст `65defa38-6b2a-4437-b7dc-3817911bba9c` (`get_manual` в начале сессии): блок «Итог реализации» (`res`) — Overall двух строк vs 71.54, выбранные конфигурации по задачам, GPU-часы, отличия от плана; исправить блоки, если реализация отличается (не рисовать копию); `check_layout`, скриншот, `version_write action=save` с меткой «012 итог»
+- [X] T040 [US4] 🖥 Обновить холст `65defa38-6b2a-4437-b7dc-3817911bba9c` (`get_manual` в начале сессии): блок «Итог реализации» (`res`) — Overall двух строк vs 71.54, выбранные конфигурации по задачам, GPU-часы, отличия от плана; исправить блоки, если реализация отличается (не рисовать копию); `check_layout`, скриншот, `version_write action=save` с меткой «012 итог»
 - [X] T041 [US4] 🖥 Новые решения, принятые по ходу (например, изменение сетки или порога отбора), — стикеры ADR-026+ на «03 Decisions (ADR)» (`eaa9345d-c899-4fed-b265-af4bc1833afc`); отменённые — перекрасить в серый; `version_write action=save`
 
 ---
@@ -164,13 +164,23 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 ## Phase 8: Polish & Cross-Cutting Concerns — 🖥 CPU
 
-- [ ] T044 [P] Реализовать `notebooks/encoders/src/rumed/report.py` и сгенерировать `reports/encoders/overall.md` (FR-016): dev «модель × задача», отбор, test двух строк vs статья и TF-IDF, выводы про размер и домен, GPU-часы по моделям и задачам (сумма ≤ ~40, SC-009), индекс прогонов
+- [X] T044 [P] Реализовать `notebooks/encoders/src/rumed/report.py` и сгенерировать `reports/encoders/overall.md` (FR-016): dev «модель × задача», отбор, test двух строк vs статья и TF-IDF, выводы про размер и домен, GPU-часы по моделям и задачам (сумма ≤ ~40, SC-009), индекс прогонов
   - Модуль `rumed/report.py` готов (проверен на текущем реестре); `overall.md` генерируется после финалов на GPU-машине.
-- [ ] T045 [P] SC-006: `uv run medbench eval rescore` для всех новых прогонов (цикл по `results/runs/*encoder-ft*` с `code_commit` ≠ `imported-from-mednlp`) — без расхождений
+- [X] T045 [P] SC-006: `uv run medbench eval rescore` для всех новых прогонов (цикл по `results/runs/*encoder-ft*` с `code_commit` ≠ `imported-from-mednlp`) — без расхождений
 - [ ] T046 `docs/ROADMAP.md` (FR-021, после попадания `aaf4499` в `dev`): «Где мы сейчас» — NER, Top3, SymptomRec, Overall; статус раздела 3; строка «012 encoder-overall» с ID холста в таблице холстов; цвет блока 006/012 на холсте «00 Roadmap» (`29b61eea-cd59-4c5d-9e9e-197c99294fa8`)
 - [ ] T047 `uv run pytest`; прогнать quickstart.md §0 и §5 на сервере; отметить выполненные задачи `[X]` в этом файле; обновить описание PR #8 (итоговые цифры, число final, GPU-часы)
 
 ---
+
+### Проверка результата 14.12.2026
+
+- T037–T039. Выбор 8a57e10 предшествует семи новым final в 06954f0. Повторный план пуст.
+- T040–T041. Версия «012 итог» №2, решения №10. Проверены компоновка и снимок 012.
+- T044–T045. Сводка и отчёт сформированы, метрики 24 прогонов пересчитаны без расхождений.
+- T046. Локальная дорожная карта обновлена. После включения aaf4499 и PR #8 в dev
+  остаётся сверить объединённую таблицу и цвет 006/012 на «00 Roadmap».
+- T047. Проверены §0 и §5, 248 тестов прошли. Текст для PR #8 подготовлен в
+  `reports/encoders/pr-8.md`. Публикация отложена по согласованию с пользователем.
 
 ## Dependencies & Execution Order
 

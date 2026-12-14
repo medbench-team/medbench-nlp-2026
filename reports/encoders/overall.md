@@ -40,28 +40,35 @@
 
 | Строка | Задача | Модель | Группа | Seed | Dev | Dev по seed | Test |
 |---|---|---|---|---:|---:|---:|---:|
-| Одна | Top3 | RuModernBERT-base | 3122b82b | 128 | 55.90 | 55.90 (n=1) | — |
-| Одна | SymptomRec | RuModernBERT-base | 78dc1710 | 128 | 32.17 | 32.17 (n=1) | — |
-| Одна | DaNet | RuModernBERT-base | 291c0f34 | 128 | 66.02 | 66.02 (n=1) | — |
-| Одна | NLI | RuModernBERT-base | 71f39e83 | 128 | 82.34 | 82.34 (n=1) | — |
-| Одна | NER | RuModernBERT-base | ca65fc5a | 128 | 87.20 | 87.20 (n=1) | — |
-| Сборная | Top3 | RuBioRoBERTa | 3795f9c7 | 128 | 59.20 | 59.20 (n=1) | — |
-| Сборная | SymptomRec | RuModernBERT-base | 78dc1710 | 128 | 32.17 | 32.17 (n=1) | — |
+| Одна | Top3 | RuModernBERT-base | 3122b82b | 128 | 55.90 | 55.90 (n=1) | 54.68 |
+| Одна | SymptomRec | RuModernBERT-base | 78dc1710 | 128 | 32.17 | 32.17 (n=1) | 33.13 |
+| Одна | DaNet | RuModernBERT-base | 291c0f34 | 128 | 66.02 | 66.02 (n=1) | 64.84 |
+| Одна | NLI | RuModernBERT-base | 71f39e83 | 128 | 82.34 | 82.34 (n=1) | 79.47 |
+| Одна | NER | RuModernBERT-base | ca65fc5a | 128 | 87.20 | 87.20 (n=1) | 85.16 |
+| Сборная | Top3 | RuBioRoBERTa | 3795f9c7 | 128 | 59.20 | 59.20 (n=1) | 58.88 |
+| Сборная | SymptomRec | RuModernBERT-base | 78dc1710 | 128 | 32.17 | 32.17 (n=1) | 33.13 |
 | Сборная | DaNet | RuBioRoBERTa | e55f265c | 128 | 75.78 | 75.78 (n=1) | 76.17 |
 | Сборная | NLI | RuBioRoBERTa | 508e3fba | 128 | 83.87 | 83.87 (n=1) | 83.19 |
-| Сборная | NER | RuBioRoBERTa | 08e7ad4f | 128 | 88.22 | 88.22 (n=1) | — |
+| Сборная | NER | RuBioRoBERTa | 08e7ad4f | 128 | 88.22 | 88.22 (n=1) | 88.51 |
 
 ADR-026: бюджет 5 GPU-ч.
 
 ## Открытый test: две строки Overall
 
-Финалов ещё нет: строки появятся после `rumed.final`.
-
 | Строка | Top3 | SymptomRec | DaNet | NLI | NER | Overall |
 |---|---|---|---|---|---|---|
+| encoder-ft · deepvk/RuModernBERT-base (одна модель) | 44.16 / 65.21 | 26.27 / 40.00 | 64.84 | 79.47 | 96.62 / 73.69 | **63.46** |
+| encoder-ft · сборная (лучшая модель на задачу) | 46.59 / 71.17 | 26.27 / 40.00 | 76.17 | 83.19 | 97.32 / 79.70 | **67.98** |
 | TF-IDF + CRF (наш) | 49.51 / 71.90 | 30.36 / 48.67 | 51.95 | 59.56 | 94.28 / 62.12 | 57.99 |
 | RuBioRoBERTa (статья) | 46.72 / 72.87 | 44.01 / 58.95 | 76.17 | 82.77 | 97.19 / 77.81 | 71.54 |
 | TF-IDF + LogReg/CRF (статья) | 49.76 / 72.75 | 32.05 / 49.40 | 51.95 | 59.70 | 94.40 / 62.89 | 58.46 |
+
+### Разница со статьёй
+
+Из разницы по каждой задаче в Overall входит одна пятая. Для NER отдельно показываем F1 по сущностям.
+
+- **encoder-ft · deepvk/RuModernBERT-base (одна модель)**. Разница по Overall -8.08 п.п. Наибольшее отставание на RuMedSymptomRec (-18.35 п.п., вклад в Overall -3.67 п.п.). NER F1 73.69% при 77.81% в статье.
+- **encoder-ft · сборная (лучшая модель на задачу)**. Разница по Overall -3.56 п.п. Наибольшее отставание на RuMedSymptomRec (-18.35 п.п., вклад в Overall -3.67 п.п.). NER F1 79.70% при 77.81% в статье.
 
 ## Ограничения сравнения
 
@@ -77,7 +84,7 @@ Lightning Studio, NVIDIA A100 и L40S, fp32. Суммируем gpu_seconds из
 |---|---|---|---|---|---|---|
 | rubert-base | 0.00 | 0.10 | 0.00 | 0.00 | 0.07 | 0.16 |
 | rubioroberta | 0.45 | 0.22 | 0.00 | 0.00 | 0.26 | 0.92 |
-| rumodernbert-base | 0.38 | 0.15 | 0.14 | 0.25 | 0.14 | 1.07 |
+| rumodernbert-base | 0.39 | 0.15 | 0.14 | 0.25 | 0.14 | 1.07 |
 | **итого** |  |  |  |  |  | **2.16** |
 
 ## Индекс прогонов
@@ -135,3 +142,10 @@ Lightning Studio, NVIDIA A100 и L40S, fp32. Суммируем gpu_seconds из
 | [20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98](../../results/runs/20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98/meta.json) | alexyalunin/RuBioRoBERTa | 08e7ad4f | NVIDIA L40S | 462.9 | OK |
 | [20261214-135132_encoder-ft_RuMedNER_tune_3ebd83ed](../../results/runs/20261214-135132_encoder-ft_RuMedNER_tune_3ebd83ed/meta.json) | deepvk/RuModernBERT-base | 0f403466 | NVIDIA L40S | 179.2 | OK |
 | [20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33](../../results/runs/20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33/meta.json) | deepvk/RuModernBERT-base | 71f39e83 | NVIDIA L40S | 679.9 | OK |
+| [20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd](../../results/runs/20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd/meta.json) | deepvk/RuModernBERT-base | 3122b82b | NVIDIA L40S | 7.1 | OK |
+| [20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0](../../results/runs/20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0/meta.json) | deepvk/RuModernBERT-base | 78dc1710 | NVIDIA L40S | 1.1 | OK |
+| [20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9](../../results/runs/20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9/meta.json) | deepvk/RuModernBERT-base | 291c0f34 | NVIDIA L40S | 2.1 | OK |
+| [20261214-140834_encoder-ft_RuMedNLI_final_d874ae33](../../results/runs/20261214-140834_encoder-ft_RuMedNLI_final_d874ae33/meta.json) | deepvk/RuModernBERT-base | 71f39e83 | NVIDIA L40S | 2.2 | OK |
+| [20261214-140836_encoder-ft_RuMedNER_final_a4086cc4](../../results/runs/20261214-140836_encoder-ft_RuMedNER_final_a4086cc4/meta.json) | deepvk/RuModernBERT-base | ca65fc5a | NVIDIA L40S | 1.7 | OK |
+| [20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf](../../results/runs/20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf/meta.json) | alexyalunin/RuBioRoBERTa | 3795f9c7 | NVIDIA L40S | 5.1 | OK |
+| [20261214-140845_encoder-ft_RuMedNER_final_cccc8f98](../../results/runs/20261214-140845_encoder-ft_RuMedNER_final_cccc8f98/meta.json) | alexyalunin/RuBioRoBERTa | 08e7ad4f | NVIDIA L40S | 2.1 | OK |

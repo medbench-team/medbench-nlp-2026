@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from medbench.eval.leaderboard import build_leaderboard, load_previous_art
-from medbench.eval.metrics import OVERALL_TASKS
+from medbench.eval.metrics import OVERALL_TASKS, TaskMetrics
 
 from rumed.config import load_models
 from rumed.registry import encoder_runs, gpu_hours, parse_notes, seed_groups, task_score
@@ -84,6 +84,20 @@ def test_table() -> list[str]:
         if p:
             cells = [" / ".join(f"{v:.2f}" for v in p.metrics[t].values()) if t in p.metrics else "—" for t in OVERALL_TASKS]
             lines.append(f"| {name} (статья) | " + " | ".join(cells) + f" | {p.overall:.2f} |")
+    reference = prev.get("RuBioRoBERTa")
+    if reference and composite:
+        lines += ["", "### Разница со статьёй", "",
+                  "Из разницы по каждой задаче в Overall входит одна пятая. "
+                  "Для NER отдельно показываем F1 по сущностям.", ""]
+        for row in composite:
+            gaps = {t: TaskMetrics(**row.metrics[t]).score - TaskMetrics(**reference.metrics[t]).score
+                    for t in OVERALL_TASKS}
+            worst = min(gaps, key=gaps.get)
+            f1 = row.metrics["RuMedNER"]["f1"]
+            lines.append(f"- **{row.system}**. Разница по Overall {row.overall - reference.overall:+.2f} п.п. "
+                         f"Наибольшее отставание на {worst} ({gaps[worst]:+.2f} п.п., "
+                         f"вклад в Overall {gaps[worst] / len(gaps):+.2f} п.п.). "
+                         f"NER F1 {f1:.2f}% при {reference.metrics['RuMedNER']['f1']:.2f}% в статье.")
     if not composite:
         lines.insert(0, "Финалов ещё нет: строки появятся после `rumed.final`.\n")
     return lines
