@@ -40,8 +40,9 @@ class RunError(Exception):
 def resolve_encoder_init(cand: Candidate, seed: int, ckpt_dir: Path, results_dir: Path | str = "results") -> str:
     """DaNet starts from the best NLI configuration of the same model trained on this seed.
 
-    The checkpoint itself is checked only if the DaNet run has to be trained (a mapped PR #7 run
-    has no checkpoint here, but needs none).
+    Configurations whose NLI checkpoint for this seed is on disk come first: PR #7 runs have no
+    checkpoint here. If none has one, the best overall is named — enough to find an already mapped
+    DaNet run (PR #7); training it would then stop with exit 3.
     """
     from rumed.registry import seed_groups
 
@@ -49,7 +50,8 @@ def resolve_encoder_init(cand: Candidate, seed: int, ckpt_dir: Path, results_dir
                if g.task == "RuMedNLI" and g.model == cand.checkpoint and seed in g.tune]
     if not options:
         raise RunError(3, f"нет NLI-прогона {cand.key} seed {seed}: сначала обучите NLI")
-    best = max(options, key=lambda g: (g.mean, -g.std, g.group))
+    on_disk = [g for g in options if (Path(ckpt_dir) / "RuMedNLI" / cand.key / f"{g.group}-s{seed}").is_dir()]
+    best = max(on_disk or options, key=lambda g: (g.mean, -g.std, g.group))
     return f"nli:{best.group}"
 
 

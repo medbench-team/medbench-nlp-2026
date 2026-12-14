@@ -23,7 +23,7 @@ REAL = Path("configs/encoders")
 def test_real_configs_load():
     models = load_models(REAL / "models.yaml")
     assert len(models) == 10
-    assert {m.key for m in select_models("short", models)} == {"rubioroberta", "rubert-base", "ruroberta-large", "rumodernbert-base"}
+    assert {m.key for m in select_models("short", models)} == {"rubioroberta", "rumodernbert-base"}  # ADR-026
     for task in TASKS:
         tc = load_task_config(task, REAL)
         assert tc.task == task
@@ -35,7 +35,7 @@ def test_grid_expansion_counts():
     assert len(grid_points(nli, "base")) == 2
     top3 = load_task_config("RuMedTop3", REAL)
     points = grid_points(top3, "large")
-    assert len(points) == 4  # lr × class_weights
+    assert len(points) == 2  # lr × class_weights (ADR-026: one lr)
     assert all(p["select_metric"] == "acc+hit3" and p["recipe"] == "hf-trainer" for p in points)
 
 
