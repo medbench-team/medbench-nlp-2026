@@ -14,6 +14,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from rumed.config import by_checkpoint, ckpt_path
@@ -83,17 +84,20 @@ def run_final(selection_path: Path, ckpt_dir: Path, dry_run: bool, results_dir: 
     if dry_run:
         return 0
 
+    from rumed.hf import gpu_name
     from rumed.data import load_role
     from rumed.run import predict_task
 
     for job, meta, cand, ckpt in prepared:
         examples = load_role(job["task"], "final")
+        started = time.monotonic()
         answers, extra = predict_task(job["task"], ckpt, meta.params, examples)
+        seconds = time.monotonic() - started
         preds = [Prediction(id=e.id, prediction=a) for e, a in zip(examples, answers)]
-        notes = "; ".join([f"selection_commit={sha}", f"group={job['group_hash']}",
+        notes = "; ".join([f"selection_commit={sha}", f"group={job['group_hash']}", f"gpu={gpu_name()}",
                            *(f"{k}={v}" for k, v in extra.items())])
         saved = save_run(job["task"], "final", preds, approach=APPROACH, model=meta.model, params=meta.params,
-                         notes=notes, results_dir=results_dir)
+                         usage={"gpu_seconds": seconds}, notes=notes, results_dir=results_dir)
         _set_final(selection, job, saved.meta.run_id)
         selection_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{saved.meta.run_id} {saved.meta.metrics}")

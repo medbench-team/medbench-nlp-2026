@@ -12,7 +12,7 @@ from medbench.eval.leaderboard import build_leaderboard, load_previous_art
 from medbench.eval.metrics import OVERALL_TASKS
 
 from rumed.config import load_models
-from rumed.registry import gpu_hours, seed_groups
+from rumed.registry import encoder_runs, gpu_hours, parse_notes, seed_groups, task_score
 from rumed.select import SELECTION, best_per_pair, dev_overall
 
 REPORT = Path("reports/encoders/overall.md")
@@ -21,6 +21,12 @@ GATE_MARGIN = 1.0  # research.md R10: extended model passes with NLI dev ≥ bes
 
 def _short(task: str) -> str:
     return task.replace("RuMed", "")
+
+
+def score_cell(g) -> str:
+    if g.n_seeds == 1:
+        return f"{g.mean:.2f} (n=1)"
+    return f"{g.mean:.2f} ± {g.std:.2f} (n={g.n_seeds})"
 
 
 def dev_table(groups, models) -> list[str]:
@@ -32,7 +38,7 @@ def dev_table(groups, models) -> list[str]:
         cells = []
         for t in OVERALL_TASKS:
             g = best.get((c.checkpoint, t))
-            cells.append("—" if g is None else f"{g.mean:.2f} ± {g.std:.2f} (n={g.n_seeds})")
+            cells.append("—" if g is None else score_cell(g))
         ov = overall.get(c.checkpoint)
         if any(cell != "—" for cell in cells):
             lines.append(f"| {c.key} | {c.size} | " + " | ".join(cells) + f" | {'—' if ov is None else f'{ov:.2f}'} |")
@@ -69,6 +75,10 @@ def test_table() -> list[str]:
     for r in composite:
         cells = [" / ".join(f"{v:.2f}" for v in r.metrics[t].values()) for t in OVERALL_TASKS]
         lines.append(f"| {r.system} | " + " | ".join(cells) + f" | **{r.overall:.2f}** |")
+    for r in lb.final:
+        if r.system.startswith("linear ·") and r.overall is not None:
+            cells = [" / ".join(f"{v:.2f}" for v in r.metrics[t].values()) for t in OVERALL_TASKS]
+            lines.append("| TF-IDF + CRF (наш) | " + " | ".join(cells) + f" | {r.overall:.2f} |")
     for name in ("RuBioRoBERTa", "TF-IDF + LogReg/CRF"):
         p = prev.get(name)
         if p:
@@ -87,8 +97,8 @@ def gpu_table(models) -> list[str]:
     for model in sorted({m for m, _ in hours}):
         row = [hours.get((model, t), 0.0) for t in OVERALL_TASKS]
         total += sum(row)
-        lines.append(f"| {keys.get(model, model)} | " + " | ".join(f"{h:.1f}" for h in row) + f" | {sum(row):.1f} |")
-    lines.append(f"| **итого** | " + " | ".join("" for _ in OVERALL_TASKS) + f" | **{total:.1f}** |")
+        lines.append(f"| {keys.get(model, model)} | " + " | ".join(f"{h:.2f}" for h in row) + f" | {sum(row):.2f} |")
+    lines.append(f"| **итого** | " + " | ".join("" for _ in OVERALL_TASKS) + f" | **{total:.2f}** |")
     return lines
 
 
@@ -96,31 +106,72 @@ def selection_section() -> list[str]:
     if not SELECTION.is_file():
         return ["`selection.json` ещё не записан (`python -m rumed.select --write`)."]
     sel = json.loads(SELECTION.read_text(encoding="utf-8"))
-    lines = [f"Модель главной строки: **{sel['single_model']['model']}**; новых final по плану: {sel['planned_finals']}.", "",
-             "| Задача | Одна модель (seed) | Сборная: модель (seed) |", "|---|---|---|"]
-    for t in OVERALL_TASKS:
-        s, c = sel["single_model"]["tasks"][t], sel["composite"]["tasks"][t]
-        lines.append(f"| {_short(t)} | {s['group_hash']} ({s['seed']}) | {c['model']} {c['group_hash']} ({c['seed']}) |")
+    runs = {m.run_id: m for m in encoder_runs()}
+    lines = [f"Главная модель — **{sel['single_model']['model']}**. Новых final по плану — {sel['planned_finals']}.",
+             "", "Для test выбран лучший seed по dev. В столбцах dev и test приведена оценка задачи для Overall.",
+             "", "| Строка | Задача | Модель | Группа | Seed | Dev | Dev по seed | Test |",
+             "|---|---|---|---|---:|---:|---:|---:|"]
+    for key, label in (("single_model", "Одна"), ("composite", "Сборная")):
+        for task in OVERALL_TASKS:
+            point = sel[key]["tasks"][task]
+            pair = sel["per_pair"][f"{point['model']}|{task}"]
+            tune = runs[point["tune_run_id"]]
+            final = runs.get(point["final_run_id"])
+            if final and final.config_hash != tune.config_hash:
+                raise ValueError(f"Несовпадение конфигураций {tune.run_id} и {final.run_id}")
+            test = f"{task_score(final):.2f}" if final else "—"
+            avg = f"{pair['mean']:.2f}"
+            if pair["n_seeds"] > 1:
+                avg += f" ± {pair['std']:.2f}"
+            lines.append(f"| {label} | {_short(task)} | {point['model'].split('/')[-1]} | {point['group_hash']} | "
+                         f"{point['seed']} | {task_score(tune):.2f} | {avg} (n={pair['n_seeds']}) | {test} |")
     if sel.get("few_seeds"):
-        lines += ["", f"Меньше трёх seed: {', '.join(sel['few_seeds']['pairs'])} — {sel['few_seeds']['reason']}."]
+        lines += ["", sel["few_seeds"]["reason"] + "."]
+    return lines
+
+
+def run_index() -> list[str]:
+    lines = ["| Прогон | Модель | Группа | GPU | Секунды | Статус |", "|---|---|---|---|---:|---|"]
+    for m in encoder_runs():
+        notes = parse_notes(m.notes)
+        seconds = (m.usage or {}).get("gpu_seconds")
+        duration = "—" if seconds is None else f"{seconds:.1f}"
+        status = "один класс" if notes.get("collapsed") else "PR #7" if m.code_commit == "imported-from-mednlp" else "OK"
+        lines.append(f"| [{m.run_id}](../../results/runs/{m.run_id}/meta.json) | {m.model} | "
+                     f"{notes.get('group', '—')} | {notes.get('gpu', '—')} | {duration} | {status} |")
     return lines
 
 
 def render() -> str:
     models = load_models()
-    groups = seed_groups()
+    active = {c.checkpoint for c in models if c.status == "active"}
+    groups = [g for g in seed_groups() if g.model in active]
     out = ["# Энкодеры на пяти задачах и Overall (спека 012)", "",
            "Сгенерировано `python -m rumed.report`. Оценка задачи — как в Overall: Acc, (Acc+Hit@3)/2, (Acc+F1)/2.", "",
            "## Правило выбора", "",
-           "Выбор только по dev (роль `tune`): лучшая конфигурация пары — по среднему трёх seed (ничья → меньший "
-           "разброс → меньше эпох); модель главной строки — по dev-Overall (ничья → меньшая модель); сборная — "
-           "лучшая конфигурация на задачу. На test идёт seed с лучшим dev; существующий final этого seed (PR #7) "
-           "переиспользуется. `selection.json` коммитится до первого test (ADR-025).", "",
-           "## Dev: модель × задача (среднее ± разброс по seed)", "", *dev_table(groups, models), "",
+           "По ADR-026 сравниваем RuBioRoBERTa и RuModernBERT-base на dev с seed 128. "
+           "Для каждой пары выбираем максимальную оценку задачи. При равенстве предпочитаем меньше эпох. "
+           "Главная строка — модель с наибольшим средним по пяти задачам, при равенстве — меньшая. "
+           "Для сборной берём максимум на каждой задаче, при равенстве — вариант главной строки. "
+           "Фиксируем выбор коммитом до test (ADR-025). Готовые final из PR #7 используем повторно.", "",
+           "## Dev по моделям и задачам", "", *dev_table(groups, models), "",
+           "## Пропуски", "",
+           "Лимит 5 GPU-ч исключает стадию B, ruBERT-base, ruRoBERTa-large и расширенный список. "
+           "Разброс по одному seed оценить нельзя. Пробные запуски входят в расходы. "
+           "На SymptomRec обе конфигурации RuBioRoBERTa предсказывали один класс. "
+           "Они сохранены в реестре и учитываются в dev-Overall.", "",
            "## Отбор расширенного списка", "", *gate_table(groups, models), "",
            "## Выбор", "", *selection_section(), "",
            "## Открытый test: две строки Overall", "", *test_table(), "",
-           "## GPU-часы (H100)", "", *gpu_table(models), ""]
+           "## Ограничения сравнения", "",
+           "На dev RuBioRoBERTa лидирует в четырёх задачах. На SymptomRec её результат снижает "
+           "среднее по пяти задачам. Одновременно меняются размер, архитектура и корпус предобучения, "
+           "поэтому выделить влияние размера или медицинского домена нельзя.", "",
+           "## Окружение", "",
+           "Lightning Studio, NVIDIA A100 и L40S, fp32. Суммируем gpu_seconds из метаданных. "
+           "У импорта PR #7 нет замеров. До восстановления NLI с шага 7722 прошло ещё около "
+           "10 минут (журнал stage-a.log), они не вошли в счётчик возобновлённого процесса.", "",
+           "## GPU-часы", "", *gpu_table(models), "", "## Индекс прогонов", "", *run_index(), ""]
     return "\n".join(out)
 
 

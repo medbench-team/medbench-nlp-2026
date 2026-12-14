@@ -83,3 +83,12 @@ def test_final_plan_dedupes_and_skips_existing(downloaded_config, tmp_path):
     assert len(jobs) == sel["planned_finals"] == 5  # composite = single model here, no duplicates
     with pytest.raises(FinalError):
         selection_commit(tmp_path / "selection.json")  # never committed
+
+
+def test_report_distinguishes_single_seed_from_measured_spread():
+    from types import SimpleNamespace
+
+    from rumed.report import score_cell
+
+    assert score_cell(SimpleNamespace(n_seeds=1, mean=82.3)) == "82.30 (n=1)"
+    assert score_cell(SimpleNamespace(n_seeds=3, mean=82.3, std=0.2)) == "82.30 ± 0.20 (n=3)"

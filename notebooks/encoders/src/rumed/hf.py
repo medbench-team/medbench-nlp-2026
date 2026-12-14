@@ -47,6 +47,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
     """Train with early stopping on `select`, save the best model into `out_dir`; return stats."""
     import torch
     from transformers import EarlyStoppingCallback, Trainer, TrainingArguments
+    from transformers.trainer_utils import get_last_checkpoint
 
     class WeightedTrainer(Trainer):
         def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
@@ -63,6 +64,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
 
     out_dir = Path(out_dir)
     work = out_dir / "trainer"
+    checkpoint = get_last_checkpoint(str(work)) if work.is_dir() else None
     steps_per_epoch = math.ceil(len(train_ds) / params["batch_size"])
     warmup_steps = max(1, int(steps_per_epoch * params["epochs"] * params.get("warmup_ratio", 0.0)))
     args = TrainingArguments(
@@ -71,6 +73,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
         weight_decay=params.get("weight_decay", 0.0), warmup_steps=warmup_steps, lr_scheduler_type="linear",
         eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
         metric_for_best_model="select", greater_is_better=True, save_total_limit=1,
+        restore_callback_states_from_checkpoint=True,
         bf16=False, fp16=False, max_grad_norm=1.0, logging_steps=50, seed=params["seed"],
         data_seed=params["seed"], dataloader_num_workers=0, report_to="none", remove_unused_columns=False,
         disable_tqdm=True,  # plain log lines (loss, eval_select per epoch) instead of \r progress bars
@@ -82,7 +85,9 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
         callbacks=[EarlyStoppingCallback(early_stopping_patience=params["patience"])],
     )
     started = time.monotonic()
-    trainer.train()
+    if checkpoint:
+        print(f"Resuming from {checkpoint}", flush=True)
+    trainer.train(resume_from_checkpoint=checkpoint)
     seconds = time.monotonic() - started
     best_step = trainer.state.best_global_step
     trainer.save_model(str(out_dir))
