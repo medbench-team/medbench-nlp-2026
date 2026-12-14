@@ -78,9 +78,9 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 - [X] T021 [US2] 🖥 Реализовать `notebooks/encoders/src/rumed/ner.py`: чистые функции выравнивания, окон и декодирования (T019) без импорта torch на уровне модуля; обучение `AutoModelForTokenClassification` (13 меток из `medbench.data.schemas.NER_TAGS`, `is_split_into_words=True`, `add_prefix_space` из `models.yaml`), выбор эпохи по `(acc+f1)/2` через `medbench.eval`, сохранение чекпоинта и `summary.json` с долей разрезанных предложений
 > **ADR-026 (2026-12-14): бюджет 5 GPU-ч.** Только RuBioRoBERTa и RuModernBERT-base, seed 128, урезанные сетки (research.md R11). Стадия A: `rumed.sweep --task all --models short --stage a --budget-hours 5` — 14 новых прогонов, ≈ 3–3,5 ч на A100. T025 и Phase 4 (T028–T030) не выполняются. Выбор: `rumed.select --write --allow-few-seeds "ADR-026: бюджет 5 GPU-ч"`. Сначала забрать с диска студии результаты сессии 2026-12-04 (`logs/quick.log`: SymptomRec ruBERT-base, NER и Top3 RuModernBERT-base — исход неизвестен).
 
-> **Состояние 14.12.2026.** Стадия A завершена на L40S. Для RuBioRoBERTa на SymptomRec
-> оба варианта дали один класс (код 4). Артефакты сохранены. По согласованию с пользователем
-> фиксация результатов и выбора локальная (GitHub 403). Задачи, исключённые ADR-026, отмечены отдельно.
+> **Спека 012 выполнена 14.12.2026.** Стадия A завершена на L40S. Для RuBioRoBERTa на SymptomRec
+> оба варианта дали один класс (код 4). Артефакты и выбор опубликованы в PR #8.
+> Задачи, исключённые ADR-026, отмечены отдельно.
 
 - [X] T022 [US2] ⚡ Окружение на GPU-машине по quickstart.md §1: `uv sync --group encoders`, `uv run medbench data download && uv run medbench data verify`, проверка `torch.cuda.get_device_name(0)`; записать модель GPU в `reports/encoders/overall.md` (раздел «Окружение»)
   - Lightning-студия, 1× NVIDIA A100-SXM4-80GB (не H100), драйвер 595.91, torch 2.6.0+cu124, transformers 5.26. Имя GPU пишется в `notes` каждого прогона (`gpu=…`). Hub-ядра transformers отключены (`USE_HUB_KERNELS=0`, `302501b`): первая попытка падала на `kernels-community/activation`.
@@ -167,7 +167,7 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 - [X] T044 [P] Реализовать `notebooks/encoders/src/rumed/report.py` и сгенерировать `reports/encoders/overall.md` (FR-016): dev «модель × задача», отбор, test двух строк vs статья и TF-IDF, выводы про размер и домен, GPU-часы по моделям и задачам (сумма ≤ ~40, SC-009), индекс прогонов
   - Модуль `rumed/report.py` готов (проверен на текущем реестре); `overall.md` генерируется после финалов на GPU-машине.
 - [X] T045 [P] SC-006: `uv run medbench eval rescore` для всех новых прогонов (цикл по `results/runs/*encoder-ft*` с `code_commit` ≠ `imported-from-mednlp`) — без расхождений
-- [ ] T046 `docs/ROADMAP.md` (FR-021, после попадания `aaf4499` в `dev`): «Где мы сейчас» — NER, Top3, SymptomRec, Overall; статус раздела 3; строка «012 encoder-overall» с ID холста в таблице холстов; цвет блока 006/012 на холсте «00 Roadmap» (`29b61eea-cd59-4c5d-9e9e-197c99294fa8`)
+- [X] T046 `docs/ROADMAP.md` (FR-021, после попадания `aaf4499` в `dev`): «Где мы сейчас» — NER, Top3, SymptomRec, Overall; статус раздела 3; строка «012 encoder-overall» с ID холста в таблице холстов; цвет блока 006/012 на холсте «00 Roadmap» (`29b61eea-cd59-4c5d-9e9e-197c99294fa8`)
 - [ ] T047 `uv run pytest`; прогнать quickstart.md §0 и §5 на сервере; отметить выполненные задачи `[X]` в этом файле; обновить описание PR #8 (итоговые цифры, число final, GPU-часы)
 
 ---
@@ -177,8 +177,8 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 - T037–T039. Выбор 8a57e10 предшествует семи новым final в 06954f0. Повторный план пуст.
 - T040–T041. Версия «012 итог» №2, решения №10. Проверены компоновка и снимок 012.
 - T044–T045. Сводка и отчёт сформированы, метрики 24 прогонов пересчитаны без расхождений.
-- T046. Локальная дорожная карта обновлена. После включения aaf4499 и PR #8 в dev
-  остаётся сверить объединённую таблицу и цвет 006/012 на «00 Roadmap».
+- T046. По запросу пользователя статус выполнения отмечен до слияния. В версии №9
+  «00 Roadmap» и в docs/ROADMAP.md он отделён от статуса слияния в dev.
 - T047. Проверены §0 и §5, 248 тестов прошли. Текст для PR #8 подготовлен в
   `reports/encoders/pr-8.md`. Публикация отложена по согласованию с пользователем.
 

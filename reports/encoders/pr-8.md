@@ -1,6 +1,6 @@
 ## Энкодеры на пяти задачах RuMedBench
 
-В ветке 012 получены две оценки Overall на открытом test. RuModernBERT-base выбран по dev-Overall
+**Спека 012 выполнена.** Получены две оценки Overall на открытом test. RuModernBERT-base выбран по dev-Overall
 (64,72%). В сборной он отвечает за SymptomRec, а RuBioRoBERTa — за остальные четыре задачи.
 
 | Система | Overall | Разница со статьёй |
@@ -26,3 +26,4 @@
 
 Подробности в `reports/encoders/overall.md`, `results/leaderboard.md` и
 `specs/012-encoder-overall/quickstart.md`. Холст Кляксы «012 encoder-overall», версия «012 итог».
+На холсте «00 Roadmap» выполнение отмечено в версии №9.
