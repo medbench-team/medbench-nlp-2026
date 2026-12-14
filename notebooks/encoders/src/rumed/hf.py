@@ -65,6 +65,10 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
     out_dir = Path(out_dir)
     work = out_dir / "trainer"
     checkpoint = get_last_checkpoint(str(work)) if work.is_dir() else None
+    if params.get("recipe") == "lora":
+        from rumed.lora import attach
+        model = attach(model, params)
+        model.config.save_pretrained(out_dir / "base-config")
     steps_per_epoch = math.ceil(len(train_ds) / params["batch_size"])
     warmup_steps = max(1, int(steps_per_epoch * params["epochs"] * params.get("warmup_ratio", 0.0)))
     args = TrainingArguments(
@@ -74,7 +78,7 @@ def fit(model, tokenizer, train_ds, dev_ds, collator, params: dict[str, Any], ou
         eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
         metric_for_best_model="select", greater_is_better=True, save_total_limit=1,
         restore_callback_states_from_checkpoint=True,
-        bf16=False, fp16=False, max_grad_norm=1.0, logging_steps=50, seed=params["seed"],
+        bf16=params.get("mixed_bf16", False), fp16=False, max_grad_norm=1.0, logging_steps=50, seed=params["seed"],
         data_seed=params["seed"], dataloader_num_workers=0, report_to="none", remove_unused_columns=False,
         disable_tqdm=True,  # plain log lines (loss, eval_select per epoch) instead of \r progress bars
     )
@@ -122,4 +126,15 @@ def load_trained(kind: str, ckpt: Path):
     from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
 
     cls = AutoModelForTokenClassification if kind == "token" else AutoModelForSequenceClassification
-    return cls.from_pretrained(str(ckpt), dtype=torch.float32), AutoTokenizer.from_pretrained(str(ckpt))
+    if (ckpt / "adapter_config.json").is_file():
+        from peft import PeftConfig, PeftModel
+        from transformers import AutoConfig
+
+        adapter = PeftConfig.from_pretrained(str(ckpt))
+        config = AutoConfig.from_pretrained(ckpt / "base-config")
+        base = cls.from_pretrained(adapter.base_model_name_or_path, revision=adapter.revision,
+                                   config=config, dtype=torch.float32)
+        model = PeftModel.from_pretrained(base, str(ckpt))
+    else:
+        model = cls.from_pretrained(str(ckpt), dtype=torch.float32)
+    return model, AutoTokenizer.from_pretrained(str(ckpt))
