@@ -5,3 +5,6 @@ jobs:
   bio: {model: rubioroberta, mixed_bf16: false}
   rob32: {model: ruroberta-large, recipe: lora, rank: 32, alpha: 64, lr: 0.0003, targets: [query, value], dropout: 0.05}
   mm64: {model: mmbert-base, recipe: lora, rank: 64, alpha: 128, lr: 0.0003, targets: [Wqkv], dropout: 0.05}
+  gapbio: {model: rubioroberta, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1}
+  gaprob: {model: ruroberta-large, recipe: cloze, head_lr: 0.0003, init_norm: 0.65, lr: 0.000015, epochs: 10, patience: 4, warmup_ratio: 0.1}
+  gapweight: {model: rubioroberta, recipe: cloze, head_lr: 0.00025, init_norm: 0.65, lr: 0.00001, epochs: 10, patience: 4, warmup_ratio: 0.1, class_weights: inv-sqrt, batch_size: 16}

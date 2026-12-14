@@ -1,5 +1,4 @@
 """Spec 014. SymptomRec training on the two development roles only."""
-import json
 from pathlib import Path
 import sys
 
@@ -31,7 +30,11 @@ def run(key):
     dest = ROOT / digest[:12]
     dest.mkdir(exist_ok=True, parents=True)
     tr, dev = [load_role(TASK, role) for role in ("train", "tune")]
-    result = train.train_classifier(TASK, c, p, tr, dev, dest)
+    if p["recipe"] == "cloze":
+        from rumed.cloze import fit
+        result = fit(c, p, tr, dev, dest)
+    else:
+        result = train.train_classifier(TASK, c, p, tr, dev, dest)
     pred = result["predictions"]
     assert len(pred) == len(dev)
     bad = collapsed(TASK, pred)
