@@ -59,8 +59,14 @@ def predictions(values, examples, labels):
 
 def groups(ranked):
     seen = set()
-    for pool in [ranked] + [[r for r in ranked if r.params["recipe"] == recipe]
-                            for recipe in ("full", "cloze", "lora")]:
+    pools = [ranked] + [[r for r in ranked if r.params["recipe"] == recipe]
+                        for recipe in ("full", "cloze", "lora")]
+    # Compare averaging seeds of the same recipe with averaging across models.
+    recipes = {}
+    for run in ranked:
+        key = (run.model, json.dumps({k: v for k, v in run.params.items() if k != "seed"}, sort_keys=True))
+        recipes.setdefault(key, []).append(run)
+    for pool in pools + list(recipes.values()):
         for n in (2, 3, 5, len(pool)):
             ids = tuple(r.run_id for r in pool[:n])
             if len(ids) > 1 and ids not in seen:

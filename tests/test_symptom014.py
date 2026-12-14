@@ -28,5 +28,5 @@ def test_probabilities():
 
 
 def test_unique_groups():
-    ranked = [SimpleNamespace(run_id=i, params={"recipe": "full"}) for i in range(3)]
+    ranked = [SimpleNamespace(run_id=i, model="rob", params={"recipe": "full"}) for i in range(3)]
     assert list(groups(ranked)) == [(0, 1), (0, 1, 2)]
