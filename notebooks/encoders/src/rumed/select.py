@@ -128,7 +128,8 @@ def write_rows(rows: list[dict], role: str, path: Path | str = OVERALL_ROWS) -> 
 def print_selection(sel: dict) -> None:
     print("Модель × задача (dev, среднее по seed):")
     for pair, p in sel["per_pair"].items():
-        print(f"  {pair:<55} {p['mean']:6.2f} ± {p['std']:.2f}  n={p['n_seeds']}  best seed {p['best_seed']}")
+        spread = f" ± {p['std']:.2f}" if p["n_seeds"] > 1 else ""
+        print(f"  {pair:<55} {p['mean']:6.2f}{spread}  n={p['n_seeds']}  best seed {p['best_seed']}")
     print("dev-Overall:", ", ".join(f"{m} {v:.2f}" for m, v in sel["dev_overall"].items()))
     print(f"Одна модель: {sel['single_model']['model']}")
     print("Сборная:", ", ".join(f"{t}={p['model']}" for t, p in sel["composite"]["tasks"].items()))

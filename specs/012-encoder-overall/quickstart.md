@@ -1,5 +1,9 @@
 # Quickstart: проверка спеки 012 от начала до конца
 
+Актуальный план ADR-026 ограничен 5 GPU-часами. Обучаем RuBioRoBERTa и RuModernBERT-base
+на пяти задачах с seed 128. Для проверки готового результата используйте §5.
+Повторная генерация выбора после финалов меняет его историю.
+
 Команды и форматы — в [contracts/encoders-cli.md](contracts/encoders-cli.md), сущности — в
 [data-model.md](data-model.md).
 
@@ -12,65 +16,65 @@ uv sync && uv run pytest                   # без сети; новые тес�
 uv run medbench eval leaderboard           # без overall_rows.yaml — таблица как раньше
 ```
 
-Ожидание: тесты зелёные; в `results/runs/` есть 34 прогона `encoder-ft` из PR #7.
+Ожидание: тесты зелёные; в `results/runs/` есть как минимум 34 прогона `encoder-ft` из PR #7.
 
 ## 1. На GPU-машине: окружение и сухой прогон
 
 ```bash
 git clone … && git switch 012-encoder-overall
 uv sync --group encoders
-uv run medbench data download && uv run medbench data verify
 export PYTHONPATH=notebooks/encoders/src
-uv run python -c "import torch; print(torch.cuda.get_device_name(0))"
-uv run python -m rumed.sweep --task all --models short --stage a --dry-run
+uv run --group encoders medbench data download
+uv run --group encoders medbench data verify
+uv run --group encoders python -c "import torch; print(torch.cuda.get_device_name(0))"
+uv run --group encoders python -m rumed.sweep --task all --models short --stage a --budget-hours 5 --dry-run
 ```
 
-Ожидание: печатается план стадии A с оценкой GPU-часов ≤ ~10; прогоны PR #7 помечены «уже есть».
-
-## 2. Короткий список (US2) и NER (US1)
+## 2. Короткий список
 
 ```bash
-uv run python -m rumed.run --task RuMedNER --model rubert-base --seed 128 --set lr=5e-5   # дымовой
-uv run python -m rumed.sweep --task all --models short --stage a
-uv run python -m rumed.sweep --task all --models short --stage b
-git add results/runs && git commit -m "Add encoder tune runs: short list" && git push
+uv run --group encoders python -m rumed.sweep --task all --models short --stage a --budget-hours 5
 ```
 
-Ожидание: на каждую пару «модель × задача» ≥ 3 `tune`-прогона лучшей конфигурации;
-`uv run medbench eval rescore results/runs/<любой новый run_id>` совпадает с `meta.json`.
-
-## 3. Расширенный список (US3)
+План включает 17 конфигураций. Проверьте сводку ошибок даже при коде выхода 0.
+Код 4 означает один предсказанный класс. Такие прогоны сохраняются.
+При отсутствии весов импортированного NLI с lr 3e-5 восстановите их до выбора.
 
 ```bash
-uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended
-uv run python -m rumed.select                                   # таблица отбора, решения passed/stopped
-# обновить status в configs/encoders/models.yaml, затем:
-uv run python -m rumed.sweep --task all --models passed --stage a
-uv run python -m rumed.sweep --task all --models passed --stage b
+uv run --group encoders python -m rumed.run --task RuMedNLI --model rumodernbert-base --seed 128 --set lr=3e-5 --force
 ```
 
-## 4. Выбор и только потом test (US1)
+## 3. Исключения
+
+Стадию B и расширенный список пропускаем по ADR-026. В отчёте объясняем отсутствие оценки разброса.
+
+## 4. Выбор и только потом test
 
 ```bash
-uv run python -m rumed.select --write
-git add reports/encoders/selection.json configs/encoders/overall_rows.yaml
-git commit -m "Select encoder finals on dev" && git push      # коммит выбора раньше любого final
-uv run python -m rumed.final --selection reports/encoders/selection.json --dry-run
-uv run python -m rumed.final --selection reports/encoders/selection.json
+uv run --group encoders python -m rumed.select --write --allow-few-seeds "ADR-026: бюджет 5 GPU-ч"
+uv run --group encoders python -m rumed.report
+git add results/runs reports/encoders/selection.json configs/encoders/overall_rows.yaml reports/encoders/overall.md
+git commit -m "Select encoder finals on dev"
+uv run --group encoders python -m rumed.final --dry-run
+uv run --group encoders python -m rumed.final
+git add results/runs reports/encoders/selection.json configs/encoders/overall_rows.yaml
+git commit -m "Record final encoder predictions"
+uv run --group encoders python -m rumed.final --dry-run
 ```
 
-Ожидание: новых `final` ≤ 8; повторный запуск `rumed.final` ничего не открывает (все
-`final_run_id` заполнены); в `notes` каждого нового final — `selection_commit`.
+Первый план содержит не более восьми новых final. После сохранения результатов ожидается ноль.
+Поле `selection_commit` каждого нового final указывает на коммит выбора.
 
 ## 5. Отчёт и сводка (CPU)
 
 ```bash
+export PYTHONPATH=notebooks/encoders/src
 uv run python -m rumed.report
 uv run medbench eval leaderboard
 ```
 
 Ожидание: в `results/leaderboard.md` строки «одна модель» и «сборная» с Overall рядом с 71.54;
-`reports/encoders/overall.md` содержит GPU-часы (сумма ≤ ~40) и индекс прогонов.
+`reports/encoders/overall.md` содержит GPU-часы (лимит 5) и индекс прогонов.
 
 ## 6. Схемы и документы
 

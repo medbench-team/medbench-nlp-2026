@@ -78,16 +78,18 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 - [X] T021 [US2] 🖥 Реализовать `notebooks/encoders/src/rumed/ner.py`: чистые функции выравнивания, окон и декодирования (T019) без импорта torch на уровне модуля; обучение `AutoModelForTokenClassification` (13 меток из `medbench.data.schemas.NER_TAGS`, `is_split_into_words=True`, `add_prefix_space` из `models.yaml`), выбор эпохи по `(acc+f1)/2` через `medbench.eval`, сохранение чекпоинта и `summary.json` с долей разрезанных предложений
 > **ADR-026 (2026-12-14): бюджет 5 GPU-ч.** Только RuBioRoBERTa и RuModernBERT-base, seed 128, урезанные сетки (research.md R11). Стадия A: `rumed.sweep --task all --models short --stage a --budget-hours 5` — 14 новых прогонов, ≈ 3–3,5 ч на A100. T025 и Phase 4 (T028–T030) не выполняются. Выбор: `rumed.select --write --allow-few-seeds "ADR-026: бюджет 5 GPU-ч"`. Сначала забрать с диска студии результаты сессии 2026-12-04 (`logs/quick.log`: SymptomRec ruBERT-base, NER и Top3 RuModernBERT-base — исход неизвестен).
 
-> **Где остановились (2026-12-04).** Phase 1–2 и весь CPU-код готовы и запушены (`deb59b5`, `130ef7f`), `uv run pytest` — 245 зелёных, dry-run стадии A печатает 52 прогона (≈ 6 GPU-ч). Код обучения (`rumed/hf.py`, `train.py`, `danet.py`, `ner.py`) ещё ни разу не запускался — первая проверка T023. Продолжать с T022 на GPU-машине: `git checkout 012-encoder-overall`, `uv sync --group encoders`, `export PYTHONPATH=notebooks/encoders/src`.
+> **Состояние 14.12.2026.** Стадия A завершена на L40S. Для RuBioRoBERTa на SymptomRec
+> оба варианта дали один класс (код 4). Артефакты сохранены. По согласованию с пользователем
+> фиксация результатов и выбора локальная (GitHub 403). Задачи, исключённые ADR-026, отмечены отдельно.
 
 - [X] T022 [US2] ⚡ Окружение на GPU-машине по quickstart.md §1: `uv sync --group encoders`, `uv run medbench data download && uv run medbench data verify`, проверка `torch.cuda.get_device_name(0)`; записать модель GPU в `reports/encoders/overall.md` (раздел «Окружение»)
   - Lightning-студия, 1× NVIDIA A100-SXM4-80GB (не H100), драйвер 595.91, torch 2.6.0+cu124, transformers 5.26. Имя GPU пишется в `notes` каждого прогона (`gpu=…`). Hub-ядра transformers отключены (`USE_HUB_KERNELS=0`, `302501b`): первая попытка падала на `kernels-community/activation`.
 - [X] T023 [US2] ⚡ Дымовой прогон NER: `uv run python -m rumed.run --task RuMedNER --model rubert-base --seed 128 --set lr=5e-5` → прогон `tune` в `results/runs/`, `uv run medbench eval rescore results/runs/<run_id>` совпадает с `meta.json`
   - `20261204-181406_encoder-ft_RuMedNER_tune_a8c4a0c4`: ruBERT-base, lr 5e-5 — dev Acc 96.70 / F1 78.66, rescore OK, 249 GPU-с. Лучшая эпоха = последняя (15), dev ещё растёт — лимит эпох NER решить до стадии A по NER.
-- [ ] T024 [US2] ⚡ Стадия A короткого списка: `uv run python -m rumed.sweep --task all --models short --stage a` (NLI → DaNet → Top3 → SymptomRec → NER); прогоны не сошедшиеся — оставить в реестре (FR-013); коммит и push `results/runs/`
-- [ ] T025 [US2] ⚡ Стадия B: `uv run python -m rumed.sweep --task all --models short --stage b` (seed 42, 7 для лучшей точки каждой пары; DaNet — с NLI-чекпоинтом того же seed); коммит и push `results/runs/`
+- [X] T024 [US2] ⚡ Стадия A короткого списка: `uv run python -m rumed.sweep --task all --models short --stage a` (NLI → DaNet → Top3 → SymptomRec → NER); прогоны не сошедшиеся — оставить в реестре (FR-013); коммит и push `results/runs/`
+- **Исключено по ADR-026** · T025 [US2] ⚡ Стадия B: `uv run python -m rumed.sweep --task all --models short --stage b` (seed 42, 7 для лучшей точки каждой пары; DaNet — с NLI-чекпоинтом того же seed); коммит и push `results/runs/`
   - Не выполняется: ADR-026 (бюджет 5 GPU-ч, research.md R11).
-- [ ] T026 [US2] 🖥 Проверка: `uv run python -m rumed.select` — у каждой из 20 пар n_seeds ≥ 3 или пропуск с причиной в `reports/encoders/overall.md` (раздел «Пропуски»)
+- [X] T026 [US2] 🖥 Проверка: `uv run python -m rumed.select` — у каждой из 20 пар n_seeds ≥ 3 или пропуск с причиной в `reports/encoders/overall.md` (раздел «Пропуски»)
 
 **Checkpoint**: таблица dev короткого списка готова; test не открыт ни разу.
 
@@ -101,11 +103,11 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 
 - [X] T027 [US3] 🖥 Реализовать стадию `select-extended` в `notebooks/encoders/src/rumed/sweep.py` и печать таблицы отбора в `rumed.select` (порог: dev ≥ лучшее среднее NLI короткого списка − 1 п.п., research.md R10); тест на синтетическом реестре в `tests/test_encoders_select.py::test_extended_gate`
   - Реализация: стадия в `rumed/sweep.py`; таблица отбора печатается в `rumed.report` (раздел «Отбор расширенного списка»), а не в `rumed.select`.
-- [ ] T028 [US3] ⚡ Отбор: `uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended`; недоступный чекпоинт → `status: skipped` с причиной в `configs/encoders/models.yaml`
+- **Исключено по ADR-026** · T028 [US3] ⚡ Отбор: `uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended`; недоступный чекпоинт → `status: skipped` с причиной в `configs/encoders/models.yaml`
   - Не выполняется: ADR-026 (бюджет 5 GPU-ч, research.md R11).
-- [ ] T029 [US3] 🖥 Обновить `status` (`passed`/`stopped`) в `configs/encoders/models.yaml` по таблице отбора; коммит
+- **Исключено по ADR-026** · T029 [US3] 🖥 Обновить `status` (`passed`/`stopped`) в `configs/encoders/models.yaml` по таблице отбора; коммит
   - Не выполняется: ADR-026 (бюджет 5 GPU-ч, research.md R11).
-- [ ] T030 [US3] ⚡ Прошедшие отбор: `rumed.sweep --task all --models passed --stage a`, затем `--stage b`; при угрозе бюджету урезать по FR-022 (сначала их задачи сверх NLI); коммит и push `results/runs/`
+- **Исключено по ADR-026** · T030 [US3] ⚡ Прошедшие отбор: `rumed.sweep --task all --models passed --stage a`, затем `--stage b`; при угрозе бюджету урезать по FR-022 (сначала их задачи сверх NLI); коммит и push `results/runs/`
   - Не выполняется: ADR-026 (бюджет 5 GPU-ч, research.md R11).
 
 **Checkpoint**: все dev-прогоны готовы; можно выбирать финалы. Если GPU-бюджет кончился, Phase 4 пропускается частично — это записывается в отчёт, Phase 5 идёт на имеющихся данных.
@@ -145,7 +147,7 @@ contracts/encoders-cli.md, quickstart.md; спеки 001–004 и PR #7 (`006-en
 **Independent Test**: холст открыт без кода — видны модели, поток GPU ↔ сервер, правило выбора, итоговый Overall; холст указан в plan.md и в таблице холстов `docs/ROADMAP.md`
 
 - [ ] T040 [US4] 🖥 Обновить холст `65defa38-6b2a-4437-b7dc-3817911bba9c` (`get_manual` в начале сессии): блок «Итог реализации» (`res`) — Overall двух строк vs 71.54, выбранные конфигурации по задачам, GPU-часы, отличия от плана; исправить блоки, если реализация отличается (не рисовать копию); `check_layout`, скриншот, `version_write action=save` с меткой «012 итог»
-- [ ] T041 [US4] 🖥 Новые решения, принятые по ходу (например, изменение сетки или порога отбора), — стикеры ADR-026+ на «03 Decisions (ADR)» (`eaa9345d-c899-4fed-b265-af4bc1833afc`); отменённые — перекрасить в серый; `version_write action=save`
+- [X] T041 [US4] 🖥 Новые решения, принятые по ходу (например, изменение сетки или порога отбора), — стикеры ADR-026+ на «03 Decisions (ADR)» (`eaa9345d-c899-4fed-b265-af4bc1833afc`); отменённые — перекрасить в серый; `version_write action=save`
 
 ---
 

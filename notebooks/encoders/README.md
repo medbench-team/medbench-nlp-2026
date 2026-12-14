@@ -50,13 +50,13 @@ export PYTHONPATH=notebooks/encoders/src
 | `src/rumed/registry.py` | Группы seed по конфигурации: среднее, разброс, лучший seed, GPU-часы. |
 | `src/rumed/train.py`, `danet.py`, `ner.py` | Головы: классификация (NLI, Top3, SymptomRec), цикл ноутбука DaNet, NER по токенам. |
 
-Команды (контракт — `specs/012-encoder-overall/contracts/encoders-cli.md`):
+План 012 после ADR-026 использует seed 128 и две модели. Пропускаем стадию B и расширенный
+список. Полная последовательность приведена в [quickstart](../../specs/012-encoder-overall/quickstart.md).
 
 ```bash
-uv run python -m rumed.config grid --task RuMedNER --model rubert-base      # точки сетки и их group
-uv run python -m rumed.run --task RuMedNER --model rubert-base --seed 128 --set lr=5e-5 [--dry-run]
-uv run python -m rumed.sweep --task all --models short --stage a [--dry-run]  # затем --stage b
-uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-extended
+uv run --group encoders python -m rumed.config grid --task RuMedNER --model rumodernbert-base
+uv run --group encoders python -m rumed.run --task RuMedNER --model rumodernbert-base --seed 128 --set lr=5e-5 --dry-run
+uv run --group encoders python -m rumed.sweep --task all --models short --stage a --budget-hours 5 --dry-run
 ```
 
 `rumed.run` идемпотентен: прогон той же конфигурации и seed (в том числе засчитанный из PR #7) не
@@ -65,14 +65,15 @@ uv run python -m rumed.sweep --task RuMedNLI --models extended --stage select-ex
 ответ на всё. `rumed.sweep` запускает каждый прогон отдельным процессом (видеопамять освобождается между прогонами, падение одного не останавливает серию), перед каждым печатает потраченные GPU-часы и останавливается
 на 80% бюджета (`--budget-hours`, по умолчанию 40). Всё обучение — fp32.
 
-Выбор, test и отчёт (CPU, кроме `rumed.final`, которому нужны чекпоинты в `runs-ckpt/`):
+При прерывании Trainer восстанавливает последнюю контрольную точку той же конфигурации и seed
+из `runs-ckpt/`, включая состояние ранней остановки. У DaNet отдельный цикл обучения.
+
+Проверка сохранённых результатов без повторного открытия test:
 
 ```bash
-uv run python -m rumed.select                 # таблица модель × задача, dev-Overall, план финалов
-uv run python -m rumed.select --write         # reports/encoders/selection.json + tune-строки overall_rows.yaml
-git add reports/encoders/selection.json configs/encoders/overall_rows.yaml && git commit  # до любого test
-uv run python -m rumed.final --selection reports/encoders/selection.json [--dry-run]
-uv run medbench eval leaderboard && uv run python -m rumed.report
+uv run python -m rumed.final --dry-run
+uv run medbench eval leaderboard
+uv run python -m rumed.report
 ```
 
 ## Как добавить модель
