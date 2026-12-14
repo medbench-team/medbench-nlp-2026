@@ -95,7 +95,7 @@
         "group_hash": "3122b82b",
         "seed": 128,
         "tune_run_id": "20261214-125759_encoder-ft_RuMedTop3_tune_ce7a65cd",
-        "final_run_id": null,
+        "final_run_id": "20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd",
         "mean": 55.8962,
         "n_seeds": 1
       },
@@ -104,7 +104,7 @@
         "group_hash": "78dc1710",
         "seed": 128,
         "tune_run_id": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0",
-        "final_run_id": null,
+        "final_run_id": "20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0",
         "mean": 32.1687,
         "n_seeds": 1
       },
@@ -113,7 +113,7 @@
         "group_hash": "291c0f34",
         "seed": 128,
         "tune_run_id": "20261214-121903_encoder-ft_RuMedDaNet_tune_780c83c9",
-        "final_run_id": null,
+        "final_run_id": "20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9",
         "mean": 66.0156,
         "n_seeds": 1
       },
@@ -122,7 +122,7 @@
         "group_hash": "71f39e83",
         "seed": 128,
         "tune_run_id": "20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33",
-        "final_run_id": null,
+        "final_run_id": "20261214-140834_encoder-ft_RuMedNLI_final_d874ae33",
         "mean": 82.3403,
         "n_seeds": 1
       },
@@ -131,7 +131,7 @@
         "group_hash": "ca65fc5a",
         "seed": 128,
         "tune_run_id": "20261204-185250_encoder-ft_RuMedNER_tune_a4086cc4",
-        "final_run_id": null,
+        "final_run_id": "20261214-140836_encoder-ft_RuMedNER_final_a4086cc4",
         "mean": 87.1956,
         "n_seeds": 1
       }
@@ -144,7 +144,7 @@
         "group_hash": "3795f9c7",
         "seed": 128,
         "tune_run_id": "20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf",
-        "final_run_id": null,
+        "final_run_id": "20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf",
         "mean": 59.1981,
         "n_seeds": 1
       },
@@ -153,7 +153,7 @@
         "group_hash": "78dc1710",
         "seed": 128,
         "tune_run_id": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0",
-        "final_run_id": null,
+        "final_run_id": "20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0",
         "mean": 32.1687,
         "n_seeds": 1
       },
@@ -180,7 +180,7 @@
         "group_hash": "08e7ad4f",
         "seed": 128,
         "tune_run_id": "20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98",
-        "final_run_id": null,
+        "final_run_id": "20261214-140845_encoder-ft_RuMedNER_final_cccc8f98",
         "mean": 88.2183,
         "n_seeds": 1
       }
