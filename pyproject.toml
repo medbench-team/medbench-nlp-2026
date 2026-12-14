@@ -35,6 +35,9 @@ dev = [
 ]
 # GPU machine only (spec 012): `uv sync --group encoders`. Not a default group, the server never installs it.
 encoders = [
+    "peft==0.22.0",
+    "sentencepiece>=0.2",
+    "protobuf>=5",
     "torch>=2.6",
     "transformers>=5.0,<6",
     "accelerate>=1.0",
