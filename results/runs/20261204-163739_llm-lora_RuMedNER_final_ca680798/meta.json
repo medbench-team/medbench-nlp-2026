@@ -1,0 +1,27 @@
+{
+  "run_id": "20261204-163739_llm-lora_RuMedNER_final_ca680798",
+  "approach": "llm-lora",
+  "model": "Qwen/Qwen3.5-4B",
+  "params": {
+    "method": "lora-sft",
+    "decode": "generate",
+    "task": "RuMedNER",
+    "epoch": 2,
+    "trained_on": "RuMedNLI"
+  },
+  "config_hash": "ca68079853bd8143a06521e2dfc3c96b8d3a93e05b05d30f85068047e73f9817",
+  "task": "RuMedNER",
+  "role": "final",
+  "n_examples": 693,
+  "metrics": {
+    "acc": 61.9926948051948,
+    "f1": 0.44964028776978415
+  },
+  "invalid_rate": 0.6031746031746031,
+  "usage": null,
+  "code_commit": "3a5ecbe2ab300e3353fa05d4cb573bd8a81385fd-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-04T16:37:39+00:00",
+  "justification": null,
+  "notes": "One-shot public test. NLI LoRA, free generation of tags."
+}
