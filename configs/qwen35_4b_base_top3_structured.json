@@ -1,0 +1,6 @@
+{
+  "method": "no-training",
+  "decode": "label-logprob",
+  "task": "RuMedTop3",
+  "topk": 3
+}
