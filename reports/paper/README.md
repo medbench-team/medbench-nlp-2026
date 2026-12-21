@@ -13,3 +13,4 @@
 - [Выбор энкодеров](../encoders/overall.md), [ансамбль](../encoders/symptom014.md) и [открытый тест](../../results/leaderboard.md).
 - [Сравнение вариантов Qwen](../llm/leaderboard_compare.md) и [оценки сайта](../submissions.md).
 - Предварительные серии с [энкодерами](../encoders/initial_model_study.md) и [медицинскими LLM](../llm/medical_models.md).
+- [Разведочный эксперимент Jev D3](../llm/jev/README.md) и [метрики запусков](../llm/jev/metrics/). Инструкцию уточняли на открытом тесте, поэтому результаты исключены из Overall.
