@@ -17,5 +17,3 @@ Smoke-прогоны не включены. Submit не имеет меток.
 | 20261219-075952_RuMedNLI_tune_ca50450f_18e1dc | RuMedNLI | qwen/qwen3.5-9b | llm-zero-shot | — | — | 74.01 | 0.00 | 73.79 | 71.72 | 0.00 | 1393 |
 | 20261219-081231_RuMedNLI_tune_6c8a086c_a4ec09 | RuMedNLI | qwen/qwen3.5-9b | llm-knowledge | kb02-clinical-v1 | 10 | 75.31 | 1.29 | 75.26 | 73.85 | 0.00 | 1393 |
 | 20261219-113224_RuMedNLI_tune_ae36e147_08cc2a | RuMedNLI | qwen/qwen3.5-9b | llm-hybrid | kb02-clinical-v1 | 10 | 81.69 | 7.68 | 81.83 | 78.61 | 0.00 | 1393 |
-
-

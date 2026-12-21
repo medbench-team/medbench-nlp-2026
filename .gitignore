@@ -231,3 +231,7 @@ __marimo__/
 
 # Submission archives (rebuilt from results/runs)
 /results/submissions/
+
+# Local RAG diagnostics and external knowledge cards
+/results/rag/
+/knowledge/

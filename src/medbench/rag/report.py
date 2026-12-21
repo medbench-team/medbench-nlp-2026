@@ -7,10 +7,13 @@ from pathlib import Path
 def report(results="results"):
     root = Path(results)
     root.mkdir(parents=True, exist_ok=True)
-    runs = [
-        json.loads(f.read_text(encoding="utf-8"))
-        for f in sorted((root / "runs").glob("*/meta.json"))
-    ]
+    runs = []
+    for path in sorted((root / "runs").glob("*/rag.json")):
+        meta = json.loads(path.with_name("meta.json").read_text(encoding="utf-8"))
+        meta["metrics"] = json.loads(path.read_text(encoding="utf-8"))
+        runs.append(meta)
+    if not runs:
+        raise ValueError("No completed RAG runs found")
     lines = [
         "# RuMedBench — эксперименты LLM/RAG",
         "",
@@ -89,7 +92,7 @@ def report(results="results"):
             "",
             f"- Конфигурация: `{m['config_hash']}`; модель: `{safe(m['params']['model_revision'])}`",
             f"- Usage: `{json.dumps(m['usage'], ensure_ascii=False)}`",
-            f"- Файлы: `runs/{m['run_id']}/`",
+            f"- Файлы: `../runs/{m['run_id']}/`",
         ]
         if m.get("justification"):
             lines.append(f"- Обоснование final: {safe(m['justification'])}")
@@ -131,8 +134,10 @@ def report(results="results"):
             "</details>",
             "",
         ]
-    md = root / "leaderboard.md"
-    js = root / "leaderboard.json"
+    root = root / "rag"
+    root.mkdir(exist_ok=True)
+    md = root / "leaderboard_rag.md"
+    js = root / "leaderboard_rag.json"
     md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     js.write_text(
         json.dumps(runs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

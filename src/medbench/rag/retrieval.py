@@ -200,7 +200,7 @@ def augment(messages, demos, facts, max_chars):
 
 def prepare_builder(task, examples, config, data_config, progress=None):
     from medbench.data import get_role
-    from medbench.llm.prompts import build_messages
+    from medbench.rag.prompts import build_messages
 
     cfg = config.retrieval
     client = config.embedding_client
@@ -235,7 +235,7 @@ def prepare_builder(task, examples, config, data_config, progress=None):
                 "sha256"
             ] != file_hash(cfg.knowledge_path):
                 raise ValueError("Knowledge manifest ID/hash mismatch")
-        elif cfg.knowledge_id != "pilot-v1":
+        else:
             raise ValueError("Versioned knowledge base requires manifest")
         banks.append(
             (
