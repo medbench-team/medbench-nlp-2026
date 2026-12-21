@@ -61,7 +61,7 @@ ECG2Pathology исключена (сигналы ЭКГ, а не текст).
 | 003 | `baselines` | Naive + TF-IDF (char 3–8) + LogReg / CRF: воспроизведение цифр статьи, первый полный цикл и первый сабмит | 001, 002 | сервер (CPU), ~7 мин | ✅ |
 | **004** | **`llm-ceiling-ollama`** | **Потолок LLM: gpt-oss:120b, glm-5.3, deepseek-v4-pro, gemma4:31b (Ollama Cloud) через LangChain `ChatOllama` + граф LangGraph; zero-shot на NLI / DaNet (tune → final) и RuMedTest (submit)** | 001, 002 | Ollama Cloud | ✅ |
 | 005 | `prompting` | Few-shot (подбор примеров из train), CoT, self-consistency; выбор лучших промптов на dev | 004 | Ollama Cloud | ⬜ |
-| 006 | `encoder-finetune` | Дообучение RuBioRoBERTa / ruRoBERTa-large / multilingual-e5 на NLI и DaNet | 001, 002 | Colab / Kaggle GPU | ⬜ |
+| 006 | `encoder-finetune` | Дообучение RuBioRoBERTa / ruRoBERTa-large / RuModernBERT; отчёт `reports/encoders/finetune.md` | 001, 002 | H100, скрипты в `notebooks/encoders` | 🟦 |
 | 007 | `rag-rumedtest` | RAG по медицинским источникам для RuMedTest (ретривер + LLM из 004) | 004 | сервер + Ollama Cloud | ⬜ |
 | 008 | `lora-llm` (опц.) | LoRA / QLoRA на train NLI / DaNet | 006 | GPU | ⬜ |
 | 009 | `ensemble-and-submit` | Ансамбль, анализ ошибок (негации, аббревиатуры, единицы), финальные прогоны на test, сабмит на medbench.ru | 003–007 | сервер | ⬜ |
@@ -88,6 +88,19 @@ ECG2Pathology исключена (сигналы ЭКГ, а не текст).
 - **Где меряем:** роль `tune` (open dev); открытый test (`final`) — один финальный прогон.
   RuMedTest — меток нет (проверено в 001), только сабмит `private_test` на сайт.
 - **Результат:** таблица «модель × задача» vs previous art + вывод для спек 005–007.
+
+### 006 `encoder-finetune`: подробнее
+
+Дообучение энкодеров на H100, без GPU на сервере проекта. В репозиторий входят скрипты
+`notebooks/encoders/`, отчёт `reports/encoders/finetune.md` и прогоны `results/runs/` с
+`approach=encoder-ft`.
+
+- Модели: `alexyalunin/RuBioRoBERTa`, `ai-forever/ruRoberta-large`, `deepvk/RuModernBERT-base`.
+  multilingual-e5 не запускался.
+- Задачи: RuMedNLI, RuMedDaNet, RuMedTop3, RuMedSymptomRec. RuMedNER и RuMedTest не входили.
+- Подбор только по dev. Открытый test открыт дважды и больше не пересматривался: NLI у
+  RuBioRoBERTa (83.19) и DaNet у переноса с NLI, seed 128 (76.17). `private_test` не читался.
+- Веса моделей в git не входят.
 
 ## Архитектура кода (закрепляется в 001–002)
 

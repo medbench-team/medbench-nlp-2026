@@ -1,0 +1,8 @@
+# Install into mednlp/.venv only. Never use the system or conda base interpreter.
+# Torch comes from the CUDA wheel index, then the rest:
+#   .venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   .venv/bin/python -m pip install -r requirements.txt
+transformers>=4.46
+accelerate
+scikit-learn
+seqeval
