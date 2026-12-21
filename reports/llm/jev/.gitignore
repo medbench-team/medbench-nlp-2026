@@ -1,0 +1,4 @@
+/data/
+/results/
+*.sqlite3*
+*.zip
