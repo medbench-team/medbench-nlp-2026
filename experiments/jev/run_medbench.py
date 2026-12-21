@@ -22,6 +22,18 @@ RELATIONS = {
     "neutral": "Данных в записи недостаточно для подтверждения или опровержения гипотезы.",
     "contradiction": "Гипотеза противоречит записи.",
 }
+LITE_RELATIONS = {
+    "entailment": "Запись подтверждает гипотезу прямо или через равнозначную клиническую формулировку.",
+    "neutral": "Слов записи недостаточно: гипотеза и её отрицание совместимы с описанным случаем.",
+    "contradiction": "В записи есть факт, несовместимый с гипотезой об этом пациенте в указанный момент.",
+}
+LITE_NLI_INSTRUCTION = (
+    "Определи отношение записи к гипотезе. Учитывай синонимы, сокращения, отрицания "
+    "и время события. Конкретная находка может подтверждать более общее утверждение. "
+    "Различай установленный факт и возможное объяснение: последовательность событий "
+    "сама по себе не доказывает причину."
+)
+
 TASKS = {
     "RuMedDaNet": ("pairID", "answer", 512),
     "RuMedNLI": ("pairID", "gold_label", 1536),
@@ -86,18 +98,20 @@ def server(model, log_path):
             stop_server(proc)
 
 
-def question(task, row):
+def question(task, row, lite_nli_v2=False):
     if task == "RuMedDaNet":
         return row["context"], {"type": "noul", "instructions": "Ответь по приведённому тексту. " + row["question"]}
     if task == "RuMedNLI":
         state = f"Запись: {row['ru_sentence1']}\nГипотеза: {row['ru_sentence2']}"
+        if lite_nli_v2:
+            return state, {"type": "choice", "instructions": LITE_NLI_INSTRUCTION, "criteria": LITE_RELATIONS}
         return state, {"type": "choice", "instructions": "Как гипотеза соотносится с записью?", "criteria": RELATIONS}
     return row["question"], {"type": "choice", "instructions": "Выбери один правильный ответ.",
                              "criteria": {key: row[key] for key in "1234"}}
 
 
-def predict(base, model, task, row):
-    state, query = question(task, row)
+def predict(base, model, task, row, lite_nli_v2=False):
+    state, query = question(task, row, lite_nli_v2)
     answer = api(base, "/v1/systemone", {"model": model, "state": state, "questions": {"q": query}})["answers"]["q"]
     if query["type"] == "noul":
         prob = answer["noul"]
@@ -130,7 +144,7 @@ def dataset(folder, split):
     return tasks, digest.hexdigest()[:16]
 
 
-def evaluate(db, base, model, tasks, limit):
+def evaluate(db, base, model, tasks, limit, lite_nli_v2=False):
     for task, rows in tasks.items():
         id_field = TASKS[task][0]
         if limit:
@@ -140,7 +154,7 @@ def evaluate(db, base, model, tasks, limit):
             item = row[id_field]
             if item not in known:
                 try:
-                    label = predict(base, model, task, row)
+                    label = predict(base, model, task, row, lite_nli_v2)
                 except Exception as exc:
                     raise RuntimeError(f"{task} {i}/{len(rows)} ID={item}: {exc}") from exc
                 with db:
@@ -179,6 +193,10 @@ def dev_report(db, tasks, model, limit):
 def run(args, split):
     tasks, version = dataset(args.data, split)
     directory = args.output / version
+    if args.lite_nli_v2:
+        directory = directory / "lite-nli-v2"
+        if split == "dev":
+            tasks = {"RuMedNLI": tasks["RuMedNLI"]}
     directory.mkdir(parents=True, exist_ok=True)
     failed = []
     with closing(sqlite3.connect(args.output / ".run.lock", timeout=0)) as lock:
@@ -199,9 +217,19 @@ def run(args, split):
                 with closing(sqlite3.connect(target.with_suffix(".sqlite3"))) as db:
                     db.execute("CREATE TABLE IF NOT EXISTS predictions(task TEXT,id TEXT,label TEXT,PRIMARY KEY(task,id))")
                     with server(model, target.with_suffix(".log")) as base:
-                        evaluate(db, base, model, tasks, args.limit)
+                        evaluate(db, base, model, tasks, args.limit, args.lite_nli_v2)
                     if split == "dev":
                         report = dev_report(db, tasks, model, args.limit)
+                        if args.lite_nli_v2:
+                            report["prompt"] = "lite-nli-v2"
+                        if args.lite_nli_v2 and not args.limit:
+                            metrics = report["tasks"]["RuMedNLI"]
+                            # Full d3-lite baseline from the user's original MedBench dev run.
+                            delta = metrics["correct"] - 981
+                            metrics["delta_correct_vs_baseline"] = delta
+                            metrics["delta_percentage_points"] = 100 * delta / metrics["total"]
+                            print(f"К исходному 981/1422: {delta:+d} ответов, "
+                                  f"{metrics['delta_percentage_points']:+.2f} п. п.")
                         if not args.limit:
                             tmp = target.with_suffix(".tmp")
                             tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -224,7 +252,11 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, help="Проверить первые N строк каждой задачи, сохранить прогресс без ZIP")
     parser.add_argument("--stage", choices=["dev", "test", "all"], default="all",
                         help="dev: локальная Accuracy, test: ZIP для сайта, all: оба этапа по очереди")
+    parser.add_argument("--lite-nli-v2", action="store_true",
+                        help="Кандидат промпта для d3-lite. На dev проверяется RuMedNLI, на test — все задачи")
     args = parser.parse_args()
+    if args.lite_nli_v2 and args.models != ["d3-lite"]:
+        parser.error("--lite-nli-v2 используется с --models d3-lite")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit должен быть положительным")
     def interrupt(signum, frame):
