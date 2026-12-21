@@ -1,0 +1,24 @@
+provider: openai
+base_url: http://192.168.3.84:1235/v1
+model_revision: unspecified
+models: []
+generation:
+  temperature: 0
+  num_predict: 128
+  reasoning: false
+concurrency: 1
+fallback:
+  RuMedNLI: neutral
+  RuMedDaNet: да
+  RuMedTest: 1
+cache_path: data/llm_cache/openai.sqlite
+
+retrieval:
+  mode: hybrid
+  embedding_model: REPLACE_WITH_EMBEDDING_ALIAS
+  embedding_revision: unspecified
+  k: 10
+  batch_size: 16
+  max_context_chars: 4500
+  knowledge_id: kb02-clinical-v1
+  knowledge_path: knowledge/kb02-clinical-v1.jsonl
