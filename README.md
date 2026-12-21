@@ -84,6 +84,13 @@ uv run medbench baselines report              # reports/baselines/reproduction.m
 14 из 15 метрик в допуске; вне допуска — SymptomRec Acc (−1.69 п.п.), причины — в
 [`reports/baselines/reproduction.md`](reports/baselines/reproduction.md).
 
+## Эксперимент RAG для небольших моделей
+
+Команда `uv run medbench rag run --all-modes` сравнивает zero-shot, поиск по медицинским
+карточкам и гибридный поиск на RuMedNLI (tune). Сначала настройте
+[сервер и локальную базу знаний](src/medbench/rag/README.md).
+[Результаты по трём моделям Qwen3.5](reports/rag/experiments.md).
+
 ## Потолок LLM (спека 004)
 
 Zero-shot через Ollama Cloud: LangChain `ChatOllama` и граф LangGraph (промпт → кеш → вызов → парсер →

@@ -223,6 +223,10 @@ __marimo__/
 # Data
 /data/
 
+# Local RAG diagnostics and external knowledge cards
+/results/rag/
+/knowledge/
+
 # Context
 /context/
 
