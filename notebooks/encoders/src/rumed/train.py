@@ -352,3 +352,89 @@ def main() -> None:
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     main()
+
+
+# --- spec 012: classification head on project roles ----------------------------------------
+# NLI (pair of texts), Top3 and SymptomRec (one text, top-3 by probability). Called by rumed.run;
+# the legacy `main()` above stays to reproduce the PR #7 runs.
+
+NLI_LABELS = ["contradiction", "entailment", "neutral"]
+
+
+class _Rows(Dataset):
+    def __init__(self, rows):
+        self.rows = rows
+
+    def __len__(self) -> int:
+        return len(self.rows)
+
+    def __getitem__(self, index: int) -> dict:
+        return self.rows[index]
+
+
+def _encode_examples(tokenizer, examples, params, label2id=None) -> tuple[list[dict], float]:
+    from rumed.data import example_label, example_texts
+
+    rows, overflow = [], 0
+    for ex in examples:
+        texts = example_texts(ex)
+        full = tokenizer(*texts, truncation=False)
+        overflow += int(len(full["input_ids"]) > params["max_length"])
+        row = dict(tokenizer(*texts, truncation=True, max_length=params["max_length"]))
+        if label2id is not None:
+            row["labels"] = label2id.get(example_label(ex), -100)  # a dev class unseen in train cannot be hit
+        rows.append(row)
+    return rows, overflow / max(1, len(examples))
+
+
+def _labels_for(task: str, train_examples) -> list[str]:
+    from rumed.data import example_label
+
+    return list(NLI_LABELS) if task == "RuMedNLI" else sorted({example_label(e) for e in train_examples})
+
+
+def _outputs(logits, id2label: dict[int, str]) -> list:
+    from rumed.heads import top3_labels
+
+    if len(id2label) > 3:
+        return [top3_labels(row.tolist(), id2label) for row in logits]
+    return [id2label[int(np.argmax(row))] for row in logits]
+
+
+def train_classifier(task: str, cand, params: dict, train_examples, dev_examples, out_dir: Path) -> dict:
+    from rumed import hf
+    from rumed.data import example_label
+    from rumed.heads import class_weights_inv_sqrt, select_value
+
+    labels = _labels_for(task, train_examples)
+    label2id = {label: i for i, label in enumerate(labels)}
+    tokenizer = hf.load_tokenizer(cand.checkpoint, cand.revision)
+    model = hf.load_model("sequence", cand.checkpoint, cand.revision, labels, params["seed"])
+    train_rows, train_trunc = _encode_examples(tokenizer, train_examples, params, label2id)
+    dev_rows, dev_trunc = _encode_examples(tokenizer, dev_examples, params, label2id)
+    weights = None
+    if params.get("class_weights", "none") == "inv-sqrt":
+        weights = class_weights_inv_sqrt([example_label(e) for e in train_examples], labels)
+
+    def select_fn(logits, gold):
+        order = np.argsort(-logits, axis=-1, kind="stable")
+        acc = 100.0 * float((order[:, 0] == gold).mean())
+        hit3 = 100.0 * float(np.any(order[:, :3] == gold[:, None], axis=1).mean()) if logits.shape[1] > 3 else None
+        return select_value(params["select_metric"], acc=acc, hit3=hit3)
+
+    collator = DataCollatorWithPadding(tokenizer)
+    stats = hf.fit(model, tokenizer, _Rows(train_rows), _Rows(dev_rows), collator, params, out_dir, select_fn,
+                   class_weights=weights)
+    logits = hf.predict_logits(stats["trainer"], _Rows(dev_rows), collator)
+    return {**stats, "predictions": _outputs(logits, dict(enumerate(labels))),
+            "notes": {"truncated_train": round(train_trunc, 4), "truncated_dev": round(dev_trunc, 4)}}
+
+
+def predict_classifier(ckpt: Path, params: dict, examples) -> tuple[list, dict]:
+    from rumed import hf
+
+    model, tokenizer = hf.load_trained("sequence", ckpt)
+    id2label = {int(k): v for k, v in model.config.id2label.items()}
+    rows, trunc = _encode_examples(tokenizer, examples, params)
+    logits = hf.predict_logits(model, _Rows(rows), DataCollatorWithPadding(tokenizer))
+    return _outputs(logits, id2label), {"truncated": round(trunc, 4)}

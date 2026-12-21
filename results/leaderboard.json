@@ -1,6 +1,74 @@
 {
   "final": [
     {
+      "system": "encoder-ft · deepvk/RuModernBERT-base (одна модель)",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 44.160583941605836,
+          "hit3": 65.20681265206812
+        },
+        "RuMedSymptomRec": {
+          "acc": 26.265060240963855,
+          "hit3": 40.0
+        },
+        "RuMedDaNet": {
+          "acc": 64.84375
+        },
+        "RuMedNLI": {
+          "acc": 79.46554149085794
+        },
+        "RuMedNER": {
+          "acc": 96.62134740259741,
+          "f1": 73.69219105382865
+        }
+      },
+      "overall": 63.45645782727797,
+      "runs": {
+        "RuMedTop3": "20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd",
+        "RuMedSymptomRec": "20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0",
+        "RuMedDaNet": "20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9",
+        "RuMedNLI": "20261214-140834_encoder-ft_RuMedNLI_final_d874ae33",
+        "RuMedNER": "20261214-140836_encoder-ft_RuMedNER_final_a4086cc4"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · сборная (лучшая модель на задачу)",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 46.59367396593674,
+          "hit3": 71.16788321167883
+        },
+        "RuMedSymptomRec": {
+          "acc": 26.265060240963855,
+          "hit3": 40.0
+        },
+        "RuMedDaNet": {
+          "acc": 76.171875
+        },
+        "RuMedNLI": {
+          "acc": 83.19268635724332
+        },
+        "RuMedNER": {
+          "acc": 97.32142857142857,
+          "f1": 79.70260223048327
+        }
+      },
+      "overall": 67.9779770934978,
+      "runs": {
+        "RuMedTop3": "20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf",
+        "RuMedSymptomRec": "20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0",
+        "RuMedDaNet": "20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7",
+        "RuMedNLI": "20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4",
+        "RuMedNER": "20261214-140845_encoder-ft_RuMedNER_final_cccc8f98"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
       "system": "encoder-ft · alexyalunin/RuBioRoBERTa · 8a8d53c4",
       "metrics": {
         "RuMedNLI": {
@@ -135,9 +203,187 @@
       "justifications": {},
       "source": null,
       "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · ce7a65cd",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 44.160583941605836,
+          "hit3": 65.20681265206812
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · cf6d8ad0",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 26.265060240963855,
+          "hit3": 40.0
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · 780c83c9",
+      "metrics": {
+        "RuMedDaNet": {
+          "acc": 64.84375
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedDaNet": "20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · d874ae33",
+      "metrics": {
+        "RuMedNLI": {
+          "acc": 79.46554149085794
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNLI": "20261214-140834_encoder-ft_RuMedNLI_final_d874ae33"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · a4086cc4",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 96.62134740259741,
+          "f1": 73.69219105382865
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261214-140836_encoder-ft_RuMedNER_final_a4086cc4"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · e76d1cdf",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 46.59367396593674,
+          "hit3": 71.16788321167883
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · cccc8f98",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 97.32142857142857,
+          "f1": 79.70260223048327
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261214-140845_encoder-ft_RuMedNER_final_cccc8f98"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
     }
   ],
   "tune": [
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base (одна модель)",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 45.04716981132076,
+          "hit3": 66.74528301886792
+        },
+        "RuMedSymptomRec": {
+          "acc": 25.783132530120483,
+          "hit3": 38.55421686746988
+        },
+        "RuMedDaNet": {
+          "acc": 66.015625
+        },
+        "RuMedNLI": {
+          "acc": 82.3402727925341
+        },
+        "RuMedNER": {
+          "acc": 96.83105767271245,
+          "f1": 77.56024096385542
+        }
+      },
+      "overall": 64.7232896449415,
+      "runs": {
+        "RuMedTop3": "20261214-125759_encoder-ft_RuMedTop3_tune_ce7a65cd",
+        "RuMedSymptomRec": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0",
+        "RuMedDaNet": "20261214-121903_encoder-ft_RuMedDaNet_tune_780c83c9",
+        "RuMedNLI": "20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33",
+        "RuMedNER": "20261204-185250_encoder-ft_RuMedNER_tune_a4086cc4"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · сборная (лучшая модель на задачу)",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 47.16981132075472,
+          "hit3": 71.22641509433963
+        },
+        "RuMedSymptomRec": {
+          "acc": 25.783132530120483,
+          "hit3": 38.55421686746988
+        },
+        "RuMedDaNet": {
+          "acc": 75.78125
+        },
+        "RuMedNLI": {
+          "acc": 83.87096774193549
+        },
+        "RuMedNER": {
+          "acc": 97.05522722641125,
+          "f1": 79.38144329896907
+        }
+      },
+      "overall": 67.8474681821936,
+      "runs": {
+        "RuMedTop3": "20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf",
+        "RuMedSymptomRec": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0",
+        "RuMedDaNet": "20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7",
+        "RuMedNLI": "20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4",
+        "RuMedNER": "20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
     {
       "system": "encoder-ft · alexyalunin/RuBioRoBERTa · 8a8d53c4",
       "metrics": {
@@ -767,6 +1013,275 @@
       "runs": {
         "RuMedNLI": "20261118-002559_llm-zero-shot_RuMedNLI_tune_0b20cdff",
         "RuMedDaNet": "20261118-002600_llm-zero-shot_RuMedDaNet_tune_0b20cdff"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · DeepPavlov/rubert-base-cased · a8c4a0c4",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 96.6985938455268,
+          "f1": 78.66171003717471
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261204-181406_encoder-ft_RuMedNER_tune_a8c4a0c4"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · DeepPavlov/rubert-base-cased · 4e625686",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 23.132530120481928,
+          "hit3": 37.83132530120482
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261204-184658_encoder-ft_RuMedSymptomRec_tune_4e625686"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · a4086cc4",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 96.83105767271245,
+          "f1": 77.56024096385542
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261204-185250_encoder-ft_RuMedNER_tune_a4086cc4"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · 34fcef53",
+      "metrics": {
+        "RuMedNLI": {
+          "acc": 82.3402727925341
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNLI": "20261214-121035_encoder-ft_RuMedNLI_tune_34fcef53"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · 780c83c9",
+      "metrics": {
+        "RuMedDaNet": {
+          "acc": 66.015625
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedDaNet": "20261214-121903_encoder-ft_RuMedDaNet_tune_780c83c9"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · 0d2b65d1",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 47.99528301886792,
+          "hit3": 70.16509433962264
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-123237_encoder-ft_RuMedTop3_tune_0d2b65d1"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · e76d1cdf",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 47.16981132075472,
+          "hit3": 71.22641509433963
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · ce7a65cd",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 45.04716981132076,
+          "hit3": 66.74528301886792
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-125759_encoder-ft_RuMedTop3_tune_ce7a65cd"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · abd943dd",
+      "metrics": {
+        "RuMedTop3": {
+          "acc": 43.39622641509434,
+          "hit3": 66.62735849056604
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedTop3": "20261214-130940_encoder-ft_RuMedTop3_tune_abd943dd"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · fc276f65",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 2.6506024096385543,
+          "hit3": 6.746987951807229
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261214-131622_encoder-ft_RuMedSymptomRec_tune_fc276f65"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · 274cdacc",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 2.6506024096385543,
+          "hit3": 6.746987951807229
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261214-132307_encoder-ft_RuMedSymptomRec_tune_274cdacc"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · cf6d8ad0",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 25.783132530120483,
+          "hit3": 38.55421686746988
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · 9c1a7be3",
+      "metrics": {
+        "RuMedSymptomRec": {
+          "acc": 22.40963855421687,
+          "hit3": 38.31325301204819
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedSymptomRec": "20261214-133235_encoder-ft_RuMedSymptomRec_tune_9c1a7be3"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · bc779aa5",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 96.9227633992256,
+          "f1": 78.65003668378576
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261214-134029_encoder-ft_RuMedNER_tune_bc779aa5"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · alexyalunin/RuBioRoBERTa · cccc8f98",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 97.05522722641125,
+          "f1": 79.38144329896907
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · 3ebd83ed",
+      "metrics": {
+        "RuMedNER": {
+          "acc": 96.7393519461993,
+          "f1": 76.94588584136397
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNER": "20261214-135132_encoder-ft_RuMedNER_tune_3ebd83ed"
+      },
+      "justifications": {},
+      "source": null,
+      "ours": true
+    },
+    {
+      "system": "encoder-ft · deepvk/RuModernBERT-base · d874ae33",
+      "metrics": {
+        "RuMedNLI": {
+          "acc": 82.3402727925341
+        }
+      },
+      "overall": null,
+      "runs": {
+        "RuMedNLI": "20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33"
       },
       "justifications": {},
       "source": null,

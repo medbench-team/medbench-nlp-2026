@@ -7,6 +7,22 @@
 Правила проекта — [`.specify/memory/constitution.md`](../.specify/memory/constitution.md),
 инструкции для агентов — [`CLAUDE.md`](../CLAUDE.md).
 
+## Где мы сейчас
+
+Спека 012 выполнена. Результаты раздела 3 опубликованы в [PR #8](https://github.com/medbench-team/medbench-nlp-2026/pull/8).
+Слияние в `dev` ожидается. [Отчёт](../reports/encoders/overall.md) и [сводка](../results/leaderboard.md)
+показывают результаты на открытом test. Варианты энкодеров выбраны на dev.
+
+| Задача | Сборная энкодеров | Наш TF-IDF / CRF | RuBioRoBERTa из статьи |
+|---|---:|---:|---:|
+| RuMedNER (Acc / F1) | **97.32 / 79.70** | 94.28 / 62.12 | 97.19 / 77.81 |
+| RuMedTop3 (Acc / Hit@3) | 46.59 / 71.17 | 49.51 / 71.90 | 46.72 / 72.87 |
+| RuMedSymptomRec (Acc / Hit@3) | 26.27 / 40.00 | 30.36 / 48.67 | 44.01 / 58.95 |
+| Overall | **67.98** | 57.99 | 71.54 |
+
+Одна модель RuModernBERT-base получила 63.46 Overall. Самый большой разрыв со статьёй
+у обеих строк на SymptomRec. У сборной F1 на NER выше статьи на 1.89 п.п.
+
 ## Previous art (%)
 
 **Открытый test RuMedBench** — здесь заявляем SotA (ADR-016):
@@ -66,6 +82,7 @@ ECG2Pathology исключена (сигналы ЭКГ, а не текст).
 | 008 | `lora-llm` (опц.) | LoRA / QLoRA на train NLI / DaNet | 006 | GPU | ⬜ |
 | 009 | `ensemble-and-submit` | Ансамбль, анализ ошибок (негации, аббревиатуры, единицы), финальные прогоны на test, сабмит на medbench.ru | 003–007 | сервер | ⬜ |
 | 010 | `report` | Отчёт по шаблону курса (LaTeX), README, таблицы и графики из 002 | все | — | ⬜ |
+| 012 | `encoder-overall` | Пять задач, одна модель и сборная | 006 | A100, L40S | Выполнена, ожидает слияния |
 
 Статусы: ⬜ запланировано · 🟦 в работе · ✅ смержено в `dev`. Цвет блока на холсте
 «00 Roadmap» меняется вместе со статусом.
@@ -129,11 +146,12 @@ tests/        # pytest, без сети
 | 00 Roadmap | Спеки 001–010, зависимости, статусы | `29b61eea-cd59-4c5d-9e9e-197c99294fa8` |
 | 01 Architecture | Модули `src/medbench` и внешние системы | `19a8dfe0-5002-40a7-9739-671059756861` |
 | 02 Data & Evaluation | Какие данные для чего, правила работы с test | `f9701999-5430-451e-80c3-08c55070d032` |
-| 03 Decisions (ADR) | ADR-001…021 (ADR-003 заменён ADR-020) | `eaa9345d-c899-4fed-b265-af4bc1833afc` |
+| 03 Decisions (ADR) | ADR-001…026 (ADR-003 заменён ADR-020, ADR-023 заменён ADR-026) | `eaa9345d-c899-4fed-b265-af4bc1833afc` |
 | 001 data-pipeline | Загрузка, роли сплитов, пересечения, EDA | `f271f48c-fff4-495c-98a9-afa48a2bad09` |
 | 002 eval-harness | Сохранение прогонов, метрики, сводка, сабмит | `9aa75117-eef6-4cd3-bb6c-42951122cb0e` |
 | 003 baselines | Naive и TF-IDF/CRF, поток обучения и сохранения | `696157e7-7db2-4631-8567-61f907f3988f` |
 | 004 LLM ceiling (Ollama + LangGraph) | Граф LangGraph и поток прогона | `691a83e8-0946-4fb2-8c89-9a265eec5690` |
+| 012 encoder-overall | Выбор по dev, семь финалов и две строки Overall | `65defa38-6b2a-4437-b7dc-3817911bba9c` |
 
 ## Открытые вопросы
 
