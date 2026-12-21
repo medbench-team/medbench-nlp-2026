@@ -1,0 +1,14 @@
+{
+  "model": "vllm-sr/d3-lite",
+  "split": "dev",
+  "tasks": {
+    "RuMedNLI": {
+      "correct": 1018,
+      "total": 1422,
+      "accuracy": 0.7158931082981715,
+      "delta_correct_vs_baseline": 37,
+      "delta_percentage_points": 2.60196905766526
+    }
+  },
+  "prompt": "lite-nli-v2"
+}
