@@ -1,0 +1,27 @@
+{
+  "run_id": "20261204-163732_llm-lora_RuMedNER_final_a97cac72",
+  "approach": "llm-lora",
+  "model": "Qwen/Qwen3.5-4B",
+  "params": {
+    "method": "lora-sft",
+    "decode": "greedy-tags",
+    "task": "RuMedNER",
+    "epoch": 2,
+    "trained_on": "RuMedNLI"
+  },
+  "config_hash": "a97cac72b288c55942d587c0bff4cd2a4f63cbf76e22fe1a61f4194c51d4195f",
+  "task": "RuMedNER",
+  "role": "final",
+  "n_examples": 693,
+  "metrics": {
+    "acc": 64.90462662337663,
+    "f1": 0.5171299288946348
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "3a5ecbe2ab300e3353fa05d4cb573bd8a81385fd-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-04T16:37:32+00:00",
+  "justification": null,
+  "notes": "One-shot public test. NLI LoRA, greedy tag logprob."
+}
