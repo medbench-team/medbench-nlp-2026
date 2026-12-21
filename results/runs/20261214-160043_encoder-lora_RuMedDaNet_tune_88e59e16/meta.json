@@ -1,0 +1,45 @@
+{
+  "run_id": "20261214-160043_encoder-lora_RuMedDaNet_tune_88e59e16",
+  "approach": "encoder-lora",
+  "model": "ai-forever/sbert_large_nlu_ru",
+  "params": {
+    "max_length": 384,
+    "text_mode": "pair",
+    "select_metric": "acc",
+    "weight_decay": 0.01,
+    "recipe": "lora",
+    "epochs": 6,
+    "patience": 3,
+    "warmup_ratio": 0.08,
+    "lr": 0.0003,
+    "batch_size": 16,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "mixed_bf16": true,
+    "targets": [
+      "query",
+      "value"
+    ],
+    "revision": "89deeaa197d9d146e5763ac1f5fe32bf66817126",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "88e59e16e301c7ba74cf5330d2c6ab268c5ab28c55b6cb21d6fb3532ef7c874f",
+  "task": "RuMedDaNet",
+  "role": "tune",
+  "n_examples": 256,
+  "metrics": {
+    "acc": 62.890625
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 35.485719419000816,
+    "train_examples": 1052.0
+  },
+  "code_commit": "ef232419112d558dc245179a38818c85e83095fe-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T16:00:43+00:00",
+  "justification": null,
+  "notes": "gpu=NVIDIA L40S; best_epoch=4; collapsed=0"
+}
