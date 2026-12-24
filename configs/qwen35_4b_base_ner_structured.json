@@ -1,0 +1,5 @@
+{
+  "method": "no-training",
+  "decode": "greedy-tags",
+  "task": "RuMedNER"
+}

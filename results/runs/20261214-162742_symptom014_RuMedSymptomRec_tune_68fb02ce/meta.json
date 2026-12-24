@@ -1,0 +1,44 @@
+{
+  "run_id": "20261214-162742_symptom014_RuMedSymptomRec_tune_68fb02ce",
+  "approach": "symptom014",
+  "model": "ai-forever/ruRoberta-large",
+  "params": {
+    "recipe": "cloze",
+    "batch_size": 32,
+    "epochs": 10,
+    "patience": 4,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "lr": 0.000015,
+    "scheduler": "cosine",
+    "max_length": 128,
+    "select_metric": "acc+hit3",
+    "class_weights": "none",
+    "seed": 128,
+    "mixed_bf16": true,
+    "text_mode": "single",
+    "head_lr": 0.0003,
+    "init_norm": 0.65,
+    "at_end": true,
+    "revision": "5192d064ca6ac67c14c40e017ce41612e010f05f",
+    "data_source": "roles"
+  },
+  "config_hash": "68fb02cef88636a792e97c4751b75665c81b0ddc1e79d5d47140fad16c1ac81e",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 46.024096385542165,
+    "hit3": 62.16867469879518
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 161.3214862599998,
+    "train_examples": 2469.0
+  },
+  "code_commit": "c6bdf8c7bae28981dc5da6a3e1ed6800b04f03ae-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T16:27:42+00:00",
+  "justification": null,
+  "notes": "job=endrob; gpu=NVIDIA L40S; best_epoch=6; collapsed=0"
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261112-181351_encoder-ft_RuMedDaNet_tune_d6307ec3",
+  "approach": "encoder-ft",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "seed": 128,
+    "lr": 1e-05,
+    "batch_size": 16,
+    "epochs_requested": 12,
+    "patience": 3,
+    "max_length": 256,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.05,
+    "bf16": false,
+    "best_global_step": 264,
+    "source_dir": "danet-rubioroberta-s128-lr1e5"
+  },
+  "config_hash": "d6307ec3113850c42cd7624609d478da1e739bd3264f1eab9104e883f66b83eb",
+  "task": "RuMedDaNet",
+  "role": "tune",
+  "n_examples": 256,
+  "metrics": {
+    "acc": 50.0
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "imported-from-mednlp",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-11-12T18:13:51+00:00",
+  "justification": null,
+  "notes": "Импорт из локального прогона danet-rubioroberta-s128-lr1e5. Подбор только по dev. Открытый test не пересматривался."
+}

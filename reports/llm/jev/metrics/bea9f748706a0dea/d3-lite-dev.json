@@ -1,0 +1,16 @@
+{
+  "model": "vllm-sr/d3-lite",
+  "split": "dev",
+  "tasks": {
+    "RuMedDaNet": {
+      "correct": 235,
+      "total": 256,
+      "accuracy": 0.91796875
+    },
+    "RuMedNLI": {
+      "correct": 981,
+      "total": 1422,
+      "accuracy": 0.689873417721519
+    }
+  }
+}

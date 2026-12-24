@@ -1,0 +1,38 @@
+{
+  "run_id": "20261204-181406_encoder-ft_RuMedNER_tune_a8c4a0c4",
+  "approach": "encoder-ft",
+  "model": "DeepPavlov/rubert-base-cased",
+  "params": {
+    "recipe": "token-cls",
+    "max_length": 256,
+    "batch_size": 16,
+    "epochs": 15,
+    "patience": 4,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "ner_stride_words": 32,
+    "select_metric": "acc+f1",
+    "lr": 0.00005,
+    "revision": "4036cab694767a299f2b9e6492909664d9414229",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "a8c4a0c451c5674c958d045505f86e9e4cefd8b72cb98ea940bae603d6b1f2ed",
+  "task": "RuMedNER",
+  "role": "tune",
+  "n_examples": 669,
+  "metrics": {
+    "acc": 96.6985938455268,
+    "f1": 78.66171003717471
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 249.41415999899993,
+    "train_examples": 3412.0
+  },
+  "code_commit": "302501bde57ed2e696f43fa0b07d625b07633745",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-04T18:14:06+00:00",
+  "justification": null,
+  "notes": "group=f5db8446; best_epoch=15; gpu=NVIDIA A100-SXM4-80GB; windows_split_share=0.0; missing_words=0"
+}
