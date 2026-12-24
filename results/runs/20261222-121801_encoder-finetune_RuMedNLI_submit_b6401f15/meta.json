@@ -1,0 +1,24 @@
+{
+  "run_id": "20261222-121801_encoder-finetune_RuMedNLI_submit_b6401f15",
+  "approach": "encoder-finetune",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "checkpoint": "runs/nli-rubioroberta-s128/trainer/checkpoint-7722",
+    "seed": 128,
+    "max_length": 256,
+    "dtype": "float32",
+    "selected_by": "dev accuracy"
+  },
+  "config_hash": "b6401f15d06b49ba1a6e75e8b0ca15097a4b15dc87c613e45cabaf4db89cc814",
+  "task": "RuMedNLI",
+  "role": "submit",
+  "n_examples": 1536,
+  "metrics": null,
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "813b01da6c31255e8e52cb4b5b9a5b58d5013d9e-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-22T12:18:01+00:00",
+  "justification": null,
+  "notes": "Best RuMedNLI checkpoint-7722, private_test submit"
+}
