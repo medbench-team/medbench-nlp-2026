@@ -1,25 +1,17 @@
-# Сабмиты RuMedNLI на medbench.ru
+# Честные сабмиты на medbench.ru
 
-Архивы для повторной проверки и загрузки на https://medbench.ru/upload/.
-Сайт принимает zip с тремя файлами: `RuMedDaNet.jsonl`, `RuMedNLI.jsonl`, `RuMedTest.jsonl`.
+Каждый архив содержит ответы только своей системы.
 
-| Файл | RuMedNLI | Оценка сайта |
-|---|---|---|
-| `medbench-rubioroberta-nli.zip` | RuBioRoBERTa, чекпоинт `nli-rubioroberta-s128` / `checkpoint-7722` | 70,38% |
-| `medbench-qwen35-4b-lora-nli.zip` | Qwen3.5-4B, LoRA эпохи 2, выбор метки по log-probability | 85,16% |
+| Файл | DaNet | NLI | RuMedTest | Оценка сайта |
+|---|---|---|---|---|
+| `medbench-rubioroberta-honest.zip` | RuBioRoBERTa, DaNet-чекпоинт | RuBioRoBERTa, `checkpoint-7722` | тот же NLI-чекпоинт, выбор варианта по вероятности entailment | 71,09 / 70,38 / 33,50 |
+| `medbench-qwen35-4b-lora-honest.zip` | Qwen3.5-4B LoRA, выбор метки | то же | то же | 93,55 / 85,16 / 66,75 |
+| `medbench-qwen35-4b-base-generate-honest.zip` | базовая Qwen3.5-4B, свободная генерация | то же | то же | сайт ещё не загружали |
 
-В обоих архивах `RuMedDaNet.jsonl` и `RuMedTest.jsonl` взяты из сабмита glm-5.3 (`96,68%` и `90,93%`). Эти две задачи данными архивами заново не решались.
+Старые архивы с ответами glm-5.3 на DaNet и RuMedTest из этой папки удалены.
 
-Рядом лежат те же ответы NLI в формате сайта:
+sha256 честных архивов с оценкой сайта:
 
-- `RuMedNLI.rubioroberta.jsonl`
-- `RuMedNLI.qwen35-4b-lora.jsonl`
-
-Поля строки: `pairID`, `gold_label`. Порядок строк совпадает с `private_test_v1.jsonl`.
-
-sha256:
-
-- `medbench-rubioroberta-nli.zip`: `310762014780c2746a87b331269adabc685ae38eef44853fbcd42498848d517c`
-- `medbench-qwen35-4b-lora-nli.zip`: `74d08a47464d84378bf589d2e4e459576d5d3e439911f0bdd39c90f93793bef8`
-
-Прогоны в реестре: `results/runs/20261222-121801_encoder-finetune_RuMedNLI_submit_b6401f15`, `results/runs/20261222-122051_llm-lora_RuMedNLI_submit_4aef1711`.
+- `medbench-rubioroberta-honest.zip`: `e6759f4e9b0632c293606d925421e0faa2dcf8d59d3d65ee5df9f3e0236f2563`
+- `medbench-qwen35-4b-lora-honest.zip`: `81656b08a92d523ab266da9af671da44df028db814c30e467729fb37280c6207`
+- `medbench-qwen35-4b-base-generate-honest.zip`: `7fc262702f03b783002e7afe7c1739b3bf213a05b9976c1e71ec4c0f120b3c0e`
