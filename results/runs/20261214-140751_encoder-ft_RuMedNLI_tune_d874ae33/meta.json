@@ -1,0 +1,37 @@
+{
+  "run_id": "20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33",
+  "approach": "encoder-ft",
+  "model": "deepvk/RuModernBERT-base",
+  "params": {
+    "recipe": "hf-trainer",
+    "text_mode": "pair",
+    "max_length": 256,
+    "batch_size": 16,
+    "epochs": 25,
+    "patience": 5,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "select_metric": "acc",
+    "lr": 0.00003,
+    "revision": "797f7ff2a4c6e873525e7c3f0a2afb5746bd226f",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "d874ae3311d2000b16fec02bf44944284b526cffb06c91f5fb67faee9b126ffe",
+  "task": "RuMedNLI",
+  "role": "tune",
+  "n_examples": 1393,
+  "metrics": {
+    "acc": 82.3402727925341
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 679.9263240709997,
+    "train_examples": 11232.0
+  },
+  "code_commit": "fd031a10b981c881f58a65f48a8ddba7a8cfb609-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T14:07:51+00:00",
+  "justification": null,
+  "notes": "group=71f39e83; best_epoch=7; gpu=NVIDIA L40S; truncated_train=0.0011; truncated_dev=0.0"
+}

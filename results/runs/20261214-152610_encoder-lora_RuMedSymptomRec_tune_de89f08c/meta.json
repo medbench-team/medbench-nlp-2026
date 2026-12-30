@@ -1,0 +1,46 @@
+{
+  "run_id": "20261214-152610_encoder-lora_RuMedSymptomRec_tune_de89f08c",
+  "approach": "encoder-lora",
+  "model": "ai-forever/sbert_large_nlu_ru",
+  "params": {
+    "text_mode": "single",
+    "max_length": 128,
+    "batch_size": 32,
+    "epochs": 10,
+    "patience": 3,
+    "warmup_ratio": 0.08,
+    "weight_decay": 0.01,
+    "select_metric": "acc+hit3",
+    "recipe": "lora",
+    "lr": 0.0003,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "mixed_bf16": true,
+    "targets": [
+      "query",
+      "value"
+    ],
+    "revision": "89deeaa197d9d146e5763ac1f5fe32bf66817126",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "de89f08ca491a7c896abc901626cf3c352ce2ddb62064c743963b048dadf7302",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 22.16867469879518,
+    "hit3": 39.036144578313255
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 66.4248066400014,
+    "train_examples": 2469.0
+  },
+  "code_commit": "7d680078aee431a80f4e7c235289ff7c4a491f69-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T15:26:10+00:00",
+  "justification": null,
+  "notes": "gpu=NVIDIA L40S; best_epoch=9; collapsed=0"
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "20261204-121215_llm-structured_RuMedDaNet_final_1de7cd59",
+  "approach": "llm-structured",
+  "model": "Qwen/Qwen3.5-4B",
+  "params": {
+    "method": "no-training",
+    "decode": "label-logprob",
+    "enable_thinking": false,
+    "prompt": "danet-v1"
+  },
+  "config_hash": "1de7cd5938df83ff74fbb648df223f2150b8e184a52e70734e42aab509b684a3",
+  "task": "RuMedDaNet",
+  "role": "final",
+  "n_examples": 256,
+  "metrics": {
+    "acc": 95.3125
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "9f038076bf0bfbc2b0a16fc06ad82a2125c0da63-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-04T12:12:15+00:00",
+  "justification": null,
+  "notes": "One-shot public test. Base model, DaNet label logprob."
+}

@@ -1,0 +1,45 @@
+{
+  "run_id": "20261214-153841_encoder-lora_RuMedTop3_tune_1ee51784",
+  "approach": "encoder-lora",
+  "model": "jhu-clsp/mmBERT-base",
+  "params": {
+    "text_mode": "single",
+    "max_length": 256,
+    "batch_size": 32,
+    "epochs": 6,
+    "patience": 3,
+    "warmup_ratio": 0.08,
+    "weight_decay": 0.01,
+    "select_metric": "acc+hit3",
+    "recipe": "lora",
+    "lr": 0.0003,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "mixed_bf16": true,
+    "targets": [
+      "Wqkv"
+    ],
+    "revision": "c5955035435e2bf121cde7f3c8863ef52ff35d82",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "1ee51784e8c40fd38a08c2b922217c992694491a2f6209cd1c0ac2df36d921c6",
+  "task": "RuMedTop3",
+  "role": "tune",
+  "n_examples": 848,
+  "metrics": {
+    "acc": 43.39622641509434,
+    "hit3": 67.80660377358491
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 85.19112215899986,
+    "train_examples": 4690.0
+  },
+  "code_commit": "ad8d94539a818441d4f0aa784e5f37a3a7603c12-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T15:38:41+00:00",
+  "justification": null,
+  "notes": "gpu=NVIDIA L40S; best_epoch=5; collapsed=0"
+}

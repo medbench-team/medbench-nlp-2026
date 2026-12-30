@@ -1,0 +1,23 @@
+{
+  "run_id": "20261214-173559_symptom014-reuse_RuMedNLI_tune_1d9cb0bb",
+  "approach": "symptom014-reuse",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "source": "20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4",
+    "filter": "current tune IDs"
+  },
+  "config_hash": "1d9cb0bba94f23078a4b095df3c8b40a1cad8512f9fc270f6b348c5193fdf537",
+  "task": "RuMedNLI",
+  "role": "tune",
+  "n_examples": 1393,
+  "metrics": {
+    "acc": 83.8478104809763
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "e0d7578dc3b7d0fb45d47d99180b2956b08d460c-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T17:35:59+00:00",
+  "justification": null,
+  "notes": "014: subset of imported dev predictions, 1393 of 1395 IDs. No training."
+}

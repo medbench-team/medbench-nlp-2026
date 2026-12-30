@@ -1,0 +1,45 @@
+{
+  "run_id": "20261214-154930_encoder-lora_RuMedNLI_tune_25c5ae14",
+  "approach": "encoder-lora",
+  "model": "cambridgeltl/SapBERT-UMLS-2020AB-all-lang-from-XLMR",
+  "params": {
+    "text_mode": "pair",
+    "max_length": 256,
+    "batch_size": 32,
+    "epochs": 3,
+    "patience": 3,
+    "warmup_ratio": 0.08,
+    "weight_decay": 0.01,
+    "select_metric": "acc",
+    "recipe": "lora",
+    "lr": 0.0003,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "mixed_bf16": true,
+    "targets": [
+      "query",
+      "value"
+    ],
+    "revision": "47b6bd041ba61311584bb2494edfda5c7d9b719f",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "25c5ae1442537146fcd364d3f576db994f6c7030f9e08f8e1053c58776dd3308",
+  "task": "RuMedNLI",
+  "role": "tune",
+  "n_examples": 1393,
+  "metrics": {
+    "acc": 73.00789662598707
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 47.2124977780004,
+    "train_examples": 11232.0
+  },
+  "code_commit": "ad8d94539a818441d4f0aa784e5f37a3a7603c12-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T15:49:30+00:00",
+  "justification": null,
+  "notes": "gpu=NVIDIA L40S; best_epoch=3; collapsed=0"
+}

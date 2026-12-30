@@ -1,0 +1,28 @@
+{
+  "run_id": "20261214-173435_symptom-blend_RuMedSymptomRec_tune_55f3354f",
+  "approach": "symptom-blend",
+  "model": "SymptomRec ensemble",
+  "params": {
+    "members": [
+      "20261214-162742_symptom014_RuMedSymptomRec_tune_68fb02ce",
+      "20261214-163215_symptom014_RuMedSymptomRec_tune_2090105d",
+      "20261214-163224_symptom014_RuMedSymptomRec_tune_2a7deee4"
+    ],
+    "method": "mean_probabilities"
+  },
+  "config_hash": "55f3354f2ae7abbf5f05db57bb5c34250279ad202ff0421543031b17fb5a6e68",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 46.74698795180723,
+    "hit3": 64.33734939759036
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "c6bdf8c7bae28981dc5da6a3e1ed6800b04f03ae-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T17:34:35+00:00",
+  "justification": null,
+  "notes": null
+}

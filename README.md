@@ -1,2 +1,7 @@
-# medbench-nlp-2026
-Russian medical NLP: RuMedBench (RuMedNLI, RuMedDaNet, RuMedTest). ITMO AI Talent Hub NLP course project, Autumn 2026.
+# Сравнение языковых моделей на текстовых задачах медицинского бенчмарка MedBench
+
+Мы сравнили языковые модели на трёх задачах MedBench и проверили, насколько компактная Qwen3.5-4B после дообучения с LoRA может приблизиться к GLM-5.3.
+
+На закрытом тесте по логическому выводу (RuMedNLI) Qwen3.5-4B ответила правильно в 85,16% случаев, а GLM-5.3 — в 84,38%. В двух других задачах точнее оказалась GLM-5.3. На вопросах по тексту (RuMedDaNet) она опередила Qwen3.5-4B на 3,13 процентного пункта, а на экзаменационных вопросах (RuMedTest) — на 24,18.
+
+[Читать полный отчёт (PDF)](reports/paper/MedBench_report.pdf)

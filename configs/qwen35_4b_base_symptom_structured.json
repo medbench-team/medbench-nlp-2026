@@ -1,0 +1,6 @@
+{
+  "method": "no-training",
+  "decode": "label-logprob",
+  "task": "RuMedSymptomRec",
+  "topk": 3
+}

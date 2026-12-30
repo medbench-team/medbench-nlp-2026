@@ -1,0 +1,54 @@
+- name: encoder-ft · deepvk/RuModernBERT-base (одна модель)
+  kind: single-model
+  role: tune
+  runs:
+    RuMedTop3: 20261214-125759_encoder-ft_RuMedTop3_tune_ce7a65cd
+    RuMedSymptomRec: 20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0
+    RuMedDaNet: 20261214-121903_encoder-ft_RuMedDaNet_tune_780c83c9
+    RuMedNLI: 20261214-140751_encoder-ft_RuMedNLI_tune_d874ae33
+    RuMedNER: 20261204-185250_encoder-ft_RuMedNER_tune_a4086cc4
+- name: encoder-ft · сборная (лучшая модель на задачу)
+  kind: composite
+  role: tune
+  runs:
+    RuMedTop3: 20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf
+    RuMedSymptomRec: 20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0
+    RuMedDaNet: 20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7
+    RuMedNLI: 20261112-150933_encoder-ft_RuMedNLI_tune_8a8d53c4
+    RuMedNER: 20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98
+- name: encoder-ft · deepvk/RuModernBERT-base (одна модель)
+  kind: single-model
+  role: final
+  runs:
+    RuMedTop3: 20261214-140827_encoder-ft_RuMedTop3_final_ce7a65cd
+    RuMedSymptomRec: 20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0
+    RuMedDaNet: 20261214-140831_encoder-ft_RuMedDaNet_final_780c83c9
+    RuMedNLI: 20261214-140834_encoder-ft_RuMedNLI_final_d874ae33
+    RuMedNER: 20261214-140836_encoder-ft_RuMedNER_final_a4086cc4
+- name: encoder-ft · сборная (лучшая модель на задачу)
+  kind: composite
+  role: final
+  runs:
+    RuMedTop3: 20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf
+    RuMedSymptomRec: 20261214-140828_encoder-ft_RuMedSymptomRec_final_cf6d8ad0
+    RuMedDaNet: 20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7
+    RuMedNLI: 20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4
+    RuMedNER: 20261214-140845_encoder-ft_RuMedNER_final_cccc8f98
+- name: 014 · RuBioRoBERTa + ансамбль SymptomRec
+  kind: composite
+  role: tune
+  runs:
+    RuMedTop3: 20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf
+    RuMedSymptomRec: 20261214-173435_symptom-blend_RuMedSymptomRec_tune_ad5a625f
+    RuMedDaNet: 20261112-193616_encoder-ft_RuMedDaNet_tune_7ffa35f7
+    RuMedNLI: 20261214-173559_symptom014-reuse_RuMedNLI_tune_1d9cb0bb
+    RuMedNER: 20261214-134823_encoder-ft_RuMedNER_tune_cccc8f98
+- name: 014 · RuBioRoBERTa + ансамбль SymptomRec
+  kind: composite
+  role: final
+  runs:
+    RuMedTop3: 20261214-140842_encoder-ft_RuMedTop3_final_e76d1cdf
+    RuMedSymptomRec: 20261214-173518_symptom-blend_RuMedSymptomRec_final_ad5a625f
+    RuMedDaNet: 20261113-001518_encoder-ft_RuMedDaNet_final_7ffa35f7
+    RuMedNLI: 20261112-150933_encoder-ft_RuMedNLI_final_8a8d53c4
+    RuMedNER: 20261214-140845_encoder-ft_RuMedNER_final_cccc8f98

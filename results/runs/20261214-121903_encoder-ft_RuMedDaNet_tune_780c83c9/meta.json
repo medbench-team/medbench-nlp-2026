@@ -1,0 +1,38 @@
+{
+  "run_id": "20261214-121903_encoder-ft_RuMedDaNet_tune_780c83c9",
+  "approach": "encoder-ft",
+  "model": "deepvk/RuModernBERT-base",
+  "params": {
+    "recipe": "official-notebook",
+    "max_length": 512,
+    "context_share": 0.75,
+    "batch_size": 10,
+    "epochs": 25,
+    "weight_decay": 0.0,
+    "scheduler": "onecycle",
+    "loss": "bce",
+    "encoder_init": "nli:e8bcbeff",
+    "select_metric": "acc",
+    "lr": 0.00002,
+    "revision": "797f7ff2a4c6e873525e7c3f0a2afb5746bd226f",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "780c83c972e6d2f5ef18a9bd7f4da725f109f12bad22176efde17bab689b2218",
+  "task": "RuMedDaNet",
+  "role": "tune",
+  "n_examples": 256,
+  "metrics": {
+    "acc": 66.015625
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 500.7488323739999,
+    "train_examples": 1052.0
+  },
+  "code_commit": "ffc87734e4b0fb24014b75efd2c15455bb7fb57f-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T12:19:03+00:00",
+  "justification": null,
+  "notes": "group=291c0f34; best_epoch=18; gpu=NVIDIA L40S; encoder_tensors=134; truncated_train=0.0019; truncated_dev=0.0"
+}

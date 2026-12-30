@@ -1,0 +1,41 @@
+{
+  "run_id": "20261214-173435_symptom-blend_RuMedSymptomRec_tune_ad5a625f",
+  "approach": "symptom-blend",
+  "model": "SymptomRec ensemble",
+  "params": {
+    "members": [
+      "20261214-162742_symptom014_RuMedSymptomRec_tune_68fb02ce",
+      "20261214-163215_symptom014_RuMedSymptomRec_tune_2090105d",
+      "20261214-163224_symptom014_RuMedSymptomRec_tune_2a7deee4",
+      "20261214-163801_symptom014_RuMedSymptomRec_tune_633df4ca",
+      "20261214-162243_symptom014_RuMedSymptomRec_tune_8e6448c6",
+      "20261214-163507_symptom014_RuMedSymptomRec_tune_899bd7c3",
+      "20261214-163805_symptom014_RuMedSymptomRec_tune_5372359a",
+      "20261214-163509_symptom014_RuMedSymptomRec_tune_d8946f55",
+      "20261214-162919_symptom014_RuMedSymptomRec_tune_675229ac",
+      "20261214-161941_symptom014_RuMedSymptomRec_tune_8165813d",
+      "20261214-162629_symptom014_RuMedSymptomRec_tune_efc3d0e3",
+      "20261214-161332_symptom014_RuMedSymptomRec_tune_f79cbc3f",
+      "20261214-162328_symptom014_RuMedSymptomRec_tune_320dbf53",
+      "20261214-162453_symptom014_RuMedSymptomRec_tune_a88eddd6",
+      "20261214-162140_symptom014_RuMedSymptomRec_tune_77d2abdb",
+      "20261214-161519_symptom014_RuMedSymptomRec_tune_251aab59"
+    ],
+    "method": "mean_probabilities"
+  },
+  "config_hash": "ad5a625fe6bfe235dcea97607fe7af12a048a75e95bb15affaedae68b0ddcd48",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 52.53012048192771,
+    "hit3": 67.2289156626506
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "c6bdf8c7bae28981dc5da6a3e1ed6800b04f03ae-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T17:34:35+00:00",
+  "justification": null,
+  "notes": null
+}

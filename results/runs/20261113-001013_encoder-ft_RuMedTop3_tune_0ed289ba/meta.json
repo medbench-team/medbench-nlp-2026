@@ -1,0 +1,37 @@
+{
+  "run_id": "20261113-001013_encoder-ft_RuMedTop3_tune_0ed289ba",
+  "approach": "encoder-ft",
+  "model": "ai-forever/ruRoberta-large",
+  "params": {
+    "seed": 128,
+    "lr": 3e-05,
+    "batch_size": 16,
+    "epochs_requested": 8,
+    "patience": 3,
+    "max_length": 256,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "bf16": false,
+    "text_mode": "pair",
+    "select_by": "accuracy",
+    "head_epochs": 0,
+    "head_lr": 0.001,
+    "best_global_step": 2352,
+    "source_dir": "top3-ruroberta-large-s128"
+  },
+  "config_hash": "0ed289ba8f4b971563efd244c013030dc3430242cbcfb39a4e38b84c6871447e",
+  "task": "RuMedTop3",
+  "role": "tune",
+  "n_examples": 848,
+  "metrics": {
+    "acc": 48.70283018867924,
+    "hit3": 70.75471698113208
+  },
+  "invalid_rate": 0.0,
+  "usage": null,
+  "code_commit": "imported-from-mednlp",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-11-13T00:10:13+00:00",
+  "justification": null,
+  "notes": "Импорт из локального прогона top3-ruroberta-large-s128. Подбор только по dev. Открытый test не пересматривался."
+}

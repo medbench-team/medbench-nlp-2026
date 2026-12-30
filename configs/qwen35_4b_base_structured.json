@@ -1,0 +1,6 @@
+{
+  "method": "no-training",
+  "decode": "label-logprob",
+  "enable_thinking": false,
+  "prompt": "nli-v1"
+}

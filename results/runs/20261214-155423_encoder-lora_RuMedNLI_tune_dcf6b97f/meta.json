@@ -1,0 +1,45 @@
+{
+  "run_id": "20261214-155423_encoder-lora_RuMedNLI_tune_dcf6b97f",
+  "approach": "encoder-lora",
+  "model": "ai-forever/ruElectra-large",
+  "params": {
+    "text_mode": "pair",
+    "max_length": 256,
+    "batch_size": 32,
+    "epochs": 3,
+    "patience": 3,
+    "warmup_ratio": 0.08,
+    "weight_decay": 0.01,
+    "select_metric": "acc",
+    "recipe": "lora",
+    "lr": 0.0003,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "mixed_bf16": true,
+    "targets": [
+      "query",
+      "value"
+    ],
+    "revision": "558aeaa464d28e9399a93fa5e806cda0d11c372b",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "dcf6b97f7a516bbf12853257171d977cb16d5ef444679ee9b5d8e991b18868d3",
+  "task": "RuMedNLI",
+  "role": "tune",
+  "n_examples": 1393,
+  "metrics": {
+    "acc": 70.4235463029433
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 91.54185882599995,
+    "train_examples": 11232.0
+  },
+  "code_commit": "ad8d94539a818441d4f0aa784e5f37a3a7603c12-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T15:54:23+00:00",
+  "justification": null,
+  "notes": "gpu=NVIDIA L40S; best_epoch=3; collapsed=0"
+}

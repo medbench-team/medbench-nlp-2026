@@ -1,0 +1,41 @@
+{
+  "run_id": "20261214-162140_symptom014_RuMedSymptomRec_tune_77d2abdb",
+  "approach": "symptom014",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "recipe": "full",
+    "batch_size": 32,
+    "epochs": 10,
+    "patience": 10,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.3,
+    "lr": 0.00003,
+    "scheduler": "cosine",
+    "max_length": 128,
+    "select_metric": "acc+hit3",
+    "class_weights": "none",
+    "seed": 128,
+    "mixed_bf16": false,
+    "text_mode": "single",
+    "revision": "217675e7dfa775d526378387e5e3f55860ac1823",
+    "data_source": "roles"
+  },
+  "config_hash": "77d2abdb9ea2223ef36e5b415930f22680ae0113c094604258836cf087008400",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 30.602409638554217,
+    "hit3": 48.674698795180724
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 370.25552891199914,
+    "train_examples": 2469.0
+  },
+  "code_commit": "bf437785450b0b46aa59c5bf7d018d8763c39c94-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T16:21:40+00:00",
+  "justification": null,
+  "notes": "job=bio; gpu=NVIDIA L40S; best_epoch=10; collapsed=0"
+}

@@ -1,0 +1,7 @@
+{
+  "method": "lora-sft",
+  "decode": "generate",
+  "task": "RuMedNER",
+  "epoch": 2,
+  "trained_on": "RuMedNLI"
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "20261214-132747_encoder-ft_RuMedSymptomRec_tune_cf6d8ad0",
+  "approach": "encoder-ft",
+  "model": "deepvk/RuModernBERT-base",
+  "params": {
+    "recipe": "hf-trainer",
+    "text_mode": "single",
+    "max_length": 128,
+    "batch_size": 16,
+    "epochs": 20,
+    "patience": 5,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "select_metric": "acc+hit3",
+    "class_weights": "none",
+    "lr": 0.00002,
+    "revision": "797f7ff2a4c6e873525e7c3f0a2afb5746bd226f",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "cf6d8ad026df41e18a960321bb76b94d8551cc5e5de7b41814d3081f774092dd",
+  "task": "RuMedSymptomRec",
+  "role": "tune",
+  "n_examples": 415,
+  "metrics": {
+    "acc": 25.783132530120483,
+    "hit3": 38.55421686746988
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 271.8918250689994,
+    "train_examples": 2469.0
+  },
+  "code_commit": "ffc87734e4b0fb24014b75efd2c15455bb7fb57f-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T13:27:47+00:00",
+  "justification": null,
+  "notes": "group=78dc1710; best_epoch=13; gpu=NVIDIA L40S; truncated_train=0.0563; truncated_dev=0.0361"
+}

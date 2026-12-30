@@ -1,0 +1,39 @@
+{
+  "run_id": "20261214-124614_encoder-ft_RuMedTop3_tune_e76d1cdf",
+  "approach": "encoder-ft",
+  "model": "alexyalunin/RuBioRoBERTa",
+  "params": {
+    "recipe": "hf-trainer",
+    "text_mode": "single",
+    "max_length": 256,
+    "batch_size": 16,
+    "epochs": 20,
+    "patience": 4,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "select_metric": "acc+hit3",
+    "class_weights": "inv-sqrt",
+    "lr": 0.00002,
+    "revision": "217675e7dfa775d526378387e5e3f55860ac1823",
+    "data_source": "roles",
+    "seed": 128
+  },
+  "config_hash": "e76d1cdf6c2b450732fbff01e632b9764fd6576e56172ffa2fd561968161dae6",
+  "task": "RuMedTop3",
+  "role": "tune",
+  "n_examples": 848,
+  "metrics": {
+    "acc": 47.16981132075472,
+    "hit3": 71.22641509433963
+  },
+  "invalid_rate": 0.0,
+  "usage": {
+    "gpu_seconds": 803.1933340410001,
+    "train_examples": 4690.0
+  },
+  "code_commit": "ffc87734e4b0fb24014b75efd2c15455bb7fb57f-dirty",
+  "data_commit": "dd57f4f4f11aebe4fd18011b109d96b6d331a1bf",
+  "created_at": "2026-12-14T12:46:14+00:00",
+  "justification": null,
+  "notes": "group=3795f9c7; best_epoch=7; gpu=NVIDIA L40S; truncated_train=0.0267; truncated_dev=0.0224"
+}
