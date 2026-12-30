@@ -6,7 +6,7 @@
 специализированные медицинские модели и крупные языковые модели.
 
 **[Итоговый отчёт (PDF)](reports/paper/MedBench_report.pdf)** ·
-[План проекта](docs/ROADMAP.md) · [Правила экспериментов](.specify/memory/constitution.md)
+[Правила экспериментов](.specify/memory/constitution.md)
 
 ## Результаты на закрытом тесте MedBench
 
